@@ -64,6 +64,11 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "pandariayu/ThinkBook16p-Gen4-macOS-Speakers"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "pandariayu/thinkbook-toolbox"
     }
    ],
    "title": "Legion audio (VoodooHDA-Legion)"
@@ -438,7 +443,7 @@
      "repo": "change-48/ALC256-ARROWLAKE-HDA"
     },
     {
-     "credited": false,
+     "credited": true,
      "relation": "uses-our-kext",
      "repo": "KSLengYu/Legion5Pro-2025-Hackintosh"
     },
@@ -538,6 +543,11 @@
      "credited": true,
      "relation": "same-hardware",
      "repo": "thanhnndev/mt7925-macos"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "ownback/Ryzentosh-WIRELESS"
     }
    ],
    "title": "MT7925 Bluetooth (WTLWireless Bluetooth part + LegionBtFix)"
@@ -729,6 +739,26 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "minhvmware/mtk-macos-driver"
+    },
+    {
+     "credited": true,
+     "relation": "fork-of-ours",
+     "repo": "jigyanshu-codes/WTLWireless"
+    },
+    {
+     "credited": true,
+     "relation": "uses-our-kext",
+     "repo": "huajiexiaoer/r7000p-adr10-hackintosh-efi"
+    },
+    {
+     "credited": true,
+     "relation": "uses-our-kext",
+     "repo": "HJQI1001/r9000p-macos26-efi"
+    },
+    {
+     "credited": true,
+     "relation": "uses-our-kext",
+     "repo": "JeoJay127/RapidEFI-Tool"
     }
    ],
    "title": "MT7925 Wi-Fi driver (WTLWireless core)"
@@ -884,6 +914,16 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "jacksproject/MT7902-WiFi-Kext"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Marc051297/WCN7850-macOS"
+    },
+    {
+     "credited": false,
+     "relation": "fork-of-ours",
+     "repo": "KSLengYu/WTLWireless"
     }
    ],
    "title": "MT7925 native Wi-Fi front end (WTLWireless Wi-Fi menu part)"
@@ -1031,6 +1071,16 @@
      "credited": false,
      "relation": "fork-sibling",
      "repo": "HighDelay/nvidia-macos-driver-nvk"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "DrFedarov/macpro71-rtx5070-nullmoth-vtd"
+    },
+    {
+     "credited": false,
+     "relation": "same-architecture",
+     "repo": "Shrewdzl/strix-point-radeon-macos"
     }
    ],
    "title": "NVIDIA RTX 50 driver (NvGfx, a NullMoth fork)"
@@ -1301,6 +1351,26 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "vikenzo196/S0ixSleep"
+    },
+    {
+     "credited": false,
+     "relation": "same-architecture",
+     "repo": "ctytech/arcxe"
+    },
+    {
+     "credited": true,
+     "relation": "uses-our-kext",
+     "repo": "zdienos/zenbook-ux3405ma-macos-igpu-passthrough"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "sourire0/omen8-macos"
+    },
+    {
+     "credited": true,
+     "relation": "uses-our-kext",
+     "repo": "JeoJay127/RapidEFI-Tool"
     }
    ],
    "title": "Intel Xe iGPU driver (XeGfx, NvGfx branch xe)"

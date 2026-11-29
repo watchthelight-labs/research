@@ -1,0 +1,5 @@
+   @_ZL14unused_sampler = internal unnamed_addr constant %"struct.metal::sampler" { ptr addrspace(2) @__air_sampler_state }
+   %228 = select i1 %144, ptr @_ZL14unused_sampler, ptr %227
+   %229 = getelementptr inbounds %"struct.metal::sampler", ptr %228, i64 0, i32 0
+   %230 = load ptr addrspace(2), ptr %229
+   

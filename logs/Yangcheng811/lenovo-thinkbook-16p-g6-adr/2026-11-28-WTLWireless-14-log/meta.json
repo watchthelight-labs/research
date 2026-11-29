@@ -1,0 +1,19 @@
+{
+ "collected": "2026-11-28",
+ "component": "",
+ "files": {
+  "issue-1-log.txt": "59f9ea3878cedd47a6dd5bfa09eb0f8f9cfeb068ef45391b8762db5f9d97bae8"
+ },
+ "issue_title": "native (Tahoe 26.7.4 / 25G422): joins without Private Wi-Fi Address (incl. iPhone Personal Hotspot) fail with 0xe00002c2 because 0x37/0x31/0x167 stay Sequoia-only",
+ "kexts": {},
+ "machine": "lenovo-thinkbook-16p-g6-adr",
+ "macos_build": "25G422",
+ "opencore": "",
+ "project": "WTLWireless",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLWireless/issues/14",
+ "username": "Yangcheng811"
+}

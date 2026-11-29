@@ -1,0 +1,17 @@
+=== Global ===
+# sudo nvram boot-args
+boot-args	-v keepsyms=1 debug=0x100 npci=0x2000 -lilubetaall ps2kbdonly=1 -vi2c-force-polling alcid=18 amfi_get_out_of_my_way=0x1 amfi=0x80 -legioncpunofan
+
+=== Before setting debug.legioncpu.hwp to 0 ===
+# sudo sysctl debug.legioncpu.status
+debug.legioncpu.status: cpu arrow lake, xcpm hwp flag 0, hwp 1 (rewrites 14), pl 1 (guard 1, cap 0 W, steps 0), epp 32, pkg 81 C 12 W, mchbar mapped, fan mode 0, power mode 0xffffffff, full speed unknown (0 / 0 rpm), sched 1 (ok, favoured 0xc03, avoid 0xfff)
+
+# sudo sysctl debug.legioncpu.hwp
+debug.legioncpu.hwp: 1
+
+=== After setting debug.legioncpu.hwp to 0 ===
+# sudo sysctl debug.legioncpu.hwp=0
+debug.legioncpu.hwp: 1 -> 0
+
+# sudo sysctl debug.legioncpu.status
+debug.legioncpu.status: cpu arrow lake, xcpm hwp flag 1, hwp 0 (rewrites 14), pl 1 (guard 1, cap 0 W, steps 0), epp 32, pkg 49 C 7 W, mchbar mapped, fan mode 0, power mode 0xffffffff, full speed unknown (0 / 0 rpm), sched 1 (ok, favoured 0xc03, avoid 0xfff)

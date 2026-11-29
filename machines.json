@@ -10,7 +10,7 @@
  },
  "ChariskRichy/lenovo-thinkbook-16-g7-plus-iah": {
   "first_seen": "2026-11-26",
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-11-29",
   "machine": "lenovo-thinkbook-16-g7-plus-iah",
   "macos_builds": [
    "25G72"
@@ -25,6 +25,12 @@
    "24H32"
   ],
   "username": "Elezorn"
+ },
+ "SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025": {
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "machine": "lenovo-thinkbook-14-plus-2025",
+  "username": "SorasakiHinaHusband"
  },
  "TrDiTu/hp-victus-15-fa0xxx": {
   "cpu": "i7-12650H",
@@ -47,6 +53,15 @@
   ],
   "username": "WilliamAlexanda"
  },
+ "Yangcheng811/lenovo-thinkbook-16p-g6-adr": {
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "machine": "lenovo-thinkbook-16p-g6-adr",
+  "macos_builds": [
+   "25G422"
+  ],
+  "username": "Yangcheng811"
+ },
  "change-48/honor-magicbook-art-14-2025": {
   "cpu": "Core Ultra 7 255H",
   "first_seen": "2026-11-06",
@@ -67,6 +82,15 @@
    "25G241"
   ],
   "username": "cxaiverb"
+ },
+ "faiooolpdm/lenovo-thinkpad-e14-gen-7": {
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "machine": "lenovo-thinkpad-e14-gen-7",
+  "macos_builds": [
+   "24H241"
+  ],
+  "username": "faiooolpdm"
  },
  "ikurina/asus-tuf-gaming-b850-plus-wifi": {
   "chips": "MT7925 (Wi-Fi + Bluetooth)",
@@ -138,6 +162,15 @@
    "25A354"
   ],
   "username": "xiaoyizpast"
+ },
+ "zdienos/asus-zenbook-14-ux3405ma": {
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "machine": "asus-zenbook-14-ux3405ma",
+  "macos_builds": [
+   "22H730"
+  ],
+  "username": "zdienos"
  },
  "zld96969/asus-rog-strix-b860-g-gaming-wifi-s": {
   "chips": "MT7925 (Wi-Fi + Bluetooth)",

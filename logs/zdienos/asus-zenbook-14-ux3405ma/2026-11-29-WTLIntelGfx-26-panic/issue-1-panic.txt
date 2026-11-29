@@ -1,0 +1,11 @@
+panic(cpu 6 caller ...): Kernel trap at 0xffffff7f9cf566cf, type 14=page fault
+CR2: 0xffffffcbe5f77000   RBX: 0xffffffcbe5f76000   R9: 0xffffffcbe5f77000
+Fault CR2: 0xffffffcbe5f77000, Error code: 0x0000000000000002, Fault CPU: 0x6 VMM, PL: 1, VF: 5
+org.watchthelight.XeGfx : _ct_write + 0x4f
+org.watchthelight.XeGfx : _intel_guc_ct_send + 0x782
+org.watchthelight.XeGfx : _guc_submission_send_busy_loop + 0x95
+org.watchthelight.XeGfx : _register_context + 0x700
+org.watchthelight.XeGfx : _try_context_registration + 0x258
+org.watchthelight.XeGfx : _intel_guc_submission_enable + 0xd3
+org.watchthelight.XeGfx : ___uc_init_hw + 0x505
+org.watchthelight.XeGfx : _intel_gt_init_hw + 0x3a0

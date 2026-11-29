@@ -1,0 +1,19 @@
+{
+ "collected": "2026-11-29",
+ "component": "",
+ "files": {
+  "issue-1-log.txt": "646dd23b747b76eb0996a5be5d06b2fedccb70e8eea135d4d37cdf71ff20ccbb"
+ },
+ "issue_title": "macOS 13.7.8 (Ventura): stages 1-7, Metal and the accelerated desktop work on 8086:7D55; the changes it needed",
+ "kexts": {},
+ "machine": "asus-zenbook-14-ux3405ma",
+ "macos_build": "22H730",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/27",
+ "username": "zdienos"
+}

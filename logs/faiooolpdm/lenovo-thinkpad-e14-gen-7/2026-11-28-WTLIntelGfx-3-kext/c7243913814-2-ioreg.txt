@@ -1,0 +1,14 @@
++-o XeGfxResident  <class XeGfxResident, id 0x1000007ca, registered, matched, active, busy 0 (1 ms), retain 5>
+    {
+      "IOProbeScore" = 0
+      "CFBundleIdentifier" = "org.watchthelight.XeGfx"
+      "IOMatchCategory" = "XeGfxArmed"
+      "IOClass" = "XeGfxResident"
+      "IOPersonalityPublisher" = "org.watchthelight.XeGfx"
+      "IOProviderClass" = "IOResources"
+      "CFBundleIdentifierKernel" = "org.watchthelight.XeGfx"
+      "IOMatchedAtBoot" = Yes
+      "XeGfxProbe" = {"plane-surf-1-a"=18446744073699065856,"pipe-a-lit"=1,"pipe-frmcount-a"=12465,"tco-ctl"=257,"tco2-sts"=0,"bar2-size"=268435456,"tco1-cnt"=6144,"gmd-id-graphics"=51478532,"tco2-cnt"=8,"revision"=0,"subsystem"=1362368426,"bar0-base"=275280560128,"boot-fb-size"=9216000,"transconf-a"=18446744072635809792,"bar2-base"=274877906944,"dsm-base-lo"=18446744071570456576,"device-id"=32065,"plane-size-1-a"=78579583,"ggtt-pte-surf"=8388611,"tco-base"=1024,"tco-rld"=2,"dsm-base-hi"=0,"tco-tmr"=4,"command"=7,"ggc"=1216,"gmd-id-display"=58720268,"pcode-stolen-access"=1,"plane-stride-1-a"=120,"tco1-sts"=0,"result"=1,"plane-ctl-1-a"=18446744071629176840,"bar0-size"=16777216}
+      "IOResourceMatch" = "XeGfxArm"
+      "XeGfxStage" = 2
+    }

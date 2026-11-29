@@ -1,0 +1,20 @@
+{
+ "collected": "2026-11-28",
+ "component": "",
+ "files": {
+  "c7243913814-1-kext.txt": "59c1df8c8ba238fa5a641bc1b325703a5db7df790c077c61b5583125e6695253",
+  "c7243913814-2-ioreg.txt": "82ff4e4feb41f8a07cb88c3c7a21f16533dea02eda124cc049a6ca87862200e2"
+ },
+ "issue_title": "Probe reports wanted from other Intel Xe machines (stage 2, read-only)",
+ "kexts": {},
+ "machine": "lenovo-thinkpad-e14-gen-7",
+ "macos_build": "24H241",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/3#issuecomment-7243913814",
+ "username": "faiooolpdm"
+}

@@ -1,0 +1,19 @@
+{
+ "collected": "2026-11-29",
+ "component": "",
+ "files": {
+  "issue-1-panic.txt": "3e8a38400bd13d68096c3eda5b3d3b2aa0709232bc6b2d9be63066bb02a0e357"
+ },
+ "issue_title": "vmap(): pages of a multi-range kernel mapping are not entered; first touch under a spinlock panics (seen at stage 4, GuC CT write)",
+ "kexts": {},
+ "machine": "asus-zenbook-14-ux3405ma",
+ "macos_build": "",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/26",
+ "username": "zdienos"
+}

@@ -1,0 +1,15 @@
+"MtkChipName" = "MT7925"
+"MtkPciDevice" = 31013
+"MtkPciSubsystem" = 57599
+"MtkFwVersion" = "____000000-20260813113118"
+"MtkNativeAbiBuild" = "25G422"
+"MtkNativeAbiGeneration" = "tahoe"
+"MtkState" = "W5 pass: associated to 158-5G (ch 157, aid 19, wpa2, keys installed)"
+"MtkW1Join" = "state 5 joins 3 fails 0 last 0 rejoins 0 authtx 3 assoctx 3 tries 1"
+"MtkW2Cmd" = "indispatch 0 timeouts 0 fails 0 dead 0, status seen 66 odd 0 refused 0 (last cid 0x00 status 0x0)"
+"MtkW2Sec" = "m1 1 m2 1 m3 1 m4 1 g1 0 g2 0 badmic 0 replays 0 reinst 0 pnreplay 0 nopn 0 icv 0 mismatch 0 unprot 0 portdrop 0 trans 0 eapol rx 6 tx 6 qdrop 0 installs 6/0"
+"MtkW6TxPackets" = 19594
+"MtkW6RxPackets" = 18317
+"MtkW6TxFailed" = 0
+"MtkW9Power" = "clc 0, sku 2g failed 0, sku 5g failed 0"
+"MtkNativeJoin" = "requests 3 ok 3 failed 0 leaves 2 linkdowns 2 linkup 1 beaconreports 144"

@@ -1,0 +1,6 @@
+debug.xegfx_stage          7
+debug.xegfx_agdc           1
+debug.nvaccelfb            1
+debug.nvaccel_iop          1
+debug.nvaccel_iop_vbl_pipe -1      ← always
+debug.nvaccel_iop_ok_h4     0      ← always
