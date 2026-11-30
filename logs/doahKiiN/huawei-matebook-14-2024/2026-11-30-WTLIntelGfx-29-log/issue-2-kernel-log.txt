@@ -1,0 +1,363 @@
+=== XeGfx Diagnostic Report 2026-11-30 18:37:48 +05 ===
+
+--- 1. Kext versions (/Library/Extensions) ---
+XeGfxIntelFB.kext: 0.9.8
+XeGfxAccel.kext: 0.9.8
+XeGfxAGDC.kext: 0.1.1
+
+--- 2. NVMTLDriver strings check ---
+Binary: /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver (1,6M 30 ноя 18:30)
+  [OK] wsmark 'XGDR' present
+  [OK] multi-plane zero-copy alias present
+
+--- 3. /Library/GPUBundles/nvmtl/nvrm610.conf ---
+# XeGfx MTL configuration for MateBook 14 Meteor Lake (Hybrid role-aware + noccs)
+INTEL_DEBUG=noccs
+NVMTL_DONTCARE_CLEARS=auto
+NVMTL_EXPLICIT_CLEAR=1
+NVMTL_XE_APP_WAIT=1
+NVMTL_XE_APP_WAIT_ALL=0
+NVMTL_MAX_IN_FLIGHT=4
+MESA_SHADER_CACHE_DISABLE=false
+MESA_SHADER_CACHE_MAX_SIZE=2G
+NVMTL_FBFETCH_WS=1
+NVMTL_XE_UNIFIED=1
+NVMTL_ALLOW_LOGINWINDOW=1
+NVMTL_ASYNC_TEX_UPLOAD=0
+
+--- 4. /Library/GPUBundles/nvmtl-allow.txt ---
+# Intel GPU (XeGfx) Metal plugin allow-list (100% Metal)
+-com.apple.WebKit.GPU
+-com.apple.WebKit.WebContent
+-Safari
+-VTDecoderXPCService
+-VTEncoderXPCService
+!WindowServer
+!loginwindow
+!Terminal
+*
+
+--- 5. sysctl counters ---
+debug.xegfx_stage: 7
+debug.nvaccel_iop: 1
+debug.nvaccel_iop_ok_h4: 8186
+debug.nvaccel_iop_copy_us: 2033
+debug.nvaccel_surface_gpu_on: 1
+debug.nvaccel_surface_gpu_marks: 39395
+debug.nvaccel_surface_gpu_waits: 7911
+debug.nvaccel_surface_gpu_timeouts: 11
+debug.nvaccel_surface_gpu_wait_max_us: 101316
+debug.nvaccel_surface_gpu_pend: 22511
+debug.nvaccel_surface_gpu_ready: 16873
+debug.nvaccel_surface_gpu_ready_late: 11
+debug.nvaccel_surface_gpu_timeout_ids: 0x3 x6, 0x4 x4, 0x2 x1
+debug.nvaccel_xeflip: 1
+debug.nvaccel_xeflip_idle_ms: 30000
+debug.nvaccel_xeflip_flips: 8160
+debug.nvaccel_xeflip_copied: 0
+debug.nvaccel_xeflip_kept: 11
+debug.nvaccel_xeflip_async_drop: 0
+debug.nvaccel_xeflip_last_why: 0
+debug.nvaccel_xeflip_flip_us: 7947
+
+--- 6. /Library/XeGfx/desktop/autostart.log (last 40 lines) ---
+2026-11-29 20:21:47 switches set, WindowServer restarted; report /Library/XeGfx/desktop/reports/on-20261129-202131
+2026-11-29 20:21:51 desktop alive after 4s: 30 frames, 0 WindowServer start(s)
+2026-11-29 20:21:52 xeflip ON (idle_ms=30000): 4 slot(s) b6800000 b8000000 b5000000 b9800000; scratch 0; 115/117 ranges free; 516 ms; map #...............................#............ss................#
+2026-11-29 20:22:52 xeflip confirmed: 748 flipped, 0 copied
+2026-11-29 20:22:52 autostart confirmed OK
+2026-11-29 20:27:45 boot Sun Nov 29 20:27:41 2026
+2026-11-29 20:27:48 starting /Library/XeGfx/desktop/desktop-on.sh (AUTOSTART_FAST=1, stages 1-7 + WindowServer Metal)
+2026-11-29 20:28:04 switches set, WindowServer restarted; report /Library/XeGfx/desktop/reports/on-20261129-202748
+2026-11-29 20:28:07 desktop alive after 3s: 5 frames, 0 WindowServer start(s)
+2026-11-29 20:28:08 xeflip ON (idle_ms=30000): 4 slot(s) b3800000 bb000000 b2000000 bc800000; scratch 0; 111/117 ranges free; 464 ms; map #...............................#...........s#ss...............#
+2026-11-29 20:29:08 xeflip confirmed: 736 flipped, 0 copied
+2026-11-29 20:29:08 autostart confirmed OK
+2026-11-29 22:02:03 boot Sun Nov 29 22:01:59 2026
+2026-11-29 22:02:06 starting /Library/XeGfx/desktop/desktop-on.sh (AUTOSTART_FAST=1, stages 1-7 + WindowServer Metal)
+2026-11-29 22:02:21 switches set, WindowServer restarted; report /Library/XeGfx/desktop/reports/on-20261129-220206
+2026-11-29 22:02:29 desktop alive after 7s: 28 frames, 0 WindowServer start(s)
+2026-11-29 22:02:30 xeflip ON (idle_ms=30000): 4 slot(s) b6800000 b8000000 b5000000 b9800000; scratch 0; 115/117 ranges free; 475 ms; map #...............................#............ss................#
+2026-11-29 22:03:30 xeflip confirmed: 673 flipped, 0 copied
+2026-11-29 22:03:30 autostart confirmed OK
+2026-11-29 22:08:40 boot Sun Nov 29 22:08:36 2026
+2026-11-29 22:08:43 starting /Library/XeGfx/desktop/desktop-on.sh (AUTOSTART_FAST=1, stages 1-7 + WindowServer Metal)
+2026-11-29 22:08:59 switches set, WindowServer restarted; report /Library/XeGfx/desktop/reports/on-20261129-220843
+2026-11-29 22:09:03 desktop alive after 4s: 18 frames, 0 WindowServer start(s)
+2026-11-29 22:09:04 xeflip ON (idle_ms=30000): 4 slot(s) b3800000 bb000000 b2000000 bc800000; scratch 0; 111/117 ranges free; 493 ms; map #...............................#...........s#ss...............#
+2026-11-29 22:10:04 xeflip confirmed: 810 flipped, 0 copied
+2026-11-29 22:10:04 autostart confirmed OK
+2026-11-30 18:26:47 boot Mon Nov 30 18:26:43 2026
+2026-11-30 18:26:50 starting /Library/XeGfx/desktop/desktop-on.sh (AUTOSTART_FAST=1, stages 1-7 + WindowServer Metal)
+2026-11-30 18:27:08 switches set, WindowServer restarted; report /Library/XeGfx/desktop/reports/on-20261130-182650
+2026-11-30 18:27:13 desktop alive after 5s: 15 frames, 0 WindowServer start(s)
+2026-11-30 18:27:14 xeflip ON (idle_ms=30000): 4 slot(s) b6800000 b8000000 b5000000 b9800000; scratch 0; 115/117 ranges free; 490 ms; map #...............................#............ss................#
+2026-11-30 18:28:14 xeflip confirmed: 1313 flipped, 0 copied
+2026-11-30 18:28:14 autostart confirmed OK
+2026-11-30 18:32:44 boot Mon Nov 30 18:32:40 2026
+2026-11-30 18:32:47 starting /Library/XeGfx/desktop/desktop-on.sh (AUTOSTART_FAST=1, stages 1-7 + WindowServer Metal)
+2026-11-30 18:33:02 switches set, WindowServer restarted; report /Library/XeGfx/desktop/reports/on-20261130-183247
+2026-11-30 18:33:06 desktop alive after 3s: 8 frames, 0 WindowServer start(s)
+2026-11-30 18:33:07 xeflip ON (idle_ms=30000): 4 slot(s) b3800000 bb000000 b2000000 bc800000; scratch 0; 111/117 ranges free; 521 ms; map #...............................#...........s#ss...............#
+2026-11-30 18:34:07 xeflip confirmed: 2577 flipped, 0 copied
+2026-11-30 18:34:07 autostart confirmed OK
+
+--- 7. Processes (WindowServer/Safari/WebKit/Steam/Code) ---
+  245   0,0   5000 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper
+  693   6,9 921136 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1037   0,0 190484 /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari
+ 1038   0,0  13036 /System/Cryptexes/App/usr/libexec/com.apple.Safari.History
+ 1039   0,0  15492 /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/MacOS/com.apple.Safari.SandboxBroker
+ 1040   0,0   7184 /System/Cryptexes/App/usr/libexec/SafariNotificationAgent
+ 1046   0,0  12416 /System/Cryptexes/App/System/Library/CoreServices/SafariSupport.bundle/Contents/MacOS/SafariBookmarksSyncAgent
+ 1049   0,0  44372 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking
+ 1050  39,4 763780 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU
+ 1062   0,0  12484 /System/Library/PrivateFrameworks/SafariShared.framework/Versions/A/XPCServices/com.apple.Safari.SearchHelper.xpc/Contents/MacOS/com.apple.Safari.SearchHelper
+ 1067   0,0   6780 /System/Cryptexes/App/usr/libexec/SafariLaunchAgent
+ 1073   0,0  38740 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+ 1213   0,0   8152 /System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service
+ 1214   0,9 940200 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+
+--- 8. XeGfxIntelFB boot & HW cursor (last 1h) ---
+2026-11-30 18:29:07.064 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: EDID 256 B, maker 148f product 0142, 300x200 mm
+2026-11-30 18:29:07.576 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: refresh measured 120.03 Hz, reported 120.03 Hz
+2026-11-30 18:29:07.576 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: hw cursor ready: 256x256 ARGB at GGTT fffa0000, firmware framebuffer fea00000-fff18000
+2026-11-30 18:29:07.578 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: backlight: intel-hdr pct=57 cur=260/456 340=01 344=10 701=958700 721=00
+2026-11-30 18:29:07.578 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: boot vram: console 2880x1920 rowbytes 11520 at phys 0x70800000 (22118400 B) added as device memory 2
+2026-11-30 18:29:07.578 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: IONDRVFramebuffer start ok, name XeGfxIntelFramebuffer
+2026-11-30 18:29:07.578 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: IOFBDependentID 0x100000319, IOFBDependentIndex 0
+2026-11-30 18:29:07.578 Df kernel[0:7d5] (XeGfxIntelFB) XeGfxIntelFB: NVRMTiming 2880x1920, pixel clock 798720000 Hz, totals 3250x2048, 120.000 Hz
+2026-11-30 18:29:08.474 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: findVRAM 1: found
+2026-11-30 18:29:08.474 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: VBL: from pipe A's frame counter, 120.03 Hz (period 8330 us)
+2026-11-30 18:29:08.475 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 1: declined 0x0
+2026-11-30 18:29:08.622 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 2: ok 8x8
+2026-11-30 18:29:08.636 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor state 1: -4,-4 hidden
+2026-11-30 18:29:08.636 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor state 2: 12,12 shown
+2026-11-30 18:29:08.636 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor state 3: 12,12 hidden
+2026-11-30 18:29:08.646 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 3: ok 8x8
+2026-11-30 18:29:08.703 Df kernel[0:3b0] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 4: ok 32x32
+2026-11-30 18:29:15.826 Df kernel[0:290] (XeGfxIntelFB) XeGfxIntelFB: VBL: 600 refreshes delivered (0 from the period, the frame counter stopped)
+2026-11-30 18:31:08.580 Df kernel[0:28f] (XeGfxIntelFB) XeGfxIntelFB: boot guard cleared: still up 120 s after start
+2026-11-30 18:32:45.014 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: boot guard: start 1 without WindowServer so far (off after 2)
+2026-11-30 18:32:45.014 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: VRAM,totalMB 12288
+2026-11-30 18:32:45.034 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: EDID 256 B, maker 148f product 0142, 300x200 mm
+2026-11-30 18:32:45.548 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: refresh measured 120.00 Hz, reported 120.00 Hz
+2026-11-30 18:32:45.548 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: hw cursor ready: 256x256 ARGB at GGTT fffa0000, firmware framebuffer fea00000-fff18000
+2026-11-30 18:32:45.550 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: backlight: intel-hdr pct=57 cur=260/456 340=01 344=10 701=958700 721=00
+2026-11-30 18:32:45.550 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: boot vram: console 2880x1920 rowbytes 11520 at phys 0x70800000 (22118400 B) added as device memory 2
+2026-11-30 18:32:45.550 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: IONDRVFramebuffer start ok, name XeGfxIntelFramebuffer
+2026-11-30 18:32:45.550 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: IOFBDependentID 0x100000312, IOFBDependentIndex 0
+2026-11-30 18:32:45.550 Df kernel[0:802] (XeGfxIntelFB) XeGfxIntelFB: NVRMTiming 2880x1920, pixel clock 798720000 Hz, totals 3250x2048, 120.000 Hz
+2026-11-30 18:32:46.376 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: findVRAM 1: found
+2026-11-30 18:32:46.376 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: VBL: from pipe A's frame counter, 120.00 Hz (period 8333 us)
+2026-11-30 18:32:46.377 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 1: declined 0x0
+2026-11-30 18:32:46.516 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 2: ok 8x8
+2026-11-30 18:32:46.534 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor state 1: -4,-4 hidden
+2026-11-30 18:32:46.534 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor state 2: 12,12 shown
+2026-11-30 18:32:46.535 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor state 3: 12,12 hidden
+2026-11-30 18:32:46.551 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 3: ok 8x8
+2026-11-30 18:32:46.636 Df kernel[0:3ac] (XeGfxIntelFB) XeGfxIntelFB: hw cursor image 4: ok 32x32
+2026-11-30 18:32:53.323 Df kernel[0:76] (XeGfxIntelFB) XeGfxIntelFB: VBL: 600 refreshes delivered (0 from the period, the frame counter stopped)
+2026-11-30 18:34:45.014 Df kernel[0:171] (XeGfxIntelFB) XeGfxIntelFB: boot guard cleared: still up 120 s after start
+
+--- 9. Unified logs (last 3m, filtered) ---
+2026-11-30 18:37:22.059 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.062 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.070 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.070 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.071 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.071 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 84x84 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.071 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.074 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.085 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.086 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.086 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.087 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 84x84 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.087 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.092 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.101 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.102 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.102 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.103 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 84x84 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.104 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.107 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.118 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.118 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.118 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.118 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 84x84 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.118 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.120 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.127 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.127 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.128 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.128 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 84x84 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.128 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.131 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 4 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.140 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1170x742 surf 39 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.141 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 84x84 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.141 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1170x742 surf 39 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.141 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 149x10 surf 0 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.154 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 64x64 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.154 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 64x64 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.154 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 149x10 surf 0 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.155 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1170x742 surf 39 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.159 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.159 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.159 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.160 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.168 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.168 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.169 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.171 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.183 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.183 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.184 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.185 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.199 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.199 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 0 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.199 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 64x64 surf 0 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.200 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 64x64 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.200 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 64x64 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.200 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 64x64 surf 0 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.200 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.200 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.201 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.219 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 80x64 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.220 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.220 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.221 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.221 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.256 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.257 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.267 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.268 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.268 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.268 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.269 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 4 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.270 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 4 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.284 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.285 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.285 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.287 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.287 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.300 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.300 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.300 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.302 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.315 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.316 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.316 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.318 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.334 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.334 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.334 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.337 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.350 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.350 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.351 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.353 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.367 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.368 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.368 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.370 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.391 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.392 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.392 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.394 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.401 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.401 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.401 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.404 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 4 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.425 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.425 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.426 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.428 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.434 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.434 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.435 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.437 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.459 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.460 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.460 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.463 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.476 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.477 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.477 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.480 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.493 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.494 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.494 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.497 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.518 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.518 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.519 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.522 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 3 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.533 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.533 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.533 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 7 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.535 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 2 load 1 store 1 clear 0.00/0.00/0.00/1.00 fmt 80 view 0
+2026-11-30 18:37:22.550 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.551 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 1810x1019 surf 0 load 2 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:22.551 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-pass 2880x1920 surf 1 load 1 store 1 clear 0.00/0.00/0.00/0.00 fmt 80 view 0
+2026-11-30 18:37:23.288 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 2684 total (pre=0 split=1892 barrier=792, 41498.5 MB), last split 64x64
+2026-11-30 18:37:23.477 Df WindowServer[693:2837] (NVMTLDriver) NVMTL: WindowServer frame: 101 ms = commit->GPU 45 + GPU 55 + end->done 1 (pre_wait -54 fence 0 retire 0 pub 0 fin 0) ms, 1 part(s)
+2026-11-30 18:37:24.516 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-hostro WindowServer: 18083840 bytes ro=1 (kr 0 prot 1 maxprot 1 shared 0 region 18079744)
+2026-11-30 18:37:25.528 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 2846 total (pre=0 split=1971 barrier=875, 43487.0 MB), last split 2880x48
+2026-11-30 18:37:26.583 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer marks: 21700 composites, 193 over 50 ms, worst 664 ms; open holds 2 on 2 surface(s), most 1 on 0x26
+2026-11-30 18:37:26.583 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer frame: 615 ms = commit->GPU 545 + GPU 64 + end->done 5 (pre_wait -64 fence 0 retire 0 pub 0 fin 3) ms, 1 part(s)
+2026-11-30 18:37:26.583 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 316, avg 10.3 ms (max 615.2) = commit->GPU 6.7 (max 545.4) + GPU 3.2 (max 64.7) + end->done 0.4 (max 5.1) ms; 1.0 parts each; 2 without GPU timing
+2026-11-30 18:37:27.779 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 2934 total (pre=0 split=2014 barrier=920, 44737.3 MB), last split 2880x1920
+2026-11-30 18:37:27.880 Df WindowServer[693:2837] (NVMTLDriver) NVMTL: WindowServer frame: 690 ms = commit->GPU 587 + GPU 25 + end->done 77 (pre_wait -25 fence 0 retire 0 pub 0 fin 76) ms, 1 part(s)
+2026-11-30 18:37:29.036 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer frame: 366 ms = commit->GPU 223 + GPU 22 + end->done 120 (pre_wait -22 fence 0 retire 0 pub 0 fin 120) ms, 1 part(s)
+2026-11-30 18:37:30.250 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer frame: 178 ms = commit->GPU 166 + GPU 12 + end->done 0 (pre_wait -11 fence 0 retire 0 pub 0 fin 0) ms, 1 part(s)
+2026-11-30 18:37:30.357 Df kernel[0:171] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x4 in 100 ms, swapped anyway (pending 21771, ready 16361, late 7) [8/32]
+2026-11-30 18:37:30.357 Df kernel[0:171] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x4 in 100 ms, swapped anyway (pending 21771, ready 16361, late 7) [8/32]
+2026-11-30 18:37:30.418 Df kernel[0:2cf2] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x4, which was not pending (after its timeout?) [8/16]
+2026-11-30 18:37:30.418 Df kernel[0:2cf2] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x4, which was not pending (after its timeout?) [8/16]
+2026-11-30 18:37:31.371 Df WindowServer[693:2083] (NVMTLDriver) NVMTL: WindowServer frame: 109 ms = commit->GPU 87 + GPU 14 + end->done 7 (pre_wait -14 fence 0 retire 0 pub 0 fin 7) ms, 1 part(s)
+2026-11-30 18:37:31.411 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 3037 total (pre=0 split=2076 barrier=961, 45946.5 MB), last split 132x80
+2026-11-30 18:37:31.795 Df WindowServer[693:2083] (NVMTLDriver) NVMTL: WindowServer marks: 21937 composites, 219 over 50 ms, worst 690 ms; open holds 1 on 1 surface(s), most 1 on 0x34
+2026-11-30 18:37:31.795 Df WindowServer[693:2083] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 243, avg 31.0 ms (max 690.6) = commit->GPU 20.6 (max 587.6) + GPU 4.5 (max 60.8) + end->done 5.9 (max 155.8) ms; 1.0 parts each; 0 without GPU timing
+2026-11-30 18:37:32.231 Df kernel[0:76] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x3 in 100 ms, swapped anyway (pending 21947, ready 16494, late 8) [9/32]
+2026-11-30 18:37:32.231 Df kernel[0:76] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x3 in 100 ms, swapped anyway (pending 21947, ready 16494, late 8) [9/32]
+2026-11-30 18:37:32.315 Df kernel[0:2837] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x3, which was not pending (after its timeout?) [9/16]
+2026-11-30 18:37:32.315 Df kernel[0:2837] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x3, which was not pending (after its timeout?) [9/16]
+2026-11-30 18:37:32.415 Df kernel[0:76] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x4 in 100 ms, swapped anyway (pending 21950, ready 16497, late 9) [10/32]
+2026-11-30 18:37:32.415 Df kernel[0:76] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x4 in 100 ms, swapped anyway (pending 21950, ready 16497, late 9) [10/32]
+2026-11-30 18:37:32.601 Df WindowServer[693:2837] (NVMTLDriver) NVMTL: WindowServer frame: 457 ms = commit->GPU 170 + GPU 28 + end->done 257 (pre_wait -26 fence 0 retire 0 pub 0 fin 257) ms, 1 part(s)
+2026-11-30 18:37:32.602 Df kernel[0:2837] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x4, which was not pending (after its timeout?) [10/16]
+2026-11-30 18:37:32.602 Df kernel[0:2837] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x4, which was not pending (after its timeout?) [10/16]
+2026-11-30 18:37:33.442 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 3220 total (pre=0 split=2162 barrier=1058, 48438.0 MB), last split 64x64
+2026-11-30 18:37:33.743 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer frame: 267 ms = commit->GPU 210 + GPU 56 + end->done 0 (pre_wait -56 fence 0 retire 0 pub 0 fin 0) ms, 1 part(s)
+2026-11-30 18:37:33.849 Df kernel[0:76] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x3 in 100 ms, swapped anyway (pending 21974, ready 16520, late 10) [11/32]
+2026-11-30 18:37:33.849 Df kernel[0:76] (XeGfxAccel) NMXAccel: surface marks: no ready mark for surface 0x3 in 100 ms, swapped anyway (pending 21974, ready 16520, late 10) [11/32]
+2026-11-30 18:37:33.881 Df kernel[0:2cf2] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x3, which was not pending (after its timeout?) [11/16]
+2026-11-30 18:37:33.881 Df kernel[0:2cf2] (XeGfxAccel) NMXAccel: surface marks: ready for surface 0x3, which was not pending (after its timeout?) [11/16]
+2026-11-30 18:37:35.444 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 4825 total (pre=0 split=2764 barrier=2061, 64612.3 MB), last split 64x64
+2026-11-30 18:37:36.078 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer frame: 100 ms = commit->GPU 11 + GPU 26 + end->done 62 (pre_wait -26 fence 0 retire 0 pub 0 fin 62) ms, 1 part(s)
+2026-11-30 18:37:36.818 Df WindowServer[693:2837] (NVMTLDriver) NVMTL: WindowServer marks: 22311 composites, 282 over 50 ms, worst 690 ms; open holds 2 on 2 surface(s), most 1 on 0x3
+2026-11-30 18:37:36.818 Df WindowServer[693:2837] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 383, avg 43.4 ms (max 457.4) = commit->GPU 29.6 (max 257.5) + GPU 8.0 (max 58.0) + end->done 5.8 (max 257.7) ms; 1.0 parts each; 0 without GPU timing
+2026-11-30 18:37:37.187 Df WindowServer[693:1fae] (NVMTLDriver) NVMTL: WindowServer frame: 111 ms = commit->GPU 85 + GPU 25 + end->done 0 (pre_wait -25 fence 0 retire 0 pub 0 fin 0) ms, 1 part(s)
+2026-11-30 18:37:37.444 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6047 total (pre=0 split=3278 barrier=2769, 76462.2 MB), last split 2880x1920
+2026-11-30 18:37:38.331 Df WindowServer[693:1fae] (NVMTLDriver) NVMTL: WindowServer frame: 226 ms = commit->GPU 177 + GPU 48 + end->done 0 (pre_wait -48 fence 0 retire 0 pub 0 fin 0) ms, 1 part(s)
+2026-11-30 18:37:39.509 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6280 total (pre=0 split=3403 barrier=2877, 79280.0 MB), last split 149x10
+2026-11-30 18:37:41.545 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6347 total (pre=0 split=3440 barrier=2907, 79824.2 MB), last split 64x64
+2026-11-30 18:37:44.710 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6357 total (pre=0 split=3444 barrier=2913, 79909.2 MB), last split 64x64
+2026-11-30 18:37:44.746 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer marks: 22478 composites, 293 over 50 ms, worst 690 ms; open holds 3 on 2 surface(s), most 2 on 0x3
+2026-11-30 18:37:44.746 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 167, avg 18.7 ms (max 270.1) = commit->GPU 14.3 (max 246.5) + GPU 3.9 (max 48.8) + end->done 0.6 (max 4.0) ms; 1.0 parts each; 2 without GPU timing
+2026-11-30 18:37:47.111 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6401 total (pre=0 split=3470 barrier=2931, 80378.5 MB), last split 1170x742
+2026-11-30 18:37:49.275 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6448 total (pre=0 split=3490 barrier=2958, 80746.3 MB), last split 1170x742
+2026-11-30 18:37:52.526 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 6450 total (pre=0 split=3491 barrier=2959, 80749.6 MB), last split 64x64
+2026-11-30 18:37:52.538 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer marks: 22521 composites, 293 over 50 ms, worst 690 ms; open holds 3 on 2 surface(s), most 2 on 0x2
+2026-11-30 18:37:52.538 Df WindowServer[693:308e] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 43, avg 7.9 ms (max 22.9) = commit->GPU 5.4 (max 17.9) + GPU 1.8 (max 18.4) + end->done 0.6 (max 3.1) ms; 1.0 parts each; 0 without GPU timing
+2026-11-30 18:37:53.976 Df WindowServer[693:308f] (NVMTLDriver) NVMTL: WindowServer frame: 113 ms = commit->GPU 84 + GPU 29 + end->done 0 (pre_wait -28 fence 0 retire 0 pub 0 fin 0) ms, 1 part(s)
+2026-11-30 18:37:55.459 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 7038 total (pre=0 split=3823 barrier=3215, 86430.6 MB), last split 1170x742
+2026-11-30 18:37:57.542 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer marks: 22970 composites, 315 over 50 ms, worst 690 ms; open holds 1 on 1 surface(s), most 1 on 0x4
+2026-11-30 18:37:57.542 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 449, avg 8.8 ms (max 223.8) = commit->GPU 6.6 (max 221.6) + GPU 1.5 (max 62.9) + end->done 0.6 (max 11.2) ms; 1.0 parts each; 0 without GPU timing
+2026-11-30 18:38:00.002 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 7082 total (pre=0 split=3843 barrier=3239, 86844.1 MB), last split 368x64
+2026-11-30 18:38:02.208 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 7089 total (pre=0 split=3848 barrier=3241, 86949.7 MB), last split 64x64
+2026-11-30 18:38:02.542 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer marks: 23577 composites, 317 over 50 ms, worst 690 ms; open holds 0 on 0 surface(s), most 0 on 0
+2026-11-30 18:38:02.542 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 607, avg 7.4 ms (max 54.7) = commit->GPU 3.8 (max 46.5) + GPU 3.2 (max 15.5) + end->done 0.4 (max 4.7) ms; 1.0 parts each; 0 without GPU timing
+2026-11-30 18:38:07.200 Df WindowServer[693:d88] (NVMTLDriver) NVMTL: xe-snap lazy self-snap copies 7102 total (pre=0 split=3854 barrier=3248, 87090.6 MB), last split 64x64
+2026-11-30 18:38:07.553 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer marks: 24134 composites, 317 over 50 ms, worst 690 ms; open holds 1 on 1 surface(s), most 1 on 0x4
+2026-11-30 18:38:07.553 Df WindowServer[693:2cf2] (NVMTLDriver) NVMTL: WindowServer frames (5 s): 557, avg 8.2 ms (max 34.5) = commit->GPU 4.1 (max 19.2) + GPU 3.9 (max 15.1) + end->done 0.3 (max 3.1) ms; 1.0 parts each; 0 without GPU timing

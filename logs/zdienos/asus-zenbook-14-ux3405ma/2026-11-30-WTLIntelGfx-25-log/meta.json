@@ -1,0 +1,19 @@
+{
+ "collected": "2026-11-30",
+ "component": "",
+ "files": {
+  "c7268030533-1-log.txt": "ee69b08731fc2c1269966bb7a08dc37530d1aa2f91865db4617a64d5f7834d2b"
+ },
+ "issue_title": "xeintelfb: claim the hardware cursor at open, arm it when the firmware framebuffer has moved",
+ "kexts": {},
+ "machine": "asus-zenbook-14-ux3405ma",
+ "macos_build": "",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/pull/25#issuecomment-7268030533",
+ "username": "zdienos"
+}

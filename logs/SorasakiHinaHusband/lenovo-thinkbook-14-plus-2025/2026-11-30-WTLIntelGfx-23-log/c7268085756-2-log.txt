@@ -1,0 +1,9 @@
+10:56:28      WindowServer starts        (ps reported 18:56:28 -- see the clock note)
+10:59:50.497  NVDisplayPipe::initFramebufferResource(index 0): scanout gate CLOSED -> NULL
+10:59:51.517  NVDisplayPipe::initFramebufferResource(head 4, index 0, res ...)
+              -> vidmem ... over the LIVE SCANOUT
+                 phys 0x70800000  3072 x 1920  pitch 12288  (23593088 bytes)
+10:59:52.555  iop: debug.nvaccel_iop=1 -- capabilities published, transaction hooks OPEN
+11:00:02.518  iop: debug.nvaccel_iop=1   (sequence run a second time)
+11:00:04.590  NVDisplayPipe::initFramebufferResource(head 4, index 0, res ...)
+              -> vidmem ... over the LIVE SCANOUT  (again)

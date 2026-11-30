@@ -1,0 +1,21 @@
+{
+ "collected": "2026-11-30",
+ "component": "",
+ "files": {
+  "issue-1-log.txt": "e01f605b2ac6c799f12546c9ba4a4b48e9d34c2ab2a10c313b2fb4ffd7c11a14",
+  "issue-2-kernel-log.txt": "e660422ce742ebdf2755542d559bc55dc4e0592558590fc1e57a37f643593fc4",
+  "issue-3-kernel-log.txt": "cb6b1956847f8b9b93b4c7c6290a19fed771232b56026b450496e0adcd0ee124"
+ },
+ "issue_title": "Xegfx on 7d55 Huawei matebook 14",
+ "kexts": {},
+ "machine": "huawei-matebook-14-2024",
+ "macos_build": "",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/29",
+ "username": "doahKiiN"
+}

@@ -1,0 +1,22 @@
++-o XeGfxIntelFramebuffer  <class XeGfxIntelFramebuffer, id 0x10000053c, registered, matched, active, busy 0 (2 ms), retain 16>
+  | {
+  |   "IOClass" = "XeGfxIntelFramebuffer"
+  |   "CFBundleIdentifier" = "org.watchthelight.XeGfxIntelFB"
+  |   "IOProviderClass" = "IOPCIDevice"
+  |   "IOPMStrictTreeOrder" = Yes
+  |   "IONDRVFramebufferGeneration" = <0200000002000000>
+  |   "IOPowerManagement" = {"CapabilityFlags"=0,"ChildProxyPowerState"=18446744073709551615,"CurrentPowerState"=0}
+  |   "IOFBUIScale" = <00000000>
+  |   "IOProbeScore" = 20001
+  |   "IONameMatch" = "display"
+  |   "IOPCIMatch" = "0x7d518086 0x7d558086 0x7d678086"
+  |   "IOMatchCategory" = "IOFramebuffer"
+  |   "IOFBIntegrated" = Yes
+  |   "IONameMatched" = "display"
+  |   "IOPersonalityPublisher" = "org.watchthelight.XeGfxIntelFB"
+  |   "CFBundleIdentifierKernel" = "org.watchthelight.XeGfxIntelFB"
+  | }
+  | 
+  +-o AppleMCCSControlModule  <class AppleMCCSControlModule, id 0x10000057f, registered, matched, active, busy 0 (0 ms), retain 7>
+  +-o AppleUpstreamUserClientDriver  <class AppleUpstreamUserClientDriver, id 0x100000580, registered, matched, active, busy 0 (0 ms), retain 5>
+  +-o AGPM  <class AGPM, id 0x100000589, registered, matched, active, busy 0 (1 ms), retain 8>

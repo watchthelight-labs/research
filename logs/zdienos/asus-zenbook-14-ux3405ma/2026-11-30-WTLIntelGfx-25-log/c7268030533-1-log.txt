@@ -1,0 +1,5 @@
+hw cursor test: xeintelfb-curtest set, curArm() fails for this whole boot
+hw cursor waiting: display not as needed (cur 00000000 surf fec00000 end fffc7000 buf 07ff0000 ctl 84000008)
+hw cursor image 1: declined 0x0
+hw cursor waiting: display not as needed (cur 00000000 surf 80000000 end 813c7000 buf 07ff0000 ctl 84000008)
+hw cursor off: display not as the GOP left it (cur 00000000 surf 80000000 end 813c7000 buf 07ff0000 ctl 84000008) [curtest]

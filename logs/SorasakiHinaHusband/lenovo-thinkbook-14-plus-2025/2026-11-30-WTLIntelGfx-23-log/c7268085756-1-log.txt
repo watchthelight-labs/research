@@ -1,0 +1,11 @@
+nvaccel_iop            = 1
+nvaccel_iop_ok         = 0
+nvaccel_iop_fail       = 0
+nvaccel_iop_empty      = 0
+nvaccel_iop_ok_h0..h4  = 0
+nvaccel_iop_vbl_pipe   = -1
+nvaccel_iop_vbl_hit    = 0
+nvaccel_iop_vbl_miss   = 0
+nvaccel_pipe_init      = 3
+nvaccel_xeflip_flips   = 0
+xegfx_stage = 7   xegfx_agdc = 1   xegfx_agdc_k5 = 1   nvaccelfb = 1

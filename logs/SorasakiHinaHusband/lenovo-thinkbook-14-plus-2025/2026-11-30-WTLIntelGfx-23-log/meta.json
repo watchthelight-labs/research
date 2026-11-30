@@ -1,0 +1,20 @@
+{
+ "collected": "2026-11-30",
+ "component": "",
+ "files": {
+  "c7268101023-1-log.txt": "884be6d54c68e4812c5890882a0e7b270613962f6b9d3755f58ae668defa1e80",
+  "c7268101023-2-ioreg.txt": "39da20f1f7b776e8f724c3ad4528f159909c2447db2fffc008a975f38cc2cffb"
+ },
+ "issue_title": "Display takeover ends at iop_vbl_pipe = -1 on 8086:7D51 (ThinkBook 14+ 2025, U5-225H, macOS 26.7.3)",
+ "kexts": {},
+ "machine": "lenovo-thinkbook-14-plus-2025",
+ "macos_build": "",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023",
+ "username": "SorasakiHinaHusband"
+}

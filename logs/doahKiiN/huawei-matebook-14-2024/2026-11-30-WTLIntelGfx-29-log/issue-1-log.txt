@@ -1,0 +1,79 @@
+# MTL-H `8086:7D55` (Huawei MateBook 14 2024, 2880×1920@120 OLED): Safari video-layer tearing + WindowServer stalls up to 690 ms
+
+> Ready to paste as a GitHub issue at `watchthelight-labs/WTLIntelGfx`. Attach the photo and the two text files listed at the end.
+
+## Hardware / software
+
+| | |
+|---|---|
+| Laptop | Huawei MateBook 14 2024 (`FLMH-XX-PCB`) |
+| CPU / GPU | Core Ultra 7 155H, Intel Arc Xe-LPG `8086:7D55` (Meteor Lake-H) |
+| Panel | internal eDP OLED, 2880×1920 @ 120 Hz, DPCD AUX brightness |
+| macOS | Sequoia 15.8.1 |
+| Kexts | XeGfxIntelFB 0.9.8, XeGfxAccel 0.9.8, XeGfxAGDC 0.1.1 |
+| Tree | `main` @ `a848e5a` + local fork branch (see "Local modifications" — please read before digging) |
+
+## What works well (thank you!)
+
+- Accelerated WindowServer through NVMTLDriver, desktop up ~3 s after login.
+- Zero-copy page flip: `debug.nvaccel_xeflip_flips: 8160`, `debug.nvaccel_xeflip_copied: 0`.
+- HW cursor: `hw cursor ready: 256x256 ARGB at GGTT fffa0000`.
+- 120 Hz VBL, OLED DPCD AUX brightness, window dragging with no trails.
+
+## Problem 1: torn / diagonal cut inside Safari content (YouTube)
+
+**Symptom:** during the YouTube fullscreen transition in Safari, and sometimes during playback, the **Safari content area** shows a mix of two frames. The boundary is a ragged horizontal line made of short horizontal dashes, plus a diagonal step (photo attached). Menu bar, Dock, window chrome and the rest of the desktop stay clean, so scanout/flip looks fine.
+
+**Configuration when it happens:**
+- `com.apple.WebKit.GPU`, `com.apple.WebKit.WebContent`, `Safari`, `VTDecoderXPCService` and `VTEncoderXPCService` are **denied** in `nvmtl-allow.txt`. WebKit paints on the CPU, video is decoded in software, and only WindowServer composites through NVMTL.
+- WindowServer composites per frame (`xe-pass` capture): NV12 1920×1080 video (`surf 901`, planes fmt 10 + fmt 30), a 1761×954 BGRA overlay (`surf 889`) and 1024×1024 BGRA page tiles (`surf 252/191/174/92`) into a 1810×1019 intermediate, then into the 2880×1920 target.
+
+**Ruled out on our side** (by logs and by targeted changes):
+- flip timeouts (`xeflip_kept == surface_gpu_timeouts == 11`, artefact never spans the whole panel);
+- linear `rowPitch` mismatch (the rest of the video is geometrically correct);
+- IOSurface ID reuse collisions;
+- NV12 chroma-plane offset (colours are correct);
+- CCS (we run `INTEL_DEBUG=noccs`).
+
+## Problem 2: freezes
+
+1. **WindowServer frame stalls** (observed, from our fork's timing log, see below): typical frame 7–10 ms, but spikes up to **615 / 690 ms**, almost all in `commit->GPU`, while the GPU time stays small:
+
+```
+WindowServer frame: 615 ms = commit->GPU 545 + GPU 64 + end->done 5 (... fin 3) ms
+WindowServer frame: 690 ms = commit->GPU 587 + GPU 25 + end->done 77 (... fin 76) ms
+WindowServer frame: 366 ms = commit->GPU 223 + GPU 22 + end->done 120 (... fin 120) ms
+WindowServer marks: 22478 composites, 293 over 50 ms, worst 690 ms; open holds 3 on 2 surface(s)
+NMXAccel: surface marks: no ready mark for surface 0x4 in 100 ms, swapped anyway (pending 21771, ready 16361, late 7)
+```
+
+   kext counters at the same time: `nvaccel_surface_gpu_waits 7911`, `gpu_timeouts 11`, `gpu_wait_max_us 101316`.
+
+2. **The first window minimize (genie) after boot stutters**, later ones are smooth. Looks like cold Metal → SPIR-V → ANV compilation, but I have not confirmed that.
+3. **Video inside Safari freezes while audio keeps playing.**
+
+## Local modifications (important)
+
+The data above comes from a fork (`main@a848e5a` + 2 commits + uncommitted work, about 15 files, mostly `plugin/`). The changes were made while chasing window-drag ghosting on this machine:
+
+- explicit-clear / DONTCARE handling, FBFETCH for WindowServer, a "lazy self-snap" copy for passes that sample their own attachment;
+- the `WindowServer frame:` / `marks:` timing logs and `xe-pass` / `xe-hostro` tracing (these log lines do **not** exist on `main`);
+- Vulkan barrier fix for the snap copy, `kIOSurfaceLockAvoidSync` in the surface-dirty path;
+- a newer, **not yet tested** change: `nvmtl.ahead` no longer holds `@synchronized([NVMTLCommandBuffer class])` across buffer sync-in + `vkQueueSubmit`, and `NVMTL_GSUB_INFLIGHT` is capped at 4. This is our attempt at the `commit->GPU` stalls above.
+
+So some of this may be our own regression and not yours. I can share the full diff, or re-test on a clean `main` build if you prefer.
+
+Side observation from the fork: the self-snap path copied about **38 GB in 21 s (~1.8 GB/s)** during the test (`xe-snap ... 41498.5 MB` → `79909.2 MB`, splits up to 2880×1920). That is likely part of our stall problem.
+
+## Questions / hypotheses (none of these are verified)
+
+1. **CPU → GPU coherency for host-imported IOSurfaces on MTL.** The short dashes in the tear look like 16-pixel runs, i.e. 64-byte cache lines. `nvmtl_vk.c` handles the GPU → host direction for N-235 (stale 64-byte lines on 7D67). Is the opposite direction covered on MTL: WebKit/VideoToolbox write on the CPU, and WindowServer samples on the GPU? For example, PAT / 1-way-coherent mapping for imported pages, or a clflush on surface dirty.
+2. **Completion vs. real GPU read.** Can a command buffer be reported complete to CoreAnimation, which then lets VideoToolbox/WebKit reuse the IOSurface, before the GPU has actually finished sampling it?
+3. **GT frequency management.** I could not find GuC SLPC / RPS in the tree. Is the GT left at a firmware default frequency on MTL? At 2880×1920@120 a low fixed clock would explain general slowness.
+4. Is enabling `com.apple.WebKit.GPU` on NVMTL expected to work, and is it recommended on Intel? The sandboxed processes we saw only get `vk: zero physical devices through this ICD`.
+
+## Attachments
+
+- `uploaded_media_1795615965974.jpg`: photo of the tear in Safari.
+- `diag-latest.txt` (2026-11-30 18:37:48): kext versions, conf, allow-list, sysctl counters, WindowServer timing log.
+- `xe-pass-latest.txt` (2026-11-30 18:37:33): per-pass trace of the WindowServer composite during YouTube.
