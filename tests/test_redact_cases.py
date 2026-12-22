@@ -102,6 +102,10 @@ HIDE = [
     ("ansi around a key", "\x1b[1mSerial Number (system):\x1b[0m C02ZK1ABCD12\n\x1b[1m  Hardware UUID:\x1b[0m 1A2B3C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D\n", ["C02ZK1ABCD12", "1A2B3C4D"], ["Serial Number (system): "]),
     ("keychain and wifi keys", 'keychain: "/Library/Keychains/System.keychain"\n    "acct"<blob>="Doe Family 5G"\n    "svce"<blob>="AirPort"\n<key>wifi.network.ssid.Doe Guest 5G</key>\nwifi.network.ssid.DoeFamily5G\n',
      ["Doe"], ['"svce"<blob>="AirPort"', "<key>wifi.network.ssid.", "</key>"]),
+    # finding 8: texts that changed on a second run
+    ("unc paths", "\\\\JANES-PC\\share\n\\\\jdoe-nas.local\\x and \\\\HOST-7\\share", ["JANES-PC", "jdoe-nas"], ["\\share", "\\\\HOST-7\\share"]),
+    ("mixed e-mail forms", "Contact: <jane@example.org>\nmailto:jane@example.org\nJane Doe (jane@example.org)\nJANE@EXAMPLE.ORG\njane@example.org, jane@Example.org", ["jane@", "JANE@"], ["Contact: <", "mailto:"]),
+    ("a token behind a key and a lone carriage return", "Current Wi-Fi Network: ssid\r\nChannel: 6\r\r\nx", ["ssid"], ["Channel: 6\nx"]),
     # finding 18: the one-line form of OpenCore
     ("opencore setting line", "00:121 00:008 OC: Setting SSN C02ZK1ABCD12 MLB C02912345ABCDEFG1 SmUUID 1A2B3C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D ROM a45e60123456",
      ["C02ZK1ABCD12", "C02912345ABCDEFG1", "1A2B3C4D", "a45e60123456"], ["OC: Setting SSN "]),

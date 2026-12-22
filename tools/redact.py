@@ -13,6 +13,7 @@ Works on Python 3.9 (the macOS system Python). tests/test_redact_cases.py has on
 """
 import argparse
 import base64
+import bisect
 import binascii
 import json
 import re
@@ -101,6 +102,8 @@ NAMES = [
     # fish, zsh themes and powerline put the user and host before a folder: "jdoe@box ~/src> ", "╭─jdoe@box ~/src ‹main›", "jdoe in ~/src"
     (re.compile(rf"(?m)^[^\w\n]{{0,6}}({HOSTNAME})@({HOSTNAME}) (?=[~/])"), ("USER", "HOST")),
     (re.compile(rf"(?m)^({NAME}) in (?=[~/])"), ("USER",)),
+    # the machine of a UNC path
+    (re.compile(r"(?<![\w\\])\\\\([A-Za-z0-9][\w.-]*)(?=\\)"), ("HOST",)),
     # windows: whoami prints host\user, Get-ComputerInfo prints CsUserName like that
     (re.compile(r"(?m)^(?:[$>#] ?|PS [^>\n]*> ?)?whoami\b[^\n]*\n[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
     (re.compile(r"(?mi)^[ \t]*(?:CsUserName|UserName|Logon ?Name)[ \t.]*:[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
@@ -481,8 +484,18 @@ def known_values(table: dict, text: str):
 
 
 def replace_known(text: str, table: dict) -> str:
+    """every known value, but not inside a token that stands there already ("ssid" in "SSID-1")"""
     regex, tokens = known_values(table, text)
-    return regex.sub(lambda m: tokens.get(m.group(0).lower(), m.group(0)), text) if regex else text
+    if not regex:
+        return text
+    spans = [m.span() for m in TOKEN.finditer(text)]
+    starts = [a for a, _ in spans]
+
+    def sub(m):
+        i = bisect.bisect_right(starts, m.start()) - 1
+        inside = (i >= 0 and m.start() < spans[i][1]) or (i + 1 < len(spans) and spans[i + 1][0] < m.end())
+        return m.group(0) if inside else tokens.get(m.group(0).lower(), m.group(0))
+    return regex.sub(sub, text)
 
 
 def reserve(text: str, machine: str, mapping: dict):
