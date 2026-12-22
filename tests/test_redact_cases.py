@@ -2,6 +2,7 @@
 # <wtl> project: research | file: tests/test_redact_cases.py | author: watchthelight </wtl>
 """One small text per way a log can identify somebody, each on a fresh map, plus texts that must stay as they are.
 All values are made up. Run: python tests/test_redact_cases.py [word in the case name]"""
+import collections
 import re
 import sys
 import time
@@ -226,6 +227,19 @@ STRESS = {"blank lines": "\n", "blank lines with spaces": "\n  ", "spaces": " ",
           "words": "word ", "curl": "curl -x ", "login": "login a ", "machine": "machine a ", "authorization": "authorization: ", "token": "token=", "equals": "a=", "colon space": ": ", "paths": "/Users/a ", "versions": "1.2.3.4 ", "uuid": "0-", "scan": "a b "}
 
 
+def seconds(work, limit):
+    """how long work() takes; above the limit the best of four runs, so that a busy machine is not taken for a slow pattern"""
+    best = None
+    for _ in range(4):
+        t0 = time.perf_counter()
+        work()
+        took = time.perf_counter() - t0
+        best = took if best is None else min(best, took)
+        if best <= limit or best > 20 * limit:
+            break
+    return best
+
+
 def slow(limit):
     """(pattern, input) pairs that take longer than limit seconds over SIZE characters. A hundredth and a tenth of the text go first: a
     pattern that is quadratic on them would need far too long on the full text, and is reported without it."""
@@ -235,11 +249,9 @@ def slow(limit):
             for size, allowed in ((SIZE // 50, 0.03), (SIZE // 10, limit / 20), (SIZE, limit)):
                 text = (unit * (size // len(unit) + 1))[:size]
                 for variant in (text, "x" + text + "!", text + "\n" + text[:1000]):
-                    t0 = time.time()
-                    for _ in regex.finditer(variant):
-                        pass
-                    if time.time() - t0 > allowed:
-                        found.append(f"{name} on {what}: {time.time() - t0:.1f} s for {size} characters")
+                    took = seconds(lambda r=regex, v=variant: collections.deque(r.finditer(v), 0), allowed)
+                    if took > allowed:
+                        found.append(f"{name} on {what}: {took:.2f} s for {size} characters")
                         break
                 else:
                     continue
@@ -268,17 +280,14 @@ def key_shapes(limit):
                 unit = "<key>" + word + "</key><string>" + WRONG[(n + j) % len(WRONG)]
             line = (unit * (size // len(unit) + 1))[:size]
             for name, regex in regexes:
-                t0 = time.time()
-                for _ in regex.finditer(line):
-                    pass
-                if time.time() - t0 > limit:
-                    found.append(f"{name} on {unit!r} repeated: {time.time() - t0:.1f} s")
+                took = seconds(lambda r=regex, v=line: collections.deque(r.finditer(v), 0), limit)
+                if took > limit:
+                    found.append(f"{name} on {unit!r} repeated: {took:.2f} s")
             if j % 3:
                 continue
-            t0 = time.time()
-            leftovers(redact(line, "jane/box", {})[0])
-            if time.time() - t0 > 6:
-                found.append(f"redact and gate on {unit!r} repeated: {time.time() - t0:.1f} s")
+            took = seconds(lambda v=line: leftovers(redact(v, "jane/box", {})[0]), 6)
+            if took > 6:
+                found.append(f"redact and gate on {unit!r} repeated: {took:.1f} s")
     return sorted(set(found))
 
 
