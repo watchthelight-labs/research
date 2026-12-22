@@ -8,7 +8,7 @@ From local files:
   python tools/ingest.py --map <private map> --user watchthelight --machine lenovo-legion-5-15iax10 \
       --source N-218 --project project-legion --component boot --topic boot FILE...
 
-A file that still looks identifying after redaction is not written; the run stops with exit code 2.
+A post or set of files that still looks identifying after redaction is not written; the rest is, and the exit code is 2.
 Already ingested sources (comment URLs, file hashes) are skipped, so running it twice adds nothing.
 Machine details (model, board, CPU, GPU, chips, macOS builds) go into machines.json with --model etc.
 Python 3.9+, stdlib only; --issue needs the gh CLI.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import index  # noqa: E402
-from redact import VERSION as REDACT_VERSION, leftovers, load_map, redact, save_map  # noqa: E402
+from redact import VERSION as REDACT_VERSION, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "logs"
@@ -64,8 +64,17 @@ def gh_json(path: str):
     out = subprocess.run(["gh", "api", "--paginate", path], capture_output=True, text=True, encoding="utf-8")
     if out.returncode:
         sys.exit(f"gh api {path}: {out.stderr.strip()}")
-    # --paginate concatenates JSON arrays as ][ ; join them
-    return json.loads(out.stdout.replace("]\n[", ",").replace("][", ","))
+    return join_pages(out.stdout)
+
+
+def join_pages(text: str):
+    """--paginate can print one JSON document per page: read them one by one and join the lists"""
+    decoder, text, pages = json.JSONDecoder(), text.strip(), []
+    while text:
+        page, end = decoder.raw_decode(text)
+        pages.append(page)
+        text = text[end:].lstrip()
+    return pages[0] if len(pages) == 1 else [item for page in pages for item in page]
 
 
 def blocks_of(body: str):
@@ -128,30 +137,50 @@ def macos_build(text: str):
     return f"{m.group(1)}{m.group(2).upper()}{m.group(3)}{m.group(4)}" if m else None
 
 
+def free_name(name: str, taken) -> str:
+    """name, or name-2, name-3 ... when it is taken: two logs called opencore.txt must not overwrite each other"""
+    stem, dot, ext = name.rpartition(".") if "." in name[1:] else (name, "", "")
+    out, n = name, 1
+    while out in taken:
+        n += 1
+        out = f"{stem}-{n}{dot}{ext}"
+    return out
+
+
 def write_entry(user, machine, date, source_slug, topic, files, meta, mapping, dry):
     """files: [(name, raw text)]. Redacts all of them first; writes nothing if one is still identifying."""
-    folder = LOGS / user / machine / f"{date}-{source_slug}-{topic}"
-    out, hits_all = [], {}
+    who, topic = f"{user}/{machine}", slug(topic)
+    folder, n = LOGS / user / machine / f"{date}-{source_slug}-{topic}", 1
+    while (folder / "meta.json").exists() and load_json(folder / "meta.json", {}).get("source") != meta["source"]:
+        n += 1      # another post of the same day
+        folder = folder.with_name(f"{date}-{source_slug}-{topic}-{n}")
+    old = load_json(folder / "meta.json", {}).get("files", {})
+    out, hits_all = {}, {}
+    for _, raw in files:
+        reserve(raw, who, mapping)
     for name, raw in files:
-        name = re.sub(r"[^\w.+-]", "_", redact(name, f"{user}/{machine}", mapping)[0])   # names can carry a hostname
-        text, hits = redact(raw, f"{user}/{machine}", mapping)
-        left = leftovers(text, mapping)
+        name = re.sub(r"[^\w.+-]", "_", redact(name, who, mapping)[0])   # names can carry a hostname
+        text, hits = redact(raw, who, mapping)
+        text = text if text.endswith("\n") else text + "\n"
+        left = leftovers(text, mapping) + leftovers(name, mapping)
         if left:
             print(f"REFUSED {folder.relative_to(ROOT)}/{name}: " + "; ".join(left[:5]), file=sys.stderr)
             return None
         for k, v in hits.items():
             hits_all[k] = hits_all.get(k, 0) + v
-        out.append((name, text))
-    meta = dict(meta, username=user, machine=machine, collected=date,
+        out[free_name(name, {**old, **out})] = text
+    if "issue_title" in meta:
+        meta["issue_title"] = redact(meta["issue_title"], who, mapping)[0]
+    meta = dict(meta, username=user, machine=machine, collected=date, topic=topic,
                 redaction={"tool": f"tools/redact.py v{REDACT_VERSION}", "replaced": hits_all},
-                files={n: hashlib.sha256(t.encode()).hexdigest() for n, t in out})
+                files={**old, **{n: hashlib.sha256(t.encode()).hexdigest() for n, t in out.items()}})
     if dry:
         print(f"would write {folder.relative_to(ROOT)} ({len(out)} files, replaced {hits_all or 'nothing'})")
         return folder
     folder.mkdir(parents=True, exist_ok=True)
-    for name, text in out:
+    for name, text in out.items():
         with open(folder / name, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text if text.endswith("\n") else text + "\n")
+            f.write(text)
     save_json(folder / "meta.json", meta)
     print(f"wrote {folder.relative_to(ROOT)} ({len(out)} files, replaced {hits_all or 'nothing'})")
     return folder
@@ -166,14 +195,11 @@ def ingest_issue(a, mapping, ledger, machines):
     comments = gh_json(f"repos/{owner}/{repo}/issues/{num}/comments")
     posts = [(issue["html_url"], issue["user"]["login"], issue["created_at"], issue.get("body") or "")]
     posts += [(c["html_url"], c["user"]["login"], c["created_at"], c.get("body") or "") for c in comments]
-    wrote = 0
-    for url, user, created, body in posts:
-        if url in ledger or (user == SELF and not a.include_self):
-            continue
-        items = blocks_of(body)
-        if not items:
-            continue
-        machine = machine_for(user, a.machine, machines)
+    todo = [(url, user, created, body, blocks_of(body)) for url, user, created, body in posts
+            if url not in ledger and (user != SELF or a.include_self)]
+    todo = [(*t, machine_for(t[1], a.machine, machines)) for t in todo if t[4]]     # asks before anything is written
+    wrote, refused = 0, 0
+    for url, user, created, body, items, machine in todo:
         files = []
         for n, (kind, val) in enumerate(items, 1):
             try:
@@ -192,13 +218,14 @@ def ingest_issue(a, mapping, ledger, machines):
         folder = write_entry(user, machine, date, f"{repo}-{num}", a.topic or topic_of(files[0][1]), files, meta,
                              mapping, a.dry_run)
         if folder is None:
-            return 2
+            refused += 1
+            continue
         if not a.dry_run:
             ledger[url] = str(folder.relative_to(ROOT)).replace("\\", "/")
             note_machine(machines, user, machine, a, build)
         wrote += 1
-    print(f"{wrote} new post(s) from {owner}/{repo}#{num}")
-    return 0
+    print(f"{wrote} new post(s) from {owner}/{repo}#{num}" + (f", {refused} refused" if refused else ""))
+    return 2 if refused else 0
 
 
 def ingest_files(a, mapping, ledger, machines):
@@ -252,7 +279,7 @@ def main():
     ledger = load_json(LEDGER, {})
     machines = load_json(MACHINES, {})
     rc = ingest_issue(a, mapping, ledger, machines) if a.issue else ingest_files(a, mapping, ledger, machines)
-    if rc == 0 and not a.dry_run:
+    if not a.dry_run:       # also after a refusal: what was written needs its tokens and its ledger entry
         save_map(a.map, mapping)
         save_json(LEDGER, ledger)
         save_json(MACHINES, machines)

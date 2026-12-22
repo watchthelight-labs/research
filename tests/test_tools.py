@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# <wtl> project: research | file: tests/test_tools.py | author: watchthelight </wtl>
+"""ingest.py, index.py, privacy_check.py --fix and related_watch.py on made-up data in a temporary folder: no network,
+no gh, nothing in the repo is touched. Run: python tests/test_tools.py"""
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import os
+import sys
+import tempfile
+import urllib.error
+from pathlib import Path
+
+os.environ.setdefault("SINCE", "2026-01-01T00:00:00Z")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import index  # noqa: E402
+import ingest  # noqa: E402
+import privacy_check  # noqa: E402
+import related_watch as watch  # noqa: E402
+
+CHECKS = []
+
+
+def check(name, ok, seen=""):
+    CHECKS.append(bool(ok))
+    print(f"{'ok  ' if ok else 'FAIL'} {name}" + (f": {seen!r}" if not ok else ""))
+
+
+def quiet(fn, *a):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        try:
+            return fn(*a), out.getvalue()
+        except SystemExit as e:
+            return e.code, out.getvalue()
+
+
+def test_pages():
+    body = {"body": "a[1][2] and ]\n["}
+    check("one page", ingest.join_pages(json.dumps([body])) == [body])
+    check("pages are joined, the text inside a post is not changed", ingest.join_pages(json.dumps([body]) + json.dumps([body]) + "\n[]") == [body, body])
+    check("a single object", ingest.join_pages('{"title": "x"}\n') == {"title": "x"})
+
+
+def args(**kw):
+    base = dict.fromkeys(("issue", "user", "machine", "source", "project", "component", "topic", "date", "macos_build", "opencore",
+                          "model", "board", "cpu", "gpu", "chips"))
+    return argparse.Namespace(**{**base, "include_self": False, "dry_run": False, "files": [], **kw})
+
+
+def test_issue(root):
+    def post(n, text, user="jane", day="20"):
+        return {"html_url": f"https://github.com/o/r/issues/7#issuecomment-{n}", "user": {"login": user}, "body": text,
+                "created_at": f"2026-10-{day}T10:00:00Z"}
+    block = "```\n" + "\n".join(["panic(cpu 0)", "Darwin Janes-MacBook.local 25.0.0 Darwin Kernel Version 25.0.0", "a", "b", "c[1][2]"]) + "\n```"
+    issue = {"html_url": "https://github.com/o/r/issues/7", "user": {"login": "watchthelight"}, "body": "x", "title": "wifi on Janes-MacBook.local",
+             "created_at": "2026-10-20T09:00:00Z"}
+    posts = [post(1, block), post(2, block + '\n```\npassword: "hunter2hunter2"\n1\n2\n3\n4\n```'), post(3, block.replace("cpu 0", "cpu 3")), post(4, "thanks")]
+    ingest.gh_json = lambda path: posts if path.endswith("/comments") else issue
+    mapping, ledger, machines = {"version": 1, "machines": {}}, {}, {}
+    a = args(issue="https://github.com/o/r/issues/7", machine="box")
+    rc, out = quiet(ingest.ingest_issue, a, mapping, ledger, machines)
+    sets = sorted(p.parent.name for p in root.glob("logs/*/*/*/meta.json"))
+    check("a refused post does not stop the others, exit code 2", rc == 2 and len(ledger) == 2 and "REFUSED" in out, (rc, sorted(ledger), out))
+    check("two posts of one day keep a folder each", sets == ["2026-10-20-r-7-panic", "2026-10-20-r-7-panic-2"], sets)
+    metas = [json.loads(p.read_text(encoding="utf-8")) for p in root.glob("logs/*/*/*/meta.json")]
+    check("the title is redacted", all(m["issue_title"] == "wifi on HOST-1.local" for m in metas), [m["issue_title"] for m in metas])
+    check("the hash is the one of the file", all(hashlib.sha256((p.parent / n).read_bytes()).hexdigest() == h
+          for p in root.glob("logs/*/*/*/meta.json") for n, h in json.loads(p.read_text(encoding="utf-8"))["files"].items()))
+    check("the log text is unchanged where nothing identifies", all("c[1][2]" in f.read_text(encoding="utf-8") for f in root.glob("logs/*/*/*/*.txt")))
+    before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    rc, _ = quiet(ingest.ingest_issue, a, mapping, ledger, machines)
+    check("a second run adds nothing", before == {p: p.read_bytes() for p in root.rglob("*") if p.is_file()} and rc == 2)
+
+
+def test_files(root):
+    mapping, ledger, machines, paths = {"version": 1, "machines": {}}, {}, {}, []
+    for n in "12":
+        (root / f"in{n}").mkdir()
+        (root / f"in{n}" / "opencore.txt").write_text(f"00:000 00:000 OCB: OpenCore {n}\n", encoding="utf-8")
+        paths.append(str(root / f"in{n}" / "opencore.txt"))
+    a = args(user="joe", machine="box", source="N-1", project="project-legion", topic="Kernel Log", date="2026-10-21", files=paths)
+    rc, out = quiet(ingest.ingest_files, a, mapping, ledger, machines)
+    folder = root / "logs/joe/box/2026-10-21-n-1-kernel-log"
+    check("equal file names are both kept", rc == 0 and sorted(p.name for p in folder.glob("*.txt")) == ["opencore-2.txt", "opencore.txt"], out)
+    (root / "machines.json").write_text(json.dumps(machines), encoding="utf-8")
+    old = root / "logs/joe/box/2026-10-22-old-name-7-kernel-log"
+    old.mkdir()
+    (old / "meta.json").write_text(json.dumps({"source": "https://github.com/o/r/issues/7", "project": "old-name", "collected": "2026-10-22", "username": "joe",
+                                               "machine": "box", "files": {}}), encoding="utf-8")
+    index.build()
+    text = (root / "INDEX.md").read_text(encoding="utf-8")
+    check("the index shows the whole topic", text.count("| kernel-log |") == 2, text)
+
+
+def test_rescrub(root):
+    folder = root / "logs/jane/box"
+    for day, text in (("01", "host Janes-Box here\n"), ("02", "Hostname: Janes-Box\n\"IOMACAddress\" = <a45e60123456>\n"), ("03", "ether MAC-1\n")):
+        (folder / f"2026-11-{day}-a-log").mkdir(parents=True)
+        (folder / f"2026-11-{day}-a-log/x.txt").write_text(text, encoding="utf-8", newline="\n")
+        (folder / f"2026-11-{day}-a-log/meta.json").write_text(json.dumps({"files": {}}), encoding="utf-8")
+    n = privacy_check.rescrub({"version": 1, "machines": {}})
+    seen = [(folder / f"2026-11-{d}-a-log/x.txt").read_text(encoding="utf-8") for d in ("01", "02", "03")]
+    check("a value from a later log is replaced in an earlier one, foreign tokens stay apart",
+          n == 2 and seen == ["host HOST-1 here\n", "Hostname: HOST-1\n\"IOMACAddress\" = <MAC-2>\n", "ether MAC-1\n"], (n, seen))
+    check("nothing left to do on a second run", privacy_check.rescrub({"version": 1, "machines": {"jane/box": {"HOST": {"Janes-Box": "HOST-1"}}}}) == 0)
+
+
+def test_watch(root):
+    (root / "scout").mkdir()
+    (root / "scout/watchlist.json").write_text(json.dumps({"targets": {"T": {"related": [{"repo": "a/b"}, {"repo": "gone/x"}]}}}), encoding="utf-8")
+    commit = {"commit": {"message": "fix [x](http://evil) *now*\n\nmore"}}
+
+    def answer(fail):
+        def urlopen(req, timeout=0):
+            url = req.full_url
+            if "gone/x" in url:
+                raise urllib.error.HTTPError(url, 404, "gone", {}, None)
+            if fail and "/commits" in url:
+                raise urllib.error.HTTPError(url, 502, "bad gateway", {}, None)
+            return contextlib.closing(io.BytesIO(json.dumps([commit] * 100 if "/commits" in url else []).encode()))
+        return urlopen
+    watch.time.sleep = lambda s: None
+    for fail in (True, False):
+        watch.urllib.request.urlopen, watch.FAILED[:], watch.HOOK = answer(fail), [], ""
+        rc, out = quiet(watch.main)
+        if fail:
+            check("a failed request fails the run and posts nothing", rc not in (None, 0) and "a/b" not in out, (rc, out))
+        else:
+            check("other people's titles are plain text", "\\[x\\]\\(http://evil\\) \\*now\\*" in out and "[100+ commit(s)]" in out, out)
+            check("a repo that is gone is a warning", rc is None and "::warning::not there any more: gone/x" in out, (rc, out))
+
+
+def main():
+    test_pages()
+    for test in (test_issue, test_files, test_rescrub, test_watch):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            ingest.ROOT = index.ROOT = privacy_check.ROOT = watch.ROOT = root
+            ingest.LOGS, ingest.LEDGER, ingest.MACHINES = root / "logs", root / "logs/ingested.json", root / "machines.json"
+            (root / "logs").mkdir()
+            test(root)
+    print("PASS" if all(CHECKS) else f"FAIL ({CHECKS.count(False)} of {len(CHECKS)})")
+    sys.exit(0 if all(CHECKS) else 1)
+
+
+if __name__ == "__main__":
+    main()
