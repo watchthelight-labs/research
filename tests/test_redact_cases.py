@@ -92,6 +92,7 @@ KEEP = [
                                           "roamed from BSSID SSID-1) on channel 6"),
     ("short hex under a secret's name", "PSK = 0x1234\npsk: 1"), ("secret placeholders", "x-api-key: <redacted>\ntoken: null\ntoken: <private>\npassword: ****"),
     ("words that contain a secret's name", "tokens=12345678\nthe token is wrong\nsetToken:forNetwork:\nUSB token: 123"),
+    ("a password setting", "lock screen password = Never, FileVault off\nrequire password: immediately.\nPassword: Required;\npassword = (disabled)"),
     ("tokens", "MAC-1 SSID-2 HOST-3.local USER-1@HOST-1 ~ % ls\n/Users/USER/x\n\"IOMACAddress\" = <MAC-4>\nSSID: SSID-1, BSSID: MAC-2"),
 ]
 REFUSE = [
@@ -104,6 +105,7 @@ REFUSE = [
     ("jwt", "eyJ" + "a" * 20 + ".eyJ" + "b" * 20 + "." + "c" * 20), ("discord webhook", "https://discord.com/api/webhooks/123456789012345678/" + "aB3-" * 17),
     ("private key", "-----BEGIN OPENSSH PRIVATE KEY-----"),
     ("x-api-key header", "x-api-key: abcdef0123456789abcdef0123456789"), ("api key with a prefix", "my_api_key=abcdef0123456789"),
+    ("a real looking value after a setting's text", "lock screen password = Xk9vQ2mLp4, FileVault off"), ("value with a comma behind it", "password: Xk9vQ2mLp4,"),
     ("bare token", "token=abcd1234efgh5678ijkl9012"), ("basic authorization", "Authorization: Basic dXNlcjpwYXNzd29yZA=="),
     ("quoted authorization", '"Authorization": "Basic dXNlcjpwYXNzd29yZA=="'), ("curl user", "curl -u jane:hunter2xx https://example.org/x"),
     ("curl long user", "curl --user jane:hunter2xx https://example.org/x"), ("netrc", "machine example.org login jane password hunter2hunter2"),

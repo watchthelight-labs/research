@@ -137,6 +137,8 @@ SSID_LIST = re.compile(r"(?<=Ssids)\"?\s*=\s*\((?:\"[^\"\n]*\"|[^)\"\n])*\)")
 
 # a few things are never published, token or not
 WORDS = r"pass(?:phrase|word|wd)|psk|pmk|client[_-]secret|secret[_-]?key|api[_-]?key|(?:access|auth)[_-]?token"
+# a setting's value ("lock screen password = Never, FileVault off") is no password
+SETTING = r"(?:never|always|none|required|optional|enabled|disabled|immediately|unknown|unchanged|default|empty|missing|removed|hidden|redacted|private|null)"
 SECRETS = [
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
     (re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,})"), "GitHub token"),
@@ -148,8 +150,8 @@ SECRETS = [
     (re.compile(r"(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*://[^\s/:@\"'<>]+:[^\s/@\"'<>]{3,}@"), "URL with a password"),
     # an Objective-C selector ("associateToWiFiNetwork:password:is8021X:") names a parameter, it holds no value; "0x1234" is a
     # number, not a key
-    (re.compile(rf"(?i)(?<![A-Za-z0-9])(?:{WORDS})[\"']?[ \t]*[:=][ \t]*(?![A-Za-z]\w*:)[\"']?(?!<?(?:redacted|hidden|private|null|none)\b)"
-                r"(?!0x[0-9a-f]{1,8}\b)[^\s\"']{6,}"), "credential"),
+    (re.compile(rf"(?i)(?<![A-Za-z0-9])(?:{WORDS})[\"']?[ \t]*[:=][ \t]*(?![A-Za-z]\w*:)[\"']?(?![<(]?{SETTING}\b)"
+                r"(?!0x[0-9a-f]{1,8}\b)[^\s\"']{5,}[^\s\"',;.)\]}]"), "credential"),
     (re.compile(r"(?i)(?<![A-Za-z0-9])token[\"']?[ \t]*[:=][ \t]*[\"']?(?=[\w+/=-]{0,64}\d)(?=[\w+/=-]{0,64}[a-z])[\w+/=-]{16,512}"), "credential"),
     (re.compile(r"(?i)\bauthorization[\"']?[ \t]*[:=][ \t]*[\"']?(?:basic|digest|negotiate|token|apikey)[ \t]+(?!<?redacted)[^\s\"']{8,}"), "credential"),
     (re.compile(r"(?i)\b(?:curl|wget|http)\b[^\n]{0,300}?[ \t](?:-u|--user|--proxy-user)[ =]+[\"']?[^\s:\"']+:[^\s\"']{3,}"), "credential"),
