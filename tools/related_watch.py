@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NOISE = re.compile(r"(?i)^(bump|chore\(deps\)|merge branch|ci:|fix typo|typo|translations?|\[bot\])")
 FAILED, GONE = [], set()
 PAGE = 100
+MAX_PAGES = 5          # commits of one repo: at most 500 are read, and the digest says so when there were more
 
 
 def gh(path, params=None, wait=(5, 20)):
@@ -39,7 +40,7 @@ def gh(path, params=None, wait=(5, 20)):
                 data = json.load(r)
             return data["items"] if isinstance(data, dict) and "items" in data else data
         except urllib.error.HTTPError as e:
-            if e.code in (404, 410, 451):
+            if e.code in (404, 410, 451) and not (e.code == 404 and not TOKEN):      # no token: a private repo looks gone too
                 GONE.add(path.split("/repos/", 1)[-1].rsplit("/", 1)[0])
                 return []
             if e.code == 409:       # an empty repository has no commits
@@ -53,13 +54,24 @@ def gh(path, params=None, wait=(5, 20)):
         time.sleep(pause)
 
 
+def gh_pages(path, params):
+    """(items, True when there may be more): up to MAX_PAGES pages of PAGE"""
+    items = []
+    for page in range(1, MAX_PAGES + 1):
+        got = gh(path, {**params, "per_page": PAGE, "page": page}) or []
+        items += got
+        if len(got) < PAGE:
+            return items, False
+    return items, True
+
+
 def text(s, limit):
-    """somebody else's title in a Discord message: no links, no formatting"""
-    return re.sub(r"([\\\[\]()*_~`|<>])", r"\\\1", s[:limit])
+    """somebody else's title in a Discord message: no links, no formatting, no mentions"""
+    return re.sub(r"([\\\[\]()*_~`|<>])", r"\\\1", s[:limit]).replace("@", "@\u200b")
 
 
-def count(found):
-    return f"{len(found)}{'+' if len(found) == PAGE else ''}"
+def count(found, more):
+    return f"{len(found)}{'+' if more else ''}"
 
 
 def main():
@@ -71,14 +83,15 @@ def main():
     lines = []
     for repo, targets in sorted(repos.items()):
         rel = [r for r in gh(f"/repos/{repo}/releases", {"per_page": 5}) or [] if (r.get("published_at") or "") >= SINCE]
-        com = [c for c in gh(f"/repos/{repo}/commits", {"since": SINCE, "per_page": PAGE}) or []
-               if not NOISE.search(c["commit"]["message"].split("\n", 1)[0])]
+        found, more = gh_pages(f"/repos/{repo}/commits", {"since": SINCE})
+        com = [c for c in found if not NOISE.search(c["commit"]["message"].split("\n", 1)[0])]
         if not rel and not com:
             continue
         bits = [f"release [{r['tag_name']}]({r['html_url']})" for r in rel]
         if com:
             first = text(com[0]["commit"]["message"].split("\n", 1)[0], 70)
-            bits.append(f"[{count(com)} commit(s)](https://github.com/{repo}/commits) e.g. \"{first}\"")
+            bits.append(f"[{count(com, more)} commit(s)](https://github.com/{repo}/commits) e.g. \"{first}\""
+                        + (f" (more than {len(found)}: the rest was not read)" if more else ""))
         lines.append(f"**{repo}** ({', '.join(sorted(targets))}): " + "; ".join(bits))
     issues = gh("/search/issues", {"q": f"org:watchthelight-labs updated:>={SINCE[:19]}", "per_page": PAGE}) or []
     for it in issues:
@@ -103,7 +116,7 @@ def main():
             break
         desc, left = desc + line + "\n", left - 1
     desc = desc or "nothing new since " + SINCE
-    payload = {"username": "related-watch", "embeds": [{"title": f"Related projects since {SINCE[:16].replace('T', ' ')} UTC",
+    payload = {"username": "related-watch", "allowed_mentions": {"parse": []}, "embeds": [{"title": f"Related projects since {SINCE[:16].replace('T', ' ')} UTC",
                                                          "description": desc, "color": 0x2ECC71}]}
     if not HOOK:
         print(desc)

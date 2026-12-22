@@ -15,6 +15,7 @@ import urllib.error
 from pathlib import Path
 
 os.environ.setdefault("SINCE", "2026-01-01T00:00:00Z")
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import index  # noqa: E402
 import ingest  # noqa: E402
@@ -133,17 +134,55 @@ def test_watch(root):
                 raise urllib.error.HTTPError(url, 404, "gone", {}, None)
             if fail and "/commits" in url:
                 raise urllib.error.HTTPError(url, 502, "bad gateway", {}, None)
-            return contextlib.closing(io.BytesIO(json.dumps([commit] * 100 if "/commits" in url else []).encode()))
+            return contextlib.closing(io.BytesIO(json.dumps([commit] * 100 if "/commits" in url else []).encode()))      # every page full: there is no end
         return urlopen
-    watch.time.sleep = lambda s: None
-    for fail in (True, False):
-        watch.urllib.request.urlopen, watch.FAILED[:], watch.HOOK = answer(fail), [], ""
+    saved = watch.time.sleep, watch.urllib.request.urlopen, watch.HOOK, watch.TOKEN, watch.FAILED[:], set(watch.GONE)
+    try:
+        watch.time.sleep = lambda s: None
+        watch.TOKEN = "t"
+        for fail in (True, False):
+            watch.urllib.request.urlopen, watch.HOOK = answer(fail), ""
+            watch.FAILED.clear()
+            watch.GONE.clear()
+            rc, out = quiet(watch.main)
+            if fail:
+                check("a failed request fails the run and posts nothing", rc not in (None, 0) and "a/b" not in out, (rc, out))
+            else:
+                check("other people's titles are plain text", "\\[x\\]\\(http://evil\\) \\*now\\*" in out, out)
+                check("a repo that is gone is a warning", rc is None and "::warning::not there any more: gone/x" in out, (rc, out))
+                check("commits are followed over several pages and the limit is said", "[" + str(watch.PAGE * watch.MAX_PAGES) + "+ commit(s)]" in out and "more than" in out, out)
+        watch.FAILED.clear()
+        watch.GONE.clear()
+        watch.TOKEN = ""
+        watch.urllib.request.urlopen = answer(False)
         rc, out = quiet(watch.main)
-        if fail:
-            check("a failed request fails the run and posts nothing", rc not in (None, 0) and "a/b" not in out, (rc, out))
-        else:
-            check("other people's titles are plain text", "\\[x\\]\\(http://evil\\) \\*now\\*" in out and "[100+ commit(s)]" in out, out)
-            check("a repo that is gone is a warning", rc is None and "::warning::not there any more: gone/x" in out, (rc, out))
+        check("without a token a 404 may be a private repo: the run fails", rc not in (None, 0) and "a/b" not in out, (rc, out))
+        watch.TOKEN = "t"
+        sent = []
+
+        def hook(req, timeout=0):
+            if "discord" in req.full_url:
+                sent.append(json.loads(req.data))
+                return io.BytesIO(b"")
+            return answer(False)(req, timeout)
+        commit["commit"]["message"] = "ping @everyone and <@123> @here"
+        watch.FAILED.clear()
+        watch.GONE.clear()
+        watch.urllib.request.urlopen, watch.HOOK = hook, "https://discord.example/api/webhooks/1/x"
+        rc, out = quiet(watch.main)
+        body = json.dumps(sent[0]) if sent else ""
+        check("the digest cannot ping anybody", sent and sent[0].get("allowed_mentions") == {"parse": []} and "@everyone" not in body and "@here" not in body, (rc, body[:300]))
+    finally:
+        watch.time.sleep, watch.urllib.request.urlopen, watch.HOOK, watch.TOKEN = saved[:4]
+        watch.FAILED.clear()
+        watch.GONE.clear()
+        watch.GONE.update(saved[5])
+
+
+def test_workflow(root):
+    steps = [l.strip() for l in (REPO / ".github/workflows/privacy.yml").read_text(encoding="utf-8").splitlines() if l.strip().startswith("- run:")]
+    check("every check of the workflow runs the same way (all show their output, or none do)", len(steps) >= 4 and len({"/dev/null" in s for s in steps}) == 1, steps)
+    check("every test file is a step of the workflow", all(any(t.name in s for s in steps) for t in sorted((REPO / "tests").glob("test_*.py"))), steps)
 
 
 def run_main(module, *argv):
@@ -286,7 +325,7 @@ def test_ingest_interrupt(root):
 
 def main():
     test_pages()
-    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps, test_rescrub_interrupt, test_ingest_interrupt):
+    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps, test_rescrub_interrupt, test_ingest_interrupt, test_workflow):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve()
             ingest.ROOT = index.ROOT = privacy_check.ROOT = watch.ROOT = root
