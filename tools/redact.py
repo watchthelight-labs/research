@@ -146,9 +146,14 @@ SECRETS = [
     (re.compile(r"\b[MN][A-Za-z\d]{23,25}\.[\w-]{6}\.[\w-]{27,38}\b"), "Discord token"),
     (re.compile(r"discord(?:app)?\.com/api/webhooks/\d+/[\w-]{20,}"), "Discord webhook"),
     (re.compile(r"(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*://[^\s/:@\"'<>]+:[^\s/@\"'<>]{3,}@"), "URL with a password"),
-    # an Objective-C selector ("associateToWiFiNetwork:password:is8021X:") names a parameter, it holds no value
-    (re.compile(rf"(?i)(?<![\w-])(?:{WORDS})[\"']?[ \t]*[:=][ \t]*(?![A-Za-z]\w*:)[\"']?(?!<?(?:redacted|hidden|private|null|none)\b)"
-                r"[^\s\"']{6,}"), "credential"),
+    # an Objective-C selector ("associateToWiFiNetwork:password:is8021X:") names a parameter, it holds no value; "0x1234" is a
+    # number, not a key
+    (re.compile(rf"(?i)(?<![A-Za-z0-9])(?:{WORDS})[\"']?[ \t]*[:=][ \t]*(?![A-Za-z]\w*:)[\"']?(?!<?(?:redacted|hidden|private|null|none)\b)"
+                r"(?!0x[0-9a-f]{1,8}\b)[^\s\"']{6,}"), "credential"),
+    (re.compile(r"(?i)(?<![A-Za-z0-9])token[\"']?[ \t]*[:=][ \t]*[\"']?(?=[\w+/=-]{0,64}\d)(?=[\w+/=-]{0,64}[a-z])[\w+/=-]{16,512}"), "credential"),
+    (re.compile(r"(?i)\bauthorization[\"']?[ \t]*[:=][ \t]*[\"']?(?:basic|digest|negotiate|token|apikey)[ \t]+(?!<?redacted)[^\s\"']{8,}"), "credential"),
+    (re.compile(r"(?i)\b(?:curl|wget|http)\b[^\n]{0,300}?[ \t](?:-u|--user|--proxy-user)[ =]+[\"']?[^\s:\"']+:[^\s\"']{3,}"), "credential"),
+    (re.compile(r"(?i)\blogin[ \t]+\S+\s+password[ \t]+(?!<?redacted)\S{4,}|\bmachine[ \t]+\S+\s+password[ \t]+\S{4,}"), "credential"),
     (re.compile(rf"(?i)<key>[^<\n]*(?:{WORDS})</key>\s*<string>[^<]{{4,}}</"), "credential"),
 ]
 
@@ -162,7 +167,7 @@ def decode(raw: bytes, strict: bool = False) -> str:
     if raw.startswith(b"\xef\xbb\xbf"):
         return raw[3:].decode("utf-8", errors)
     head = raw[:4096]
-    even, odd = head[0::2].count(0), head[1::2].count(0)
+    even, odd = head[0:len(head):2].count(0), head[1:len(head):2].count(0)
     if len(head) >= 4 and max(even, odd) * 4 >= len(head) // 2 and min(even, odd) * 10 <= max(even, odd):
         return raw.decode("utf-16-le" if odd > even else "utf-16-be", errors)
     return raw.decode("utf-8", errors)

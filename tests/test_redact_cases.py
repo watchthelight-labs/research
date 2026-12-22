@@ -90,6 +90,8 @@ KEEP = [
     ("a message id in a list archive", "see https://lore.kernel.org/intel-xe/20261020101112.123-1-jane@example.org/ and"),
     ("tokens with something behind them", "Darwin HOST-1115.local 24.6.0 Darwin Kernel Version 24.6.0\nSSID: SSID-1), BSSID=MAC-4)\n"
                                           "roamed from BSSID SSID-1) on channel 6"),
+    ("short hex under a secret's name", "PSK = 0x1234\npsk: 1"), ("secret placeholders", "x-api-key: <redacted>\ntoken: null\ntoken: <private>\npassword: ****"),
+    ("words that contain a secret's name", "tokens=12345678\nthe token is wrong\nsetToken:forNetwork:\nUSB token: 123"),
     ("tokens", "MAC-1 SSID-2 HOST-3.local USER-1@HOST-1 ~ % ls\n/Users/USER/x\n\"IOMACAddress\" = <MAC-4>\nSSID: SSID-1, BSSID: MAC-2"),
 ]
 REFUSE = [
@@ -101,6 +103,11 @@ REFUSE = [
     ("anthropic key", "sk-ant-api03-" + "Ab1-" * 12), ("openai key", "sk-proj-" + "Ab1_" * 12), ("aws key", "AKIA" + "ABCDEFGH23456789"),
     ("jwt", "eyJ" + "a" * 20 + ".eyJ" + "b" * 20 + "." + "c" * 20), ("discord webhook", "https://discord.com/api/webhooks/123456789012345678/" + "aB3-" * 17),
     ("private key", "-----BEGIN OPENSSH PRIVATE KEY-----"),
+    ("x-api-key header", "x-api-key: abcdef0123456789abcdef0123456789"), ("api key with a prefix", "my_api_key=abcdef0123456789"),
+    ("bare token", "token=abcd1234efgh5678ijkl9012"), ("basic authorization", "Authorization: Basic dXNlcjpwYXNzd29yZA=="),
+    ("quoted authorization", '"Authorization": "Basic dXNlcjpwYXNzd29yZA=="'), ("curl user", "curl -u jane:hunter2xx https://example.org/x"),
+    ("curl long user", "curl --user jane:hunter2xx https://example.org/x"), ("netrc", "machine example.org login jane password hunter2hunter2"),
+    ("netrc on lines", "machine example.org\nlogin jane\npassword hunter2hunter2"),
     # things redact() would have replaced: a text that never went through it must not pass the gate
     ("raw ioreg mac", '"IOMACAddress" = <a45e60123456>'), ("raw plist serial", "<key>MLB</key>\n<string>C02912345ABCDEFG1</string>"),
     ("raw prompt", "[jdoe77@jdoe-box ~]$ ls"), ("raw old prompt", "Janes-MacBook-Pro:~ jdoe77$ ls"),
@@ -139,7 +146,7 @@ SIZE = 200_000
 # long runs of the characters a log is full of; none of them may take a pattern more than a moment
 STRESS = {"blank lines": "\n", "blank lines with spaces": "\n  ", "spaces": " ", "tabs": "\t", "dots": ".", "dashes": "-", "hex digits": "0123456789abcdef",
           "a-": "a-", "0:": "0:", "1.": "1.", "ab:": "ab:", "a.b": "a.b", "quotes": '"', "angle": "<a", "keys": "SSID ", "at": "a@", "slashes": "/a",
-          "words": "word ", "equals": "a=", "colon space": ": ", "paths": "/Users/a ", "versions": "1.2.3.4 ", "uuid": "0-", "scan": "a b "}
+          "words": "word ", "curl": "curl -x ", "login": "login a ", "machine": "machine a ", "authorization": "authorization: ", "token": "token=", "equals": "a=", "colon space": ": ", "paths": "/Users/a ", "versions": "1.2.3.4 ", "uuid": "0-", "scan": "a b "}
 
 
 def slow(limit):
