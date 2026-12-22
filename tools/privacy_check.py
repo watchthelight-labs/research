@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from redact import VERSION, add_public_users, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", "tests", "__pycache__"}
+SKIP_DIRS = {".git", "__pycache__"}      # any folder of this name; plus the top-level tests/ (made-up values on purpose)
 MAPPING = None      # set in every worker
 
 
@@ -34,7 +34,7 @@ def files():
     out = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "--cached", "--others", "--exclude-standard"],
                          cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     names = out.stdout.split("\n") if out.returncode == 0 else [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")]
-    return [n for n in names if n and (ROOT / n).is_file() and not (set(Path(n).parts) & SKIP_DIRS)]
+    return [n for n in names if n and (ROOT / n).is_file() and not (set(Path(n).parts) & SKIP_DIRS) and Path(n).parts[0] != "tests"]
 
 
 def _start(mapping, root):
@@ -101,8 +101,10 @@ def main():
     ap.add_argument("--map")
     ap.add_argument("--fix", action="store_true", help="re-apply the rules and the full map to every log first (needs --map)")
     a = ap.parse_args()
+    if a.fix and not a.map:
+        ap.error("--fix needs --map")
     mapping = load_map(a.map) if a.map else None
-    if a.fix and mapping:
+    if a.fix:
         print(f"rescrubbed {rescrub(mapping)} file(s)")
         save_map(a.map, mapping)
     names = files()

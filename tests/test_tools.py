@@ -145,9 +145,41 @@ def test_watch(root):
             check("a repo that is gone is a warning", rc is None and "::warning::not there any more: gone/x" in out, (rc, out))
 
 
+def run_main(module, *argv):
+    old = sys.argv
+    sys.argv = [module.__name__, *argv]
+    try:
+        return quiet(module.main)
+    finally:
+        sys.argv = old
+
+
+def test_maps(root):
+    missing = root / "typo" / "map.json"
+    rc, out = run_main(privacy_check, "--map", str(missing))
+    check("a --map that does not exist is an error for the gate", rc not in (None, 0) and not missing.parent.exists(), (rc, out))
+    rc, out = run_main(privacy_check, "--fix")
+    check("--fix without --map is an error", rc not in (None, 0) and "--map" in out, (rc, out))
+    rc, out = run_main(ingest, "--map", str(missing), "--user", "joe", "--machine", "box", "--source", "N-1")
+    check("a --map that does not exist stops ingest and creates nothing", rc not in (None, 0) and not missing.parent.exists(), (rc, out))
+    src = root / "in.txt"
+    put(src, "00:000 00:000 OCB: OpenCore\n")
+    new = root / "new" / "map.json"
+    rc, out = run_main(ingest, "--map", str(new), "--new-map", "--user", "joe", "--machine", "box", "--source", "N-1", "--date", "2026-10-21", str(src))
+    check("--new-map starts a map", rc in (None, 0) and new.exists(), (rc, out))
+    rc, out = run_main(ingest, "--map", str(new), "--new-map", "--user", "joe", "--machine", "box", "--source", "N-2", "--date", "2026-10-22", str(src))
+    check("--new-map with a map that is there loads it", rc in (None, 0) and "nothing new" in out, (rc, out))
+    (root / "logs/jane/tests/2026-11-01-a-log").mkdir(parents=True)
+    put(root / "logs/jane/tests/2026-11-01-a-log/x.txt", "x\n")
+    (root / "tests").mkdir()
+    put(root / "tests/y.txt", "y\n")
+    names = privacy_check.files()
+    check("only the repo's own tests/ folder is skipped", "logs/jane/tests/2026-11-01-a-log/x.txt" in names and "tests/y.txt" not in names, names)
+
+
 def main():
     test_pages()
-    for test in (test_issue, test_files, test_rescrub, test_watch):
+    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve()
             ingest.ROOT = index.ROOT = privacy_check.ROOT = watch.ROOT = root

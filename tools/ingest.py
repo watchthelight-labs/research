@@ -263,6 +263,7 @@ def ingest_files(a, mapping, ledger, machines):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--map", required=True, help="private value-to-token map (outside this repo)")
+    ap.add_argument("--new-map", action="store_true", help="--map may be a file that does not exist yet")
     ap.add_argument("--issue")
     ap.add_argument("--include-self", action="store_true", help="also take watchthelight's own comments")
     ap.add_argument("--user")
@@ -275,7 +276,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("files", nargs="*")
     a = ap.parse_args()
-    mapping = load_map(a.map)
+    mapping = load_map(a.map, a.new_map)
     add_public_users(LOGS)
     ledger = load_json(LEDGER, {})
     machines = load_json(MACHINES, {})

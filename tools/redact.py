@@ -575,10 +575,14 @@ def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
     return problems
 
 
-def load_map(path):
+def load_map(path, new: bool = False):
+    """The private map. A path that is not there is an error (a typo would start a map of its own, and the tokens of one
+    machine would restart at 1); only new=True (--new-map) may start one. No path: a map for this run only."""
     p = Path(path) if path else None
     if p and p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
+    if p and not new:
+        sys.exit(f"map file not found: {p} (--new-map starts a new one)")
     return {"version": 1, "machines": {}}
 
 
@@ -591,11 +595,12 @@ def save_map(path, mapping):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--map", help="private value-to-token map (JSON); kept outside this repo")
+    ap.add_argument("--new-map", action="store_true", help="--map may be a file that does not exist yet")
     ap.add_argument("--machine", required=True, help="<username>/<machine>")
     ap.add_argument("src")
     ap.add_argument("dst", nargs="?")
     a = ap.parse_args()
-    mapping = load_map(a.map)
+    mapping = load_map(a.map, a.new_map)
     text, hits = redact(decode(Path(a.src).read_bytes()), a.machine, mapping)
     left = leftovers(text, mapping, a.machine)
     if left:
