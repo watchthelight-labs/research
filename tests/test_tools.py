@@ -94,7 +94,7 @@ def test_files(root):
     with open(root / "in3" / "windows.txt", "wb") as f:     # what PowerShell's > writes
         f.write("jdoe77@Janes-MacBook-Pro ~ % ls\r\nHostname: Janes-MacBook-Pro\r\n".encode("utf-16"))
     paths.append(str(root / "in3" / "windows.txt"))
-    a = args(user="joe", machine="box", source="N-1", project="project-legion", topic="Kernel Log", date="2026-10-21", files=paths)
+    a = args(user="joe", machine="box", source="N-1", project="legion", topic="Kernel Log", date="2026-10-21", files=paths)
     rc, out = quiet(ingest.ingest_files, a, mapping, ledger, machines)
     folder = root / "logs/joe/box/2026-10-21-n-1-kernel-log"
     check("equal file names are both kept", rc == 0 and sorted(p.name for p in folder.glob("*.txt")) == ["opencore-2.txt", "opencore.txt", "windows.txt"], out)

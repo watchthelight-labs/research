@@ -6,7 +6,7 @@ From a GitHub issue (every comment's code blocks and text attachments, filed und
   python tools/ingest.py --map <private map> --issue https://github.com/OWNER/REPO/issues/N [--machine slug]
 From local files:
   python tools/ingest.py --map <private map> --user watchthelight --machine lenovo-legion-5-15iax10 \
-      --source N-218 --project project-legion --component boot --topic boot FILE...
+      --source N-218 --project legion --component boot --topic boot FILE...
 
 A post or set of files that still looks identifying after redaction is not written; the rest is, and the exit code is 2.
 Already ingested sources (comment URLs, file hashes) are skipped, so running it twice adds nothing.
