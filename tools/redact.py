@@ -103,7 +103,7 @@ NAMES = [
     (re.compile(rf"(?m)^[^\w\n]{{0,6}}({HOSTNAME})@({HOSTNAME}) (?=[~/])"), ("USER", "HOST")),
     (re.compile(rf"(?m)^({NAME}) in (?=[~/])"), ("USER",)),
     # the machine of a UNC path
-    (re.compile(r"(?<![\w\\])\\\\([A-Za-z0-9][\w.-]*)(?=\\)"), ("HOST",)),
+    (re.compile(r"(?<![\w\\])\\\\([A-Za-z0-9][\w.-]*)(?=\\(?!\\))"), ("HOST",)),
     # windows: whoami prints host\user, Get-ComputerInfo prints CsUserName like that
     (re.compile(r"(?m)^(?:[$>#] ?|PS [^>\n]*> ?)?whoami\b[^\n]*\n[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
     (re.compile(r"(?mi)^[ \t]*(?:CsUserName|UserName|Logon ?Name)[ \t.]*:[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),

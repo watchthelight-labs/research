@@ -105,7 +105,7 @@ HIDE = [
     # finding 8: texts that changed on a second run
     ("unc paths", "\\\\JANES-PC\\share\n\\\\jdoe-nas.local\\x and \\\\HOST-7\\share", ["JANES-PC", "jdoe-nas"], ["\\share", "\\\\HOST-7\\share"]),
     ("mixed e-mail forms", "Contact: <jane@example.org>\nmailto:jane@example.org\nJane Doe (jane@example.org)\nJANE@EXAMPLE.ORG\njane@example.org, jane@Example.org", ["jane@", "JANE@"], ["Contact: <", "mailto:"]),
-    ("a token behind a key and a lone carriage return", "Current Wi-Fi Network: ssid\r\nChannel: 6\r\r\nx", ["ssid"], ["Channel: 6\nx"]),
+    ("a token behind a key and a lone carriage return", "Current Wi-Fi Network: doenet\r\nChannel: 6\r\r\nx", ["doenet"], ["Channel: 6\nx"]),
     # finding 18: the one-line form of OpenCore
     ("opencore setting line", "00:121 00:008 OC: Setting SSN C02ZK1ABCD12 MLB C02912345ABCDEFG1 SmUUID 1A2B3C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D ROM a45e60123456",
      ["C02ZK1ABCD12", "C02912345ABCDEFG1", "1A2B3C4D", "a45e60123456"], ["OC: Setting SSN "]),
@@ -147,6 +147,7 @@ KEEP = [
     ("short hex under a secret's name", "PSK = 0x1234\npsk: 1"), ("secret placeholders", "x-api-key: <redacted>\ntoken: null\ntoken: <private>\npassword: ****"),
     ("words that contain a secret's name", "tokens=12345678\nthe token is wrong\nsetToken:forNetwork:\nUSB token: 123"),
     ("a password setting", "lock screen password = Never, FileVault off\nrequire password: immediately.\nPassword: Required;\npassword = (disabled)"),
+    ("doubled backslashes in an EFI path", '<"\\\\System\\\\Library\\\\CoreServices\\\\com.apple.Boot.plist">'),
     ("tokens", "MAC-1 SSID-2 HOST-3.local USER-1@HOST-1 ~ % ls\n/Users/USER/x\n\"IOMACAddress\" = <MAC-4>\nSSID: SSID-1, BSSID: MAC-2"),
 ]
 REFUSE = [
