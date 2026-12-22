@@ -153,6 +153,27 @@ SECRETS = [
 ]
 
 
+def decode(raw: bytes, strict: bool = False) -> str:
+    """Text of a file as every tool reads it: UTF-8 with or without a byte order mark, UTF-16 with a mark or recognised by
+    its NUL bytes (PowerShell's > writes it), else UTF-8 where a byte that is not valid becomes U+FFFD (strict: an error)."""
+    errors = "strict" if strict else "replace"
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16", errors)
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw[3:].decode("utf-8", errors)
+    head = raw[:4096]
+    even, odd = head[0::2].count(0), head[1::2].count(0)
+    if len(head) >= 4 and max(even, odd) * 4 >= len(head) // 2 and min(even, odd) * 10 <= max(even, odd):
+        return raw.decode("utf-16-le" if odd > even else "utf-16-be", errors)
+    return raw.decode("utf-8", errors)
+
+
+def clean(text: str) -> str:
+    """what a text is stored as: LF line ends (a lone CR ends a line too), no NUL, no byte order mark, no lone surrogate"""
+    text = re.sub(r"\r+\n|\r", "\n", text.replace("\0", "").replace("\ufeff", ""))
+    return re.sub("[\ud800-\udfff]", "\ufffd", text) if re.search("[\ud800-\udfff]", text) else text
+
+
 def _is_ipv6(s: str) -> bool:
     core = s.split("%")[0]
     groups = [g for g in core.split(":") if g]
@@ -334,7 +355,7 @@ def reserve(text: str, machine: str, mapping: dict):
 
 def redact(text: str, machine: str, mapping: dict):
     """Returns (redacted text, {kind: count})."""
-    text = text.replace("\0", "").replace("\r\n", "\n")   # stored with LF, so the hashes in meta.json hold everywhere
+    text = clean(text)   # stored with LF, so the hashes in meta.json hold everywhere
     reserve(text, machine, mapping)
     tok = Tokens(mapping, machine)
 
@@ -382,7 +403,7 @@ def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
             problems.append(f"line {text.count(chr(10), 0, m.start()) + 1}: {what}")
     again, hits = redact(text, machine, {})
     if hits:
-        old, new = text.replace("\0", "").replace("\r\n", "\n").split("\n"), again.split("\n")
+        old, new = clean(text).split("\n"), again.split("\n")
         lines = [n for n, (a, b) in enumerate(zip(old, new), 1) if a != b] if len(old) == len(new) else []
         problems.append("still identifying: " + ", ".join(f"{k} x{v}" for k, v in sorted(hits.items()))
                         + (f" (line {', '.join(map(str, lines[:8]))})" if lines else ""))
@@ -416,7 +437,7 @@ def main():
     ap.add_argument("dst", nargs="?")
     a = ap.parse_args()
     mapping = load_map(a.map)
-    text, hits = redact(Path(a.src).read_bytes().decode("utf-8", "replace"), a.machine, mapping)
+    text, hits = redact(decode(Path(a.src).read_bytes()), a.machine, mapping)
     left = leftovers(text, mapping, a.machine)
     if left:
         sys.exit("refusing, still identifying:\n  " + "\n  ".join(left[:20]))

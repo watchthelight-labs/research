@@ -87,10 +87,16 @@ def test_files(root):
         (root / f"in{n}").mkdir()
         (root / f"in{n}" / "opencore.txt").write_text(f"00:000 00:000 OCB: OpenCore {n}\n", encoding="utf-8")
         paths.append(str(root / f"in{n}" / "opencore.txt"))
+    (root / "in3").mkdir()
+    with open(root / "in3" / "windows.txt", "wb") as f:     # what PowerShell's > writes
+        f.write("jdoe77@Janes-MacBook-Pro ~ % ls\r\nHostname: Janes-MacBook-Pro\r\n".encode("utf-16"))
+    paths.append(str(root / "in3" / "windows.txt"))
     a = args(user="joe", machine="box", source="N-1", project="project-legion", topic="Kernel Log", date="2026-10-21", files=paths)
     rc, out = quiet(ingest.ingest_files, a, mapping, ledger, machines)
     folder = root / "logs/joe/box/2026-10-21-n-1-kernel-log"
-    check("equal file names are both kept", rc == 0 and sorted(p.name for p in folder.glob("*.txt")) == ["opencore-2.txt", "opencore.txt"], out)
+    check("equal file names are both kept", rc == 0 and sorted(p.name for p in folder.glob("*.txt")) == ["opencore-2.txt", "opencore.txt", "windows.txt"], out)
+    win = (folder / "windows.txt").read_text(encoding="utf-8") if (folder / "windows.txt").exists() else ""
+    check("a UTF-16 file is read as text and redacted", win == "USER-1@HOST-1 ~ % ls\nHostname: HOST-1\n", win)
     (root / "machines.json").write_text(json.dumps(machines), encoding="utf-8")
     old = root / "logs/joe/box/2026-10-22-old-name-7-kernel-log"
     old.mkdir()

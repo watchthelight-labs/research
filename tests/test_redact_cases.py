@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import redact as R  # noqa: E402
-from redact import leftovers, redact, reserve  # noqa: E402
+from redact import decode, leftovers, redact, reserve  # noqa: E402
 
 # name, text, what must be gone, what must still be there
 HIDE = [
@@ -109,6 +109,21 @@ REFUSE = [
 ]
 
 
+ENC_BASE = ("jdoe77@Janes-MacBook-Pro ~ % ioreg -l | grep -i mac\n  \"IOMACAddress\" = <a45e60123456>\n"
+            "  \"IOPlatformSerialNumber\" = \"C02ZK1ABCD12\"\nHostname: Jörgs-Mac\nSSID: Café Zürich\nlast line é\n")
+ENC_SECRETS = ["jdoe77", "Janes-MacBook", "a45e60123456", "C02ZK1ABCD12", "Jörgs", "Zürich"]
+
+
+def encodings():
+    """one log in every encoding a user's text editor or Windows shell may have saved it in"""
+    crlf = ENC_BASE.replace("\n", "\r\n")
+    return [("utf-8", ENC_BASE.encode()), ("utf-8 with bom", b"\xef\xbb\xbf" + ENC_BASE.encode()), ("crlf", crlf.encode()),
+            ("utf-16 with bom", ENC_BASE.encode("utf-16")), ("utf-16 be with bom", b"\xfe\xff" + ENC_BASE.encode("utf-16-be")),
+            ("utf-16 crlf with bom", crlf.encode("utf-16")), ("utf-16 le, no bom", ENC_BASE.encode("utf-16-le")),
+            ("utf-16 be, no bom", ENC_BASE.encode("utf-16-be")), ("utf-16 le ascii only", "jdoe77@Janes-MacBook-Pro ~ % ls\n".encode("utf-16-le")),
+            ("latin-1", ENC_BASE.encode("latin-1", "replace")), ("cp1252", ENC_BASE.encode("cp1252", "replace"))]
+
+
 def patterns():
     """every compiled pattern of redact.py, by name"""
     for name, val in sorted(vars(R).items()):
@@ -185,6 +200,25 @@ def main():
     text = "BSSID=MAC-9, ssid SSID-1), host HOST-3.local"
     result("set", "tokens an old run stored as values", [] if redact(text, "jane/box", old)[0] == text else [redact(text, "jane/box", old)[0]])
     result("set", "a private value blocks", [] if leftovers("on Doe Net now", old) else ["passed the gate"])
+    for name, raw in encodings():
+        if want in "encoding " + name:
+            text = decode(raw)
+            out = redact(text, "jane/box", {})[0]
+            bad = [f"still there: {x}" for x in ENC_SECRETS if x.lower() in out.lower() and x.encode("latin-1", "replace") in ENC_BASE.encode("latin-1", "replace")]
+            bad += ["NUL left in the text"] if "\0" in text else []
+            bad += ["byte order mark left"] if "\ufeff" in text else []
+            result("encoding", name, bad and bad + [repr(out[:200])])
+    for name, text in (("lone surrogate", 'x "ab\ud800cd"\njdoe77@box ~ % ls'), ("lone carriage returns", "Current Wi-Fi Network: Doe Net\r\r\nC02ZK1ABCD12\rjdoe77@box ~ % ls\r")):
+        if want in "encoding " + name:
+            out = redact(text, "jane/box", {})[0]
+            bad = []
+            try:
+                out.encode("utf-8")
+            except UnicodeEncodeError:
+                bad.append("cannot be written as UTF-8")
+            bad += ["not stable on a second run: " + repr(redact(out, "jane/box", {})[0])] if redact(out, "jane/box", {})[0] != out else []
+            bad += [f"still there: {x}" for x in ("Doe Net", "jdoe77") if x in out]
+            result("encoding", name, bad and bad + [repr(out)])
     if want in "pattern speed":
         bad = slow(1.5)
         result("speed", "no pattern is slow on 200,000 characters of anything", bad)

@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import index  # noqa: E402
-from redact import VERSION as REDACT_VERSION, leftovers, load_map, redact, reserve, save_map  # noqa: E402
+from redact import VERSION as REDACT_VERSION, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "logs"
@@ -96,7 +96,7 @@ def fetch(url: str) -> str:
         data = r.read(5_000_001)
     if len(data) > 5_000_000:
         raise ValueError("over 5 MB")
-    return data.decode("utf-8", "replace")
+    return decode(data)
 
 
 def machine_for(user: str, given: str, machines: dict) -> str:
@@ -241,7 +241,7 @@ def ingest_files(a, mapping, ledger, machines):
         key = "sha256:" + hashlib.sha256(raw).hexdigest()
         if key in ledger:
             continue
-        files.append((p.name, raw.decode("utf-8", "replace"), key))
+        files.append((p.name, decode(raw), key))
     if not files:
         print("nothing new")
         return 0

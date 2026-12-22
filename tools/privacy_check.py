@@ -18,11 +18,16 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from redact import VERSION, leftovers, load_map, redact, reserve, save_map  # noqa: E402
+from redact import VERSION, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "tests", "__pycache__"}
 MAPPING = None      # set in every worker
+
+
+def read(path: Path) -> str:
+    """a file of the repo as text; UnicodeDecodeError when it is not text"""
+    return decode(path.read_bytes(), strict=True)
 
 
 def files():
@@ -39,14 +44,14 @@ def _start(mapping, root):
 
 def check(name: str):
     try:
-        text = (ROOT / name).read_text(encoding="utf-8")
+        text = read(ROOT / name)
     except UnicodeDecodeError:
         return [f"{name}: binary file in the repo"]
     return [f"{name}: {p}" for p in leftovers(text, MAPPING)] + [f"{name}: file name: {p}" for p in leftovers(name, MAPPING)]
 
 
 def _would_change(name: str) -> bool:
-    text, machine = (ROOT / name).read_text(encoding="utf-8"), "/".join(Path(name).parts[1:3])
+    text, machine = read(ROOT / name), "/".join(Path(name).parts[1:3])
     mapping = {"machines": {machine: {k: dict(v) for k, v in MAPPING["machines"].get(machine, {}).items()}},
                "used": {machine: dict(MAPPING.get("used", {}).get(machine, {}))}}
     return redact(text, machine, mapping)[0] != text
@@ -63,7 +68,7 @@ def rescrub(mapping) -> int:
     metas = sorted((ROOT / "logs").glob("*/*/*/meta.json"))
     names = [f.relative_to(ROOT).as_posix() for m in metas for f in sorted(m.parent.iterdir()) if f.name != "meta.json"]
     for name in names:
-        reserve((ROOT / name).read_text(encoding="utf-8"), "/".join(Path(name).parts[1:3]), mapping)
+        reserve(read(ROOT / name), "/".join(Path(name).parts[1:3]), mapping)
     changed = set()
     for _ in range(6):
         with ProcessPoolExecutor(initializer=_start, initargs=(mapping, ROOT)) as pool:
@@ -71,7 +76,7 @@ def rescrub(mapping) -> int:
         if not todo:
             break
         for name in todo:
-            write(ROOT / name, redact((ROOT / name).read_text(encoding="utf-8"), "/".join(Path(name).parts[1:3]), mapping)[0])
+            write(ROOT / name, redact(read(ROOT / name), "/".join(Path(name).parts[1:3]), mapping)[0])
         changed.update(todo)
     for p in metas:
         old = p.read_text(encoding="utf-8")
