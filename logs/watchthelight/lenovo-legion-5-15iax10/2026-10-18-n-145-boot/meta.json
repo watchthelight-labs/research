@@ -4,7 +4,7 @@
  "files": {
   "README.md": "6ae465eb4cb7259587c18a853425dd6afde1f96b263e5327291563eed130056f",
   "airport-profile.txt": "2d015044f883074765f83eca29645a2f7d771100e3c3533f99400ab1152aabf1",
-  "boingo-drops.md": "c84d98b4fa9b8e0bfca1464150e8bb9cfda0f34ec4cc14bfc03fb93aa1f0ac36",
+  "boingo-drops.md": "13bd93c1fc6e51aabcf649b44a50d38ec5ec09c21054eea07b637aaa26952b09",
   "configd-en1.txt": "e4cd2bb1b03775123a87346d870ab9992f72dba9b8880e237f2932d98b8a155d",
   "guard-log.txt": "2611358dc0056b752895fefae52b9a06652538a0716734c085143f03f42c33b4",
   "ifconfig.txt": "485513abfff913bd390eb653b30700ba078f040d695aea4cb50754b9515fa923",
@@ -21,14 +21,14 @@
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "IP": 102,
    "MAC": 8,
    "UUID": 830
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-145",
  "username": "watchthelight"

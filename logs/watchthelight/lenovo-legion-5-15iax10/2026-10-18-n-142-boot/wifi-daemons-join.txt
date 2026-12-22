@@ -4,7 +4,7 @@
 2026-10-18 02:00:30.520 Df airportd[226:7bd] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Did update rotation key (<redacted>) (interval=86400s)
 2026-10-18 02:00:30.520 Df airportd[226:7bd] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Did update rotation key timestamp (interval=86400s)
 2026-10-18 02:00:30.521 Df airportd[226:7bd] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Successfully created private MAC (<redacted>) for network (<redacted> - ssid=<redacted> (3167544656), security=owe-transition, privateMAC=[(null) 
-2026-10-18 02:00:30.521 Df airportd[226:7bd] [com.apple.WiFiManager:] Assoc: <airport[226]> Will use private MAC address for association (mac=MAC-53, macData=b2e1ac72bcaf, network=<redacted> - ssid=<redacted> (3167544656), securi
+2026-10-18 02:00:30.521 Df airportd[226:7bd] [com.apple.WiFiManager:] Assoc: <airport[226]> Will use private MAC address for association (mac=MAC-53, macData=MAC-53, network=<redacted> - ssid=<redacted> (3167544656), securi
 2026-10-18 02:00:30.521 Df airportd[226:7bd] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Successfully set networkID (<redacted>) for association (<redacted> - ssid=<redacted> (3167544656), security=owe-transition, privateMAC=[(null) ((
 2026-10-18 02:00:30.521 Df airportd[226:7e2] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Forgetting IP configuration for updated networkID for network (<redacted> - ssid=<redacted> (3167544656), security=owe-transition, privateMAC=[(nu
 2026-10-18 02:00:30.522 Df airportd[226:7bd] [com.apple.WiFiManager:] Assoc: <airport[226]> Will associate to [ssid=<redacted>, bssid=(null), channel=(channel=108, width=20), ibss=no, cc=(null), rssi=-53, rsn=(null), wpa=(null), wep=no], ha

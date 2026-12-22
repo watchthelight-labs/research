@@ -2,7 +2,8 @@
  "collected": "2026-11-10",
  "component": "",
  "files": {
-  "c6766385971-1-ioreg.txt": "104d6261c34aa189881184660f6e89705f2f61344f95eccf2e4662bfb7a9c557"
+  "c6759098772-1-ioreg.txt": "566b8e7e33d3bcd7980ba4de740bebe3cbb7c228b0d508ce431a52e0edb8a5d1",
+  "c6766385971-1-ioreg.txt": "383b01969d919995ac968e270867aa2b39c74b79e6679d402954b2ea1ee5badd"
  },
  "issue_title": "MT7925 (103c:8f06) on macOS 26.0 (25A354): Ethernet front end works (en1), no native Wi-Fi UI — is 26.0 supported?",
  "kexts": {},
@@ -17,5 +18,9 @@
   "tool": "tools/redact.py v2"
  },
  "source": "https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6766385971",
+ "sources": [
+  "https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6759098772",
+  "https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6766385971"
+ ],
  "username": "xiaoyizpast"
 }

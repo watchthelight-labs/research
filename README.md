@@ -24,7 +24,7 @@ Before a log is written here, `tools/redact.py` replaces anything that identifie
 
 - Apple serials, MLB, ROM, system and hardware UUIDs, other UUIDs
 - MAC addresses and BSSIDs, Wi-Fi network names, IPv4 and IPv6 addresses
-- e-mail addresses, host names, the user name in `/Users/<name>` and `C:\Users\<name>` paths
+- e-mail addresses, host names, and user names in home folders, shell prompts and the output of `id`, `sudo` and `ls -l`
 - tokens, keys and passwords (a log that has one is refused, not redacted)
 
 Each value becomes a token that stays the same for that machine (`SERIAL-1`, `MAC-2`, `SSID-1`), so you can still follow one device or one network through a log, and across that machine's logs. The table that maps tokens back to values is private and never committed here. Public constants that only look like identifiers (EFI variable GUIDs, GPT partition types, `255.255.255.0`) are left as they are.

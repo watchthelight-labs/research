@@ -2,7 +2,7 @@
  "collected": "2026-10-27",
  "component": "native",
  "files": {
-  "N-296.json": "8b03ce754d40f5c6e731e98e46afb47a6af939cba7808056e7b9faa25eb75497",
+  "N-296.json": "a7dc8d43c4b7b594e45c101cf1e1fd98b5918bf03a72a3ce3440935273bc0be8",
   "README.md": "86201fa7d289015cad27fe8c6cf5d78f7ddf28be8d1d2a9fadac03254bf91bf2",
   "ioreg.txt": "1b64d443d93a91de3039c554eb9eb8407ea44002852e38f4fd54cb43f12af74d",
   "opencore-2026-10-27-210239.txt": "e15c2e6373ebb94e2081dd38d8b34fd9cd8d6fff3e129c102221f160de0e1caf",
@@ -12,13 +12,13 @@
   "ws-progress.txt": "b542c2ceff50f9623005e05a019157d1961323856081184510de855afa7b7bc8",
   "ws-xegfx-log.txt": "e815afb50333d9c791f97cf29e978fb109a9b84c6142708ec146f0946cb041a7",
   "ws.txt": "ab980c1dd6688cb87ac14878aa57fbfde0ca9096a432dbed0585b5b5a00a5645",
-  "xegfx-log.txt": "fed3157f3da8abb77c6c1270da36aa230fff186c842770003968434eca29c849"
+  "xegfx-log.txt": "0c923b38da2f2f3f1035a09a568a2f112366a3ba9e885dacf9f356c0f598cf4c"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "UUID": 129

@@ -29,7 +29,7 @@ Conclusion (I-067): a scan request while associated tears down the link in the c
 ## Captive portal and the private address
 - SSID-1 in `com.apple.wifi.known-networks.plist`: `PrivateMACAddressModeUserSetting = 'static'` (updated 12:21:36, the System Settings "Fixed" choice), `CaptiveProfile.CaptiveWebSheetLoginDate` 12:14:03 (portal login done), `NetworkWasCaptive` true, a cached private address. The earlier hand-set value `"none"` (07:28) was not a value macOS uses; the airport profile at 12:12 still showed the private address.
 - The login at 12:14:03 did not stop the drops (12:14:37 onward), so the captive portal does not cause them.
-- A second captive network, Boingo_Wireless, was also joined (12:11:51).
+- A second captive network, SSID-3, was also joined (12:11:51).
 - For Boingo the factory address is wanted (the portal already knows it from Windows). The System Settings value for that is "Off", not "Fixed".
 
 ## N-146 (applied on OCEFI from Windows)

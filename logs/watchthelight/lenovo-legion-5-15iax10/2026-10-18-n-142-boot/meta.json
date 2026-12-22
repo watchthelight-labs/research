@@ -8,7 +8,7 @@
   "airport-profile.txt": "ac7864b8ed4e111f6277b2ea8bb7bd4bdc980df3209ae7ce2a5a847f07daf956",
   "configd-captive.txt": "b6d36cacea5d0a645023dc19f0c8700921e66464034b847cf33bfce44982b166",
   "configd-en1.txt": "8134a4669c9d7f8d4554668f401c01f1bd2767537c2d7e885ad6cfe006d9e42c",
-  "guard-log.txt": "d97d00cf28a564b15dafd86041012845f78befc7bf4163210136d00a51326dd3",
+  "guard-log.txt": "4481d25ec853c90c54b82742e4be5c9d13a42761a29ee2b31d9076fede567d71",
   "guard-pending.json": "088e3d7d49ab7b9caf2f4457f6b190c63fd2dda50f830fc5a54920b4dd874f24",
   "ifconfig.txt": "fc659e054927481d9d367e9dfdff1c612e69d47b67a86d4d17093b37716453c6",
   "kextstat.txt": "507bd4a423d92c558562bdd95071f7e3112494c4a6c67ea9d6d97cd6d7360e5d",
@@ -20,13 +20,13 @@
   "pcap-summary.txt": "35137f4a3350510dc14d7438ff46c8e91dc1ed681b27932afab17d709c26a9f4",
   "staged-builds.txt": "1ae201ecb1f8c00acd0a807581176ebcc21e134d2ca267d427ff502f84feae2c",
   "wdutil-info.txt": "1e4f125fc094276d6f7ea946747351776bf6d9aa2d8d5e5170392c5a95caa335",
-  "wifi-daemons-join.txt": "0d938456818ed706109bffa8dad353ff73fde369270fc32dc23b1572719ffde8"
+  "wifi-daemons-join.txt": "02cf567db5119e0cb2fdcfac4359b72500d7e1d120f98ff39f85a6714a4e022e"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "25G241",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "IP": 119,
@@ -34,7 +34,7 @@
    "SSID": 1,
    "UUID": 838
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-142",
  "username": "watchthelight"

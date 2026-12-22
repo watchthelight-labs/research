@@ -2,8 +2,8 @@
  "collected": "2026-10-31",
  "component": "xegfx",
  "files": {
-  "c6538047492-1-kext.txt": "fba5ccbedbe29289c1ea5f3742b070451f0b9840fff8ec685538f48ca43f5653",
-  "c6538047492-2-ioreg.txt": "85ca1b441c80fde9168235b10418d16911b55dc3b5a78c0c1639371e633b1d1a"
+  "c6538047492-1-kext.txt": "7acc585e95c62d4bb7d7ab5033619aeb3e532ecaa851aca81c97a1144c6da7cd",
+  "c6538047492-2-ioreg.txt": "53058f31ed0812b2a62689371d1a217075b3371ec3db51f3aeb83b6116baa1d8"
  },
  "issue_title": "Probe reports wanted from other Intel Xe machines (stage 2, read-only)",
  "kexts": {},

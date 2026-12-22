@@ -6,7 +6,7 @@
   "README-gpubench.md": "7fabdfce0983a7674f0d54f820baedb1e72a0c43263bf17a5e76dfc1caffaa1f",
   "README.md": "1a25cf8ed9e73d67d0ca7e6f7dccdb9a00c9c58961f4f0b685d0656d4686b813",
   "dmesg-180.txt": "6fdc88affa07077184e0e92fa1f89690560e62025f959dd6456dcd8cc3d1a637",
-  "dmesg-20.txt": "ae5929bbe1d922d0c2948e6340d5de95e697bd89d4e95c3f0e4cb9dc72298fce",
+  "dmesg-20.txt": "590d6d8f9f30b83e7568c996a62461c86f68c3e578116c00514e33653a4060dc",
   "dmesg-300.txt": "e433f0b67720b3a8ccc1341e7edb60d8917b306f859db0be42dc3276514cf78e",
   "dmesg-60.txt": "e456486dcfd32196a7329d1628203e4ac0e9ec2eddbfa6b3b9dee844ed42b9fc",
   "dmesg-nvidia.txt": "ccc9303f32e4f74f728b670d2a56d844be3316b783b3333fa6455debbae830e2",
@@ -43,7 +43,7 @@
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "25G241",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "IP": 1,
@@ -51,7 +51,7 @@
    "SERIAL": 8,
    "UUID": 377
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-182",
  "username": "watchthelight"

@@ -2,7 +2,12 @@
 # <wtl> project: research | file: tools/index.py | author: watchthelight </wtl>
 """Regenerate INDEX.md from logs/*/*/*/meta.json, machines.json and scout/. Run: python tools/index.py"""
 import json
+import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from redact import atomic_write  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +25,16 @@ def _src(m):
         tail = s.split("github.com/")[-1].replace("/issues/", "#").split("#issuecomment")[0]
         return f"[{tail}]({s})"
     return s
+
+
+def _topic(m):
+    """the topic of a log set; sets from before 2026-12-22 have it only at the end of the folder name, behind the source"""
+    if m.get("topic"):
+        return m["topic"]
+    name, number = m["_dir"].rsplit("/", 1)[1], re.search(r"/(?:issues|pull)/(\d+)", m.get("source", ""))
+    source = f"{m.get('project', '')}-{number.group(1)}" if number else re.sub(r"[^a-z0-9]+", "-", m.get("source", "").lower()).strip("-")
+    head = f"{m.get('collected', '')}-{source}-"
+    return name[len(head):] if name.startswith(head) else name.rsplit("-", 1)[-1]
 
 
 def build():
@@ -41,14 +56,12 @@ def build():
             mine = sorted((r for r in rows if r["username"] == user and r["machine"] == machine),
                           key=lambda r: r["_dir"], reverse=True)
             for r in mine:
-                topic = r["_dir"].rsplit("-", 1)[-1]
-                out.append(f"| {r.get('collected', '')} | {_src(r)} | {r.get('project', '')} | {topic} | "
+                out.append(f"| {r.get('collected', '')} | {_src(r)} | {r.get('project', '')} | {_topic(r)} | "
                            f"[{len(r.get('files', {}))} file(s)]({r['_dir']}) |")
     reports = sorted((ROOT / "scout" / "reports").glob("*.md"), reverse=True)
     if reports:
         out += ["", "## Upstream scout reports", ""] + [f"- [{p.stem}](scout/reports/{p.name})" for p in reports[:60]]
-    with open(ROOT / "INDEX.md", "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(out) + "\n")
+    atomic_write(ROOT / "INDEX.md", "\n".join(out) + "\n")
 
 
 if __name__ == "__main__":

@@ -13,13 +13,13 @@
   "netstat-rn.txt": "67df71c4f12a1e5f1b73016e1651c56f256ac1ff7cde097175edfeacbb041c9c",
   "staged-builds.txt": "5d050cb0828c558b2a1d9d907caa8d1cf531074f266e0d3d8e9271f0b738bce2",
   "wdutil-info.txt": "ce1f255bba287e306977ed62f25d8c4d6d5228ed68df557e02095bb1da8049ba",
-  "wifi-daemons-first-join.txt": "a18db14f3c6c7836ac82b58f2bd6e83b357220c17d723f860774cc45112f618a"
+  "wifi-daemons-first-join.txt": "21924ec4a2899befb52317cb9b27a49777bdb66767ee6f2e3cf9bb5aa4d8fb4c"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "IP": 29,
@@ -27,7 +27,7 @@
    "SSID": 1,
    "UUID": 11
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-141",
  "username": "watchthelight"

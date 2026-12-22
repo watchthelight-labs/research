@@ -2,7 +2,7 @@
  "collected": "2026-10-21",
  "component": "native",
  "files": {
-  "README.md": "ec217690a48664aec007c5a406d347debddce6d297aec89346f921fa499f543b",
+  "README.md": "258d3b3d4f17ad7a5cdb48d084846d30e342f3934b868c6d8bc8701fe80778e8",
   "opencore-2026-10-21-072346.txt": "e1fc383cbce3cb50f60e2b02e20d6ee55c961498f37991db43ac08f3677c4872",
   "opencore-2026-10-21-090757.txt": "87be641958fa104ee07064f7f138d149d618dd2a17781199dd92086174843c15"
  },
@@ -10,7 +10,7 @@
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "UUID": 342

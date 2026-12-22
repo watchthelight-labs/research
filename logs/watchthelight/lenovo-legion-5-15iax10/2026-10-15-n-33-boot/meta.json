@@ -6,8 +6,8 @@
   "captive-follow.txt": "9a2fdd9cbaa62cf429c997b31e36932ca623c6c568389a58fb963520f41b6a97",
   "captive-headers.txt": "ce7f175ba2448fd0900bc3b288420a601a5e77040247030af4291f8e39d2d12f",
   "captive.txt": "12d2e8f1641a5bca4d9e53ad9cda2f7bf49201e74cf3d0be2f0a5ed04189f095",
-  "mtkwlan-after.txt": "30aaaede6aef9662e765789c73a560c33bef48ce4e3b111c225353304f27e8b2",
-  "mtkwlan.txt": "45857c8a17d52da29cb93285caed7d61b954fee4f7acc98f61e21ba9b4257cf0",
+  "mtkwlan-after.txt": "f7c391eaf50333bdf28b8e25a7d2a397fef5edc0d1685acc9cf1c335d182475e",
+  "mtkwlan.txt": "bf80480ff0fee233c6d3e57c5f24ab996635309bddfcd0a41917df066879acaf",
   "opencore-2026-10-15-160006.txt": "6e5f022e0a38819d9bb96ab04f91bad76ec8452a8c8409866c9208612588560a",
   "ping.txt": "ab369859f97d65b7d623169ef411746baab501be2b787a90548c383cb4debd88",
   "routes.txt": "5b23e5b83e1b70447a3c440915dbb94e0bddc1cc5ac8f9ce97ae665df07c1852",
@@ -18,7 +18,7 @@
  "machine": "lenovo-legion-5-15iax10",
  "macos_build": "",
  "opencore": "",
- "project": "project-legion",
+ "project": "legion",
  "redaction": {
   "replaced": {
    "MLB": 2,
@@ -26,7 +26,7 @@
    "SERIAL": 2,
    "UUID": 38
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-33",
  "username": "watchthelight"

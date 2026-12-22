@@ -1,5 +1,5 @@
 # <wtl> project: research | file: .github/workflows/privacy.yml | author: watchthelight </wtl>
-# Every push and pull request: nothing identifying may be in the repo, and the redactor's own tests pass.
+# Every push and pull request, on the oldest and a recent Python: nothing identifying may be in the repo, and the tests of the tools pass.
 name: privacy
 on:
   push:
@@ -8,9 +8,21 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {python: "3.9", os: ubuntu-24.04}      # macOS's own python3 is 3.9; there is no build of it for ubuntu 26.04
+          - {python: "3.12", os: ubuntu-latest}
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tests/test_redact.py > /dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 tests/test_redact.py
+      - run: python3 tests/test_redact_cases.py
+      - run: python3 tests/test_tools.py
       - run: python3 tools/privacy_check.py
+      - run: python3 tools/privacy_check.py --wide

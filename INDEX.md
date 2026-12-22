@@ -48,7 +48,7 @@
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
 | 2026-11-27 | [watchthelight-labs/WTLIntelGfx#19](https://github.com/watchthelight-labs/WTLIntelGfx/issues/19#issuecomment-7210238572) | WTLIntelGfx | log | [1 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-27-WTLIntelGfx-19-log) |
-| 2026-11-26 | issue19 | WTLIntelGfx | bundle | [9 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-26-issue19-crash-bundle) |
+| 2026-11-26 | issue19 | WTLIntelGfx | crash-bundle | [9 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-26-issue19-crash-bundle) |
 | 2026-11-22 | [watchthelight-labs/WTLIntelGfx#19](https://github.com/watchthelight-labs/WTLIntelGfx/issues/19) | WTLIntelGfx | log | [1 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-22-WTLIntelGfx-19-log) |
 
 ## Elezorn
@@ -65,7 +65,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-30 | [watchthelight-labs/WTLIntelGfx#23](https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023) | WTLIntelGfx | log | [2 file(s)](logs/SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025/2026-11-30-WTLIntelGfx-23-log) |
+| 2026-11-30 | [watchthelight-labs/WTLIntelGfx#23](https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023) | WTLIntelGfx | log | [4 file(s)](logs/SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025/2026-11-30-WTLIntelGfx-23-log) |
 | 2026-11-28 | [watchthelight-labs/WTLIntelGfx#23](https://github.com/watchthelight-labs/WTLIntelGfx/issues/23) | WTLIntelGfx | log | [1 file(s)](logs/SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025/2026-11-28-WTLIntelGfx-23-log) |
 
 ## TrDiTu
@@ -74,7 +74,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-30 | XeGfx-3 | XeGfx | panic | [1 file(s)](logs/TrDiTu/hp-victus-15-fa0xxx/2026-10-30-xegfx-3-stage4-panic) |
+| 2026-10-30 | XeGfx-3 | XeGfx | stage4-panic | [1 file(s)](logs/TrDiTu/hp-victus-15-fa0xxx/2026-10-30-xegfx-3-stage4-panic) |
 
 ## WilliamAlexanda
 
@@ -106,7 +106,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-01 | XeGfx-14 | XeGfx | copy | [9 file(s)](logs/change-48/honor-magicbook-art-14-2025/2026-11-01-xegfx-14-3120-panel-zero-copy) |
+| 2026-11-01 | XeGfx-14 | XeGfx | 3120-panel-zero-copy | [9 file(s)](logs/change-48/honor-magicbook-art-14-2025/2026-11-01-xegfx-14-3120-panel-zero-copy) |
 
 ## cxaiverb
 
@@ -170,7 +170,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-24 | [watchthelight-labs/WTLWifiMenu#3](https://github.com/watchthelight-labs/WTLWifiMenu/issues/3) | mt7925-hackintosh-wifi-native | report | [13 file(s)](logs/oliverchu/colorful-battle-ax-b850m-plus-s-wifi7/2026-10-24-mt7925-hackintosh-wifi-native-3-mtk-report) |
+| 2026-10-24 | [watchthelight-labs/WTLWifiMenu#3](https://github.com/watchthelight-labs/WTLWifiMenu/issues/3) | mt7925-hackintosh-wifi-native | mtk-report | [13 file(s)](logs/oliverchu/colorful-battle-ax-b850m-plus-s-wifi7/2026-10-24-mt7925-hackintosh-wifi-native-3-mtk-report) |
 
 ## seaurching
 
@@ -178,7 +178,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-13 | wtlwireless-2 | WTLWireless | report | [6 file(s)](logs/seaurching/lenovo-mt7921-17aa-e0bc/2026-11-13-wtlwireless-2-mtk-report) |
+| 2026-11-13 | wtlwireless-2 | WTLWireless | mtk-report | [6 file(s)](logs/seaurching/lenovo-mt7921-17aa-e0bc/2026-11-13-wtlwireless-2-mtk-report) |
 
 ## shan-889
 
@@ -203,233 +203,233 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-27 | N-387 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-27-n-387-boot) |
-| 2026-11-26 | N-388 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-388-boot) |
-| 2026-11-26 | N-386 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-386-boot) |
-| 2026-11-26 | N-385 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-385-boot) |
-| 2026-11-26 | N-384 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-384-boot) |
-| 2026-11-26 | N-383 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-383-boot) |
-| 2026-11-26 | N-382 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-382-boot) |
-| 2026-11-26 | N-381 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-381-boot) |
-| 2026-11-26 | N-380 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-380-boot) |
-| 2026-11-26 | N-379 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-379-boot) |
-| 2026-11-14 | N-374 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-14-n-374-boot) |
-| 2026-11-11 | N-372 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-372-boot) |
-| 2026-11-11 | N-371 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-371-boot) |
-| 2026-11-11 | N-370 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-370-boot) |
-| 2026-11-11 | N-369 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-369-boot) |
-| 2026-11-11 | N-368 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-368-boot) |
-| 2026-11-11 | N-367 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-367-boot) |
-| 2026-11-11 | N-366 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-366-boot) |
-| 2026-11-11 | N-365 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-365-boot) |
-| 2026-11-11 | N-364 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-364-boot) |
-| 2026-11-11 | N-363 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-363-boot) |
-| 2026-11-10 | N-362 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-10-n-362-boot) |
-| 2026-11-10 | N-361 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-10-n-361-boot) |
-| 2026-11-10 | N-359 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-10-n-359-boot) |
-| 2026-10-28 | N-299 | project-legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-28-n-299-boot) |
-| 2026-10-28 | N-298 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-28-n-298-boot) |
-| 2026-10-27 | N-296 | project-legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-296-boot) |
-| 2026-10-27 | N-295 | project-legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-295-boot) |
-| 2026-10-27 | N-294 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-294-boot) |
-| 2026-10-27 | N-293 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-293-boot) |
-| 2026-10-24 | N-292 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-292-boot) |
-| 2026-10-24 | N-290 | project-legion | boot | [14 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-290-boot) |
-| 2026-10-24 | N-289 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-289-boot) |
-| 2026-10-24 | N-288 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-288-boot) |
-| 2026-10-24 | N-287 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-287-boot) |
-| 2026-10-24 | N-286 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-286-boot) |
-| 2026-10-24 | N-285 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-285-boot) |
-| 2026-10-24 | N-284 | project-legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-284-boot) |
-| 2026-10-24 | N-283 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-283-boot) |
-| 2026-10-24 | N-282 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-282-boot) |
-| 2026-10-24 | N-281 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-281-boot) |
-| 2026-10-24 | N-278 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-278-boot) |
-| 2026-10-24 | N-277 | project-legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-277-boot) |
-| 2026-10-24 | N-274 | project-legion | boot | [85 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-274-boot) |
-| 2026-10-23 | N-267 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-23-n-267-boot) |
-| 2026-10-22 | N-220 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-22-n-220-boot) |
-| 2026-10-21 | N-218 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-218-boot) |
-| 2026-10-21 | N-217 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-217-boot) |
-| 2026-10-21 | N-216 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-216-boot) |
-| 2026-10-21 | N-215 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-215-boot) |
-| 2026-10-21 | N-214 | project-legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-214-boot) |
-| 2026-10-21 | N-213 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-213-boot) |
-| 2026-10-21 | N-212 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-212-boot) |
-| 2026-10-21 | N-209 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-209-boot) |
-| 2026-10-21 | N-208 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-208-boot) |
-| 2026-10-21 | N-204 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-204-boot) |
-| 2026-10-21 | N-203 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-203-boot) |
-| 2026-10-21 | N-202 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-202-boot) |
-| 2026-10-21 | N-201 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-201-boot) |
-| 2026-10-21 | N-200 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-200-boot) |
-| 2026-10-21 | N-199 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-199-boot) |
-| 2026-10-21 | N-198 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-198-boot) |
-| 2026-10-21 | N-197 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-197-boot) |
-| 2026-10-20 | N-207 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-207-boot) |
-| 2026-10-20 | N-206 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-206-boot) |
-| 2026-10-20 | N-205 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-205-boot) |
-| 2026-10-20 | N-195 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-195-boot) |
-| 2026-10-20 | N-194 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-194-boot) |
-| 2026-10-20 | N-193 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-193-boot) |
-| 2026-10-20 | N-192 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-192-boot) |
-| 2026-10-20 | N-191 | project-legion | boot | [43 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-191-boot) |
-| 2026-10-20 | N-190 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-190-boot) |
-| 2026-10-20 | N-189 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-189-boot) |
-| 2026-10-20 | N-188 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-188-boot) |
-| 2026-10-20 | N-187 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-187-boot) |
-| 2026-10-20 | N-186 | project-legion | boot | [31 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-186-boot) |
-| 2026-10-20 | N-185 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-185-boot) |
-| 2026-10-20 | N-184 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-184-boot) |
-| 2026-10-20 | N-183 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-183-boot) |
-| 2026-10-20 | N-182 | project-legion | boot | [36 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-182-boot) |
-| 2026-10-19 | N-177 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-19-n-177-boot) |
-| 2026-10-18 | N-169 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-169-boot) |
-| 2026-10-18 | N-168 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-168-boot) |
-| 2026-10-18 | N-167 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-167-boot) |
-| 2026-10-18 | N-166 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-166-boot) |
-| 2026-10-18 | N-162 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-162-boot) |
-| 2026-10-18 | N-161 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-161-boot) |
-| 2026-10-18 | N-160 | project-legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-160-boot) |
-| 2026-10-18 | N-159 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-159-boot) |
-| 2026-10-18 | N-158 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-158-boot) |
-| 2026-10-18 | N-157 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-157-boot) |
-| 2026-10-18 | N-156 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-156-boot) |
-| 2026-10-18 | N-153 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-153-boot) |
-| 2026-10-18 | N-152 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-152-boot) |
-| 2026-10-18 | N-151 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-151-boot) |
-| 2026-10-18 | N-150 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-150-boot) |
-| 2026-10-18 | N-149 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-149-boot) |
-| 2026-10-18 | N-148 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-148-boot) |
-| 2026-10-18 | N-147 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-147-boot) |
-| 2026-10-18 | N-146 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-146-boot) |
-| 2026-10-18 | N-145 | project-legion | boot | [14 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-145-boot) |
-| 2026-10-18 | N-144 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-144-boot) |
-| 2026-10-18 | N-143 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-143-boot) |
-| 2026-10-18 | N-142 | project-legion | boot | [19 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-142-boot) |
-| 2026-10-18 | N-141 | project-legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-141-boot) |
-| 2026-10-18 | N-140 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-140-boot) |
-| 2026-10-18 | N-139 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-139-boot) |
-| 2026-10-18 | N-138 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-138-boot) |
-| 2026-10-18 | N-137 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-137-boot) |
-| 2026-10-18 | N-136 | project-legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-136-boot) |
-| 2026-10-17 | N-97 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-97-boot) |
-| 2026-10-17 | N-96 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-96-boot) |
-| 2026-10-17 | N-95 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-95-boot) |
-| 2026-10-17 | N-94 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-94-boot) |
-| 2026-10-17 | N-93 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-93-boot) |
-| 2026-10-17 | N-92 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-92-boot) |
-| 2026-10-17 | N-89 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-89-boot) |
-| 2026-10-17 | N-135 | project-legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-135-boot) |
-| 2026-10-17 | N-134 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-134-boot) |
-| 2026-10-17 | N-132 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-132-boot) |
-| 2026-10-17 | N-131 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-131-boot) |
-| 2026-10-17 | N-130 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-130-boot) |
-| 2026-10-17 | N-129 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-129-boot) |
-| 2026-10-17 | N-128 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-128-boot) |
-| 2026-10-17 | N-127 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-127-boot) |
-| 2026-10-17 | N-126 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-126-boot) |
-| 2026-10-17 | N-125 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-125-boot) |
-| 2026-10-17 | N-124 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-124-boot) |
-| 2026-10-17 | N-123 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-123-boot) |
-| 2026-10-17 | N-122 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-122-boot) |
-| 2026-10-17 | N-121 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-121-boot) |
-| 2026-10-17 | N-120 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-120-boot) |
-| 2026-10-17 | N-119 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-119-boot) |
-| 2026-10-17 | N-118 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-118-boot) |
-| 2026-10-17 | N-117 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-117-boot) |
-| 2026-10-17 | N-116 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-116-boot) |
-| 2026-10-17 | N-115 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-115-boot) |
-| 2026-10-17 | N-114 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-114-boot) |
-| 2026-10-17 | N-113 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-113-boot) |
-| 2026-10-17 | N-112 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-112-boot) |
-| 2026-10-17 | N-111 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-111-boot) |
-| 2026-10-17 | N-110 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-110-boot) |
-| 2026-10-17 | N-109 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-109-boot) |
-| 2026-10-17 | N-107 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-107-boot) |
-| 2026-10-17 | N-106 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-106-boot) |
-| 2026-10-17 | N-105 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-105-boot) |
-| 2026-10-17 | N-104 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-104-boot) |
-| 2026-10-17 | N-103 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-103-boot) |
-| 2026-10-17 | N-102 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-102-boot) |
-| 2026-10-17 | N-101 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-101-boot) |
-| 2026-10-16 | N-91 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-91-boot) |
-| 2026-10-16 | N-84 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-84-boot) |
-| 2026-10-16 | N-81 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-81-boot) |
-| 2026-10-16 | N-76 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-76-boot) |
-| 2026-10-16 | N-74 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-74-boot) |
-| 2026-10-16 | N-73 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-73-boot) |
-| 2026-10-16 | N-72 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-72-boot) |
-| 2026-10-16 | N-71 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-71-boot) |
-| 2026-10-16 | N-70 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-70-boot) |
-| 2026-10-16 | N-69 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-69-boot) |
-| 2026-10-16 | N-68 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-68-boot) |
-| 2026-10-16 | N-67 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-67-boot) |
-| 2026-10-16 | N-66 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-66-boot) |
-| 2026-10-16 | N-65 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-65-boot) |
-| 2026-10-16 | N-64 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-64-boot) |
-| 2026-10-16 | N-63 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-63-boot) |
-| 2026-10-16 | N-62 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-62-boot) |
-| 2026-10-16 | N-61 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-61-boot) |
-| 2026-10-16 | N-60 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-60-boot) |
-| 2026-10-16 | N-59 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-59-boot) |
-| 2026-10-16 | N-58 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-58-boot) |
-| 2026-10-16 | N-57 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-57-boot) |
-| 2026-10-16 | N-56 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-56-boot) |
-| 2026-10-16 | N-55 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-55-boot) |
-| 2026-10-16 | N-54 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-54-boot) |
-| 2026-10-16 | N-53 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-53-boot) |
-| 2026-10-16 | N-52 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-52-boot) |
-| 2026-10-16 | N-51 | project-legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-51-boot) |
-| 2026-10-16 | N-50 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-50-boot) |
-| 2026-10-16 | N-49 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-49-boot) |
-| 2026-10-16 | N-48 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-48-boot) |
-| 2026-10-16 | N-47 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-47-boot) |
-| 2026-10-16 | N-46 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-46-boot) |
-| 2026-10-16 | N-45 | project-legion | boot | [23 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-45-boot) |
-| 2026-10-16 | N-44 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-44-boot) |
-| 2026-10-16 | N-43 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-43-boot) |
-| 2026-10-16 | N-42 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-42-boot) |
-| 2026-10-15 | N-41 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-41-boot) |
-| 2026-10-15 | N-40 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-40-boot) |
-| 2026-10-15 | N-39 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-39-boot) |
-| 2026-10-15 | N-38 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-38-boot) |
-| 2026-10-15 | N-37 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-37-boot) |
-| 2026-10-15 | N-36 | project-legion | boot | [15 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-36-boot) |
-| 2026-10-15 | N-35 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-35-boot) |
-| 2026-10-15 | N-34 | project-legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-34-boot) |
-| 2026-10-15 | N-33 | project-legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-33-boot) |
-| 2026-10-15 | N-32 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-32-boot) |
-| 2026-10-15 | N-31 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-31-boot) |
-| 2026-10-15 | N-30 | project-legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-30-boot) |
-| 2026-10-15 | N-29 | project-legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-29-boot) |
-| 2026-10-15 | N-28 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-28-boot) |
-| 2026-10-15 | N-27 | project-legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-27-boot) |
-| 2026-10-15 | N-26 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-26-boot) |
-| 2026-10-15 | N-25 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-25-boot) |
-| 2026-10-15 | N-24 | project-legion | boot | [22 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-24-boot) |
-| 2026-10-15 | N-23 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-23-boot) |
-| 2026-10-15 | N-22 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-22-boot) |
-| 2026-10-15 | N-21 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-21-boot) |
-| 2026-10-15 | N-20 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-20-boot) |
-| 2026-10-15 | N-19 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-19-boot) |
-| 2026-10-15 | N-18 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-18-boot) |
-| 2026-10-15 | N-17 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-17-boot) |
-| 2026-10-15 | N-16 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-16-boot) |
-| 2026-10-14 | N-15 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-15-boot) |
-| 2026-10-14 | N-14 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-14-boot) |
-| 2026-10-14 | N-13 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-13-boot) |
-| 2026-10-14 | N-12 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-12-boot) |
-| 2026-10-14 | N-11 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-11-boot) |
-| 2026-10-14 | N-09 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-09-boot) |
-| 2026-10-14 | N-08 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-08-boot) |
-| 2026-10-14 | N-07 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-07-boot) |
-| 2026-10-14 | N-06 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-06-boot) |
-| 2026-10-14 | N-05 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-05-boot) |
-| 2026-10-14 | N-04 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-04-boot) |
-| 2026-10-14 | N-03 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-03-boot) |
-| 2026-10-14 | N-02 | project-legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-02-boot) |
-| 2026-10-14 | N-01 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-01-boot) |
+| 2026-11-27 | N-387 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-27-n-387-boot) |
+| 2026-11-26 | N-388 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-388-boot) |
+| 2026-11-26 | N-386 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-386-boot) |
+| 2026-11-26 | N-385 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-385-boot) |
+| 2026-11-26 | N-384 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-384-boot) |
+| 2026-11-26 | N-383 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-383-boot) |
+| 2026-11-26 | N-382 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-382-boot) |
+| 2026-11-26 | N-381 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-381-boot) |
+| 2026-11-26 | N-380 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-380-boot) |
+| 2026-11-26 | N-379 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-26-n-379-boot) |
+| 2026-11-14 | N-374 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-14-n-374-boot) |
+| 2026-11-11 | N-372 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-372-boot) |
+| 2026-11-11 | N-371 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-371-boot) |
+| 2026-11-11 | N-370 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-370-boot) |
+| 2026-11-11 | N-369 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-369-boot) |
+| 2026-11-11 | N-368 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-368-boot) |
+| 2026-11-11 | N-367 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-367-boot) |
+| 2026-11-11 | N-366 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-366-boot) |
+| 2026-11-11 | N-365 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-365-boot) |
+| 2026-11-11 | N-364 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-364-boot) |
+| 2026-11-11 | N-363 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-11-n-363-boot) |
+| 2026-11-10 | N-362 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-10-n-362-boot) |
+| 2026-11-10 | N-361 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-10-n-361-boot) |
+| 2026-11-10 | N-359 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-11-10-n-359-boot) |
+| 2026-10-28 | N-299 | legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-28-n-299-boot) |
+| 2026-10-28 | N-298 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-28-n-298-boot) |
+| 2026-10-27 | N-296 | legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-296-boot) |
+| 2026-10-27 | N-295 | legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-295-boot) |
+| 2026-10-27 | N-294 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-294-boot) |
+| 2026-10-27 | N-293 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-27-n-293-boot) |
+| 2026-10-24 | N-292 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-292-boot) |
+| 2026-10-24 | N-290 | legion | boot | [14 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-290-boot) |
+| 2026-10-24 | N-289 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-289-boot) |
+| 2026-10-24 | N-288 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-288-boot) |
+| 2026-10-24 | N-287 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-287-boot) |
+| 2026-10-24 | N-286 | legion | boot | [14 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-286-boot) |
+| 2026-10-24 | N-285 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-285-boot) |
+| 2026-10-24 | N-284 | legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-284-boot) |
+| 2026-10-24 | N-283 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-283-boot) |
+| 2026-10-24 | N-282 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-282-boot) |
+| 2026-10-24 | N-281 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-281-boot) |
+| 2026-10-24 | N-278 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-278-boot) |
+| 2026-10-24 | N-277 | legion | boot | [15 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-277-boot) |
+| 2026-10-24 | N-274 | legion | boot | [85 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-274-boot) |
+| 2026-10-23 | N-267 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-23-n-267-boot) |
+| 2026-10-22 | N-220 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-22-n-220-boot) |
+| 2026-10-21 | N-218 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-218-boot) |
+| 2026-10-21 | N-217 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-217-boot) |
+| 2026-10-21 | N-216 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-216-boot) |
+| 2026-10-21 | N-215 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-215-boot) |
+| 2026-10-21 | N-214 | legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-214-boot) |
+| 2026-10-21 | N-213 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-213-boot) |
+| 2026-10-21 | N-212 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-212-boot) |
+| 2026-10-21 | N-209 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-209-boot) |
+| 2026-10-21 | N-208 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-208-boot) |
+| 2026-10-21 | N-204 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-204-boot) |
+| 2026-10-21 | N-203 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-203-boot) |
+| 2026-10-21 | N-202 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-202-boot) |
+| 2026-10-21 | N-201 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-201-boot) |
+| 2026-10-21 | N-200 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-200-boot) |
+| 2026-10-21 | N-199 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-199-boot) |
+| 2026-10-21 | N-198 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-198-boot) |
+| 2026-10-21 | N-197 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-21-n-197-boot) |
+| 2026-10-20 | N-207 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-207-boot) |
+| 2026-10-20 | N-206 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-206-boot) |
+| 2026-10-20 | N-205 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-205-boot) |
+| 2026-10-20 | N-195 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-195-boot) |
+| 2026-10-20 | N-194 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-194-boot) |
+| 2026-10-20 | N-193 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-193-boot) |
+| 2026-10-20 | N-192 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-192-boot) |
+| 2026-10-20 | N-191 | legion | boot | [43 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-191-boot) |
+| 2026-10-20 | N-190 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-190-boot) |
+| 2026-10-20 | N-189 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-189-boot) |
+| 2026-10-20 | N-188 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-188-boot) |
+| 2026-10-20 | N-187 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-187-boot) |
+| 2026-10-20 | N-186 | legion | boot | [31 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-186-boot) |
+| 2026-10-20 | N-185 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-185-boot) |
+| 2026-10-20 | N-184 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-184-boot) |
+| 2026-10-20 | N-183 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-183-boot) |
+| 2026-10-20 | N-182 | legion | boot | [36 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-20-n-182-boot) |
+| 2026-10-19 | N-177 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-19-n-177-boot) |
+| 2026-10-18 | N-169 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-169-boot) |
+| 2026-10-18 | N-168 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-168-boot) |
+| 2026-10-18 | N-167 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-167-boot) |
+| 2026-10-18 | N-166 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-166-boot) |
+| 2026-10-18 | N-162 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-162-boot) |
+| 2026-10-18 | N-161 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-161-boot) |
+| 2026-10-18 | N-160 | legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-160-boot) |
+| 2026-10-18 | N-159 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-159-boot) |
+| 2026-10-18 | N-158 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-158-boot) |
+| 2026-10-18 | N-157 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-157-boot) |
+| 2026-10-18 | N-156 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-156-boot) |
+| 2026-10-18 | N-153 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-153-boot) |
+| 2026-10-18 | N-152 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-152-boot) |
+| 2026-10-18 | N-151 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-151-boot) |
+| 2026-10-18 | N-150 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-150-boot) |
+| 2026-10-18 | N-149 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-149-boot) |
+| 2026-10-18 | N-148 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-148-boot) |
+| 2026-10-18 | N-147 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-147-boot) |
+| 2026-10-18 | N-146 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-146-boot) |
+| 2026-10-18 | N-145 | legion | boot | [14 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-145-boot) |
+| 2026-10-18 | N-144 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-144-boot) |
+| 2026-10-18 | N-143 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-143-boot) |
+| 2026-10-18 | N-142 | legion | boot | [19 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-142-boot) |
+| 2026-10-18 | N-141 | legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-141-boot) |
+| 2026-10-18 | N-140 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-140-boot) |
+| 2026-10-18 | N-139 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-139-boot) |
+| 2026-10-18 | N-138 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-138-boot) |
+| 2026-10-18 | N-137 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-137-boot) |
+| 2026-10-18 | N-136 | legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-18-n-136-boot) |
+| 2026-10-17 | N-97 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-97-boot) |
+| 2026-10-17 | N-96 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-96-boot) |
+| 2026-10-17 | N-95 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-95-boot) |
+| 2026-10-17 | N-94 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-94-boot) |
+| 2026-10-17 | N-93 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-93-boot) |
+| 2026-10-17 | N-92 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-92-boot) |
+| 2026-10-17 | N-89 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-89-boot) |
+| 2026-10-17 | N-135 | legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-135-boot) |
+| 2026-10-17 | N-134 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-134-boot) |
+| 2026-10-17 | N-132 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-132-boot) |
+| 2026-10-17 | N-131 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-131-boot) |
+| 2026-10-17 | N-130 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-130-boot) |
+| 2026-10-17 | N-129 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-129-boot) |
+| 2026-10-17 | N-128 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-128-boot) |
+| 2026-10-17 | N-127 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-127-boot) |
+| 2026-10-17 | N-126 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-126-boot) |
+| 2026-10-17 | N-125 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-125-boot) |
+| 2026-10-17 | N-124 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-124-boot) |
+| 2026-10-17 | N-123 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-123-boot) |
+| 2026-10-17 | N-122 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-122-boot) |
+| 2026-10-17 | N-121 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-121-boot) |
+| 2026-10-17 | N-120 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-120-boot) |
+| 2026-10-17 | N-119 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-119-boot) |
+| 2026-10-17 | N-118 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-118-boot) |
+| 2026-10-17 | N-117 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-117-boot) |
+| 2026-10-17 | N-116 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-116-boot) |
+| 2026-10-17 | N-115 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-115-boot) |
+| 2026-10-17 | N-114 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-114-boot) |
+| 2026-10-17 | N-113 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-113-boot) |
+| 2026-10-17 | N-112 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-112-boot) |
+| 2026-10-17 | N-111 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-111-boot) |
+| 2026-10-17 | N-110 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-110-boot) |
+| 2026-10-17 | N-109 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-109-boot) |
+| 2026-10-17 | N-107 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-107-boot) |
+| 2026-10-17 | N-106 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-106-boot) |
+| 2026-10-17 | N-105 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-105-boot) |
+| 2026-10-17 | N-104 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-104-boot) |
+| 2026-10-17 | N-103 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-103-boot) |
+| 2026-10-17 | N-102 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-102-boot) |
+| 2026-10-17 | N-101 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-17-n-101-boot) |
+| 2026-10-16 | N-91 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-91-boot) |
+| 2026-10-16 | N-84 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-84-boot) |
+| 2026-10-16 | N-81 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-81-boot) |
+| 2026-10-16 | N-76 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-76-boot) |
+| 2026-10-16 | N-74 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-74-boot) |
+| 2026-10-16 | N-73 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-73-boot) |
+| 2026-10-16 | N-72 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-72-boot) |
+| 2026-10-16 | N-71 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-71-boot) |
+| 2026-10-16 | N-70 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-70-boot) |
+| 2026-10-16 | N-69 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-69-boot) |
+| 2026-10-16 | N-68 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-68-boot) |
+| 2026-10-16 | N-67 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-67-boot) |
+| 2026-10-16 | N-66 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-66-boot) |
+| 2026-10-16 | N-65 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-65-boot) |
+| 2026-10-16 | N-64 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-64-boot) |
+| 2026-10-16 | N-63 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-63-boot) |
+| 2026-10-16 | N-62 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-62-boot) |
+| 2026-10-16 | N-61 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-61-boot) |
+| 2026-10-16 | N-60 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-60-boot) |
+| 2026-10-16 | N-59 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-59-boot) |
+| 2026-10-16 | N-58 | legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-58-boot) |
+| 2026-10-16 | N-57 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-57-boot) |
+| 2026-10-16 | N-56 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-56-boot) |
+| 2026-10-16 | N-55 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-55-boot) |
+| 2026-10-16 | N-54 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-54-boot) |
+| 2026-10-16 | N-53 | legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-53-boot) |
+| 2026-10-16 | N-52 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-52-boot) |
+| 2026-10-16 | N-51 | legion | boot | [8 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-51-boot) |
+| 2026-10-16 | N-50 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-50-boot) |
+| 2026-10-16 | N-49 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-49-boot) |
+| 2026-10-16 | N-48 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-48-boot) |
+| 2026-10-16 | N-47 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-47-boot) |
+| 2026-10-16 | N-46 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-46-boot) |
+| 2026-10-16 | N-45 | legion | boot | [23 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-45-boot) |
+| 2026-10-16 | N-44 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-44-boot) |
+| 2026-10-16 | N-43 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-43-boot) |
+| 2026-10-16 | N-42 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-16-n-42-boot) |
+| 2026-10-15 | N-41 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-41-boot) |
+| 2026-10-15 | N-40 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-40-boot) |
+| 2026-10-15 | N-39 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-39-boot) |
+| 2026-10-15 | N-38 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-38-boot) |
+| 2026-10-15 | N-37 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-37-boot) |
+| 2026-10-15 | N-36 | legion | boot | [15 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-36-boot) |
+| 2026-10-15 | N-35 | legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-35-boot) |
+| 2026-10-15 | N-34 | legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-34-boot) |
+| 2026-10-15 | N-33 | legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-33-boot) |
+| 2026-10-15 | N-32 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-32-boot) |
+| 2026-10-15 | N-31 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-31-boot) |
+| 2026-10-15 | N-30 | legion | boot | [4 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-30-boot) |
+| 2026-10-15 | N-29 | legion | boot | [3 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-29-boot) |
+| 2026-10-15 | N-28 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-28-boot) |
+| 2026-10-15 | N-27 | legion | boot | [6 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-27-boot) |
+| 2026-10-15 | N-26 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-26-boot) |
+| 2026-10-15 | N-25 | legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-25-boot) |
+| 2026-10-15 | N-24 | legion | boot | [22 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-24-boot) |
+| 2026-10-15 | N-23 | legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-23-boot) |
+| 2026-10-15 | N-22 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-22-boot) |
+| 2026-10-15 | N-21 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-21-boot) |
+| 2026-10-15 | N-20 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-20-boot) |
+| 2026-10-15 | N-19 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-19-boot) |
+| 2026-10-15 | N-18 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-18-boot) |
+| 2026-10-15 | N-17 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-17-boot) |
+| 2026-10-15 | N-16 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-15-n-16-boot) |
+| 2026-10-14 | N-15 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-15-boot) |
+| 2026-10-14 | N-14 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-14-boot) |
+| 2026-10-14 | N-13 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-13-boot) |
+| 2026-10-14 | N-12 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-12-boot) |
+| 2026-10-14 | N-11 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-11-boot) |
+| 2026-10-14 | N-09 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-09-boot) |
+| 2026-10-14 | N-08 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-08-boot) |
+| 2026-10-14 | N-07 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-07-boot) |
+| 2026-10-14 | N-06 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-06-boot) |
+| 2026-10-14 | N-05 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-05-boot) |
+| 2026-10-14 | N-04 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-04-boot) |
+| 2026-10-14 | N-03 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-03-boot) |
+| 2026-10-14 | N-02 | legion | boot | [1 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-02-boot) |
+| 2026-10-14 | N-01 | legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-14-n-01-boot) |
 
 ## xiaoyizpast
 
@@ -437,7 +437,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-10 | [watchthelight-labs/WTLMtkWireless#6](https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6766385971) | WTLMtkWireless | ioreg | [1 file(s)](logs/xiaoyizpast/hp-hyperx-omen-pro-16/2026-11-10-WTLMtkWireless-6-ioreg) |
+| 2026-11-10 | [watchthelight-labs/WTLMtkWireless#6](https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6766385971) | WTLMtkWireless | ioreg | [2 file(s)](logs/xiaoyizpast/hp-hyperx-omen-pro-16/2026-11-10-WTLMtkWireless-6-ioreg) |
 | 2026-11-09 | [watchthelight-labs/WTLMtkWireless#6](https://github.com/watchthelight-labs/WTLMtkWireless/issues/6) | WTLMtkWireless | log | [3 file(s)](logs/xiaoyizpast/hp-hyperx-omen-pro-16/2026-11-09-WTLMtkWireless-6-log) |
 
 ## zdienos
@@ -456,7 +456,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-27 | mt7925-hackintosh-wifi#4 | mt7925-hackintosh-wifi | report | [5 file(s)](logs/zld96969/asus-rog-strix-b860-g-gaming-wifi-s/2026-10-27-mt7925-hackintosh-wifi-4-26-7-2-wifi-bt-report) |
+| 2026-10-27 | mt7925-hackintosh-wifi#4 | mt7925-hackintosh-wifi | 26-7-2-wifi-bt-report | [5 file(s)](logs/zld96969/asus-rog-strix-b860-g-gaming-wifi-s/2026-10-27-mt7925-hackintosh-wifi-4-26-7-2-wifi-bt-report) |
 
 ## zsct648gn6-dev
 
@@ -464,7 +464,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-31 | [watchthelight-labs/WTLIntelGfx#3](https://github.com/watchthelight-labs/WTLIntelGfx/issues/3#issuecomment-6538047492) | XeGfx | probe | [2 file(s)](logs/zsct648gn6-dev/lenovo-legion-y9000p-2022/2026-10-31-XeGfx-3-stage2-probe) |
+| 2026-10-31 | [watchthelight-labs/WTLIntelGfx#3](https://github.com/watchthelight-labs/WTLIntelGfx/issues/3#issuecomment-6538047492) | XeGfx | stage2-probe | [2 file(s)](logs/zsct648gn6-dev/lenovo-legion-y9000p-2022/2026-10-31-XeGfx-3-stage2-probe) |
 
 ## Upstream scout reports
 

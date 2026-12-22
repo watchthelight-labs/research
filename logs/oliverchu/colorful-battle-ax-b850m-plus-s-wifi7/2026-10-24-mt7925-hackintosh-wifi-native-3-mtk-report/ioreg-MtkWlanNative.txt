@@ -14,7 +14,7 @@
   |   "MtkNativeLast" = "wcl:bss info answered ch=44 ssidLen=13 ie=414"
   |   "MtkNativeCalls" = "I:216=1 I:2c=2 C:2c=2 I:2b=20 C:2b=20 I:33=41 C:33=41 I:1c=2 B:c02c6938=281 W:0=17 I:c=55 C:c=55 B:c0206944=1 E:1=1 B:80206910=2 I:5=1 S:226=1 I:200=1 S:200=1 I:13=331 C:13=330 I:1d5=2 S:1d5=2 I:cf=126 I:16b=3 S:16b=3 C:80000013=1 I:f=365 S:1db=365 I:1b=79 S:1dd=79 I:4=130 S:1d7=130 I:55=1 I:1b9=27 S:25b=27 P:c9=333 P:ed=27 I:1be=27 S:25f=27 I:10=102 S:1dc=102 I:ff=30 I:103=5 I:39=10 S:1df=10 I:161=259 I:8=34 S:1da=34 I:22d=1 S:296=1 I:1ab=55 S:20d=55 I:170=1 S:1d6=1 I:1ba=1 S:25c=1 P:d8=1 P:4e=1 P:d3=1 P:d4=1 P:d5=1 I:1b1=54 S:20e=54 I:1cc=1 S:215=1 I:1c6=2 S:1d4=2 I:1f6=1 S:27b=1 I:1a8=1 I:1b2=54 S:20f=54 I:1bb=2 S:25d=2 I:174=1 I:d8=1 I:233=5 B:80206931=8 I:c0=6 I:c3=45 S:1e2=45 I:15a=53 P:af=256 P:27=256 I:1ae=2 B:8020690c=1 I:bf=1 I:1b5=1 S:258=1 I:1bc=1 S:25e=1 B:c120693f=2 B:c020693f=2 B:c331693d=2"
   |   "IOMediumDictionary" = {"00000080"={"Index"=0,"Type"=128,"Flags"=0,"Speed"=0}}
-  |   "IOMACAddress" = <dc567b032a83>
+  |   "IOMACAddress" = <MAC-8>
   |   "MtkNativeAbi" = {"Builds"=({"Build"="25G241","Sizes"={"IOSkywalkPacketQueue"=216,"IOSkywalkTxSubmissionQueue"=360,"IO80211InfraProtocol"=304,"IOSkywalkRxCompletionQueue"=312,"IO80211WorkQueue"=80,"IO80211SkywalkInterface"=296,"IO80211InfraInterface"=304,"IO80211Controller"=296,"IO80211CommandGate"=24,"IOSkywalkEthernetInterface"=288,"IOSkywalkInterface"=176,"IOSkywalkRxSubmissionQueue"=336,"IOSkywalkTxCompletionQueue"=312,"IOSkywalkPacketBufferPool"=192,"IOSkywalkNetworkInterface"=224},"Xnu"="xnu-12377.161.15.700.19~2"})}
   |   "MtkNativeEnabled" = Yes
   |   "AVBControllerState" = 1
@@ -150,7 +150,7 @@
   | | {
   | |   "mDNS_KEY" = "2009-07-30"
   | |   "mDNS_Keepalive" = Yes
-  | |   "IO80211BSSID" ssid-5 <504f3b7a007f>
+  | |   "IO80211BSSID" ssid-5 <MAC-10>
   | |   "IO80211Channel" = 44
   | |   "IO80211Band" = "5 GHz"
   | |   "IO80211InterfaceRole" = "Infrastructure"
@@ -165,7 +165,7 @@
   | |   "MtkNativeOsFeatureFlags" = 67671676
   | |   "IOInterfaceName" = "en1"
   | |   "IOInterfaceUnit" = 1
-  | |   "IOMACAddress" = <96814e3ebbd6>
+  | |   "IOMACAddress" = <MAC-9>
   | |   "IOInterfaceType" = 6
   | |   "IO80211CountryCode" = "XZ"
   | |   "MtkNativeJoin" = "requests 1 ok 1 failed 0 leaves 0 linkdowns 0 linkup 1 beaconreports 0"
@@ -182,7 +182,7 @@
   | | |   "CFBundleIdentifier" = "com.apple.iokit.IOSkywalkFamily"
   | | |   "IOProviderClass" = "IOSkywalkEthernetInterface"
   | | |   "IOPacketFilters" = {"IONetworkFilterGroup"=275,"IOEthernetWakeOnLANFilterGroup"=0}
-  | | |   "IOMACAddress" = <dc567b032a83>
+  | | |   "IOMACAddress" = <MAC-8>
   | | |   "IOLinkSpeed" = 0
   | | |   "IOProbeScore" = 0
   | | |   "IOMatchedAtBoot" = Yes
