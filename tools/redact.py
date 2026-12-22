@@ -79,7 +79,7 @@ IPV4_PORT_RE = re.compile(rf"(?<![\d.])({OCTET}(?:\.{OCTET}){{3}})\.\d{{1,5}}(?=
 # MAC-like strings and C++ names (add::face) are left alone
 IPV6_RE = re.compile(rf"(?<![\w:])((?:{HEX}{{0,4}}:){{2,7}}{HEX}{{0,4}}(?:%\w+)?)(?![\w:])")
 # not "icon@2x.png" and not the user name of a git remote
-EMAIL_RE = re.compile(r"\b(?!git@|noreply@)[A-Za-z0-9._%+-]+@(?!\d+x\.)(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\."
+EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])(?!git@|noreply@)[A-Za-z0-9._%+-]{1,64}@(?!\d+x\.)(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\."
                       r"(?!(?:png|jpe?g|gif|icns|svg|tiff?|pdf|plist|kext|dylib|swift|cpp|h|c|m)\b)[A-Za-z]{2,}\b")
 # a home folder; with a space in its name only when the path goes on behind it
 HOME_RE = re.compile(r"(/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2})(?!(?:Shared|USER|Public|Default)\b)"
@@ -98,14 +98,14 @@ NAMES = [
     # id, sudo, env, "User:" lines, ls -l, ps aux
     (re.compile(rf"\bu?id=\d+\(({NAME})\)(?= gid=|,|$|\s)"), ("USER",)),
     (re.compile(rf"\bsudo(?:\[\d+\])?:\s+({NAME}) :"), ("USER",)),
-    (re.compile(rf"(?m)^\s*(?:User|USER|LOGNAME|SUDO_USER|Login)\s*[:=]\s*({NAME})(?=\s*(?:\(\d+\))?\s*$)"), ("USER",)),
-    (re.compile(r"(?mi)^\s*(?:user ?name|account name|full name|real ?name|login name)\s*[:=]\s*(\S+(?: \S+){0,2})\s*$"), ("USER",)),
+    (re.compile(rf"(?m)^[ \t]*(?:User|USER|LOGNAME|SUDO_USER|Login)\s*[:=]\s*({NAME})(?=\s*(?:\(\d+\))?\s*$)"), ("USER",)),
+    (re.compile(r"(?mi)^[ \t]*(?:user ?name|account name|full name|real ?name|login name)\s*[:=]\s*(\S+(?: \S+){0,2})\s*$"), ("USER",)),
     (re.compile(rf"(?m)^[-dlbcps][-rwxsStT]{{9}}[@+.]?\s+\d+\s+({NAME})\s+(?:staff|wheel|admin|everyone|{NAME})\s+[\d,]+"), ("USER",)),
     (re.compile(rf"(?m)^({NAME})\s+\d+\s+\d+\.\d\s+\d+\.\d\s+\d+\s+\d+\s"), ("USER",)),
     # networksetup, airport -s, a quoted name behind the word SSID, and what WTLWireless prints: its scan list, its scan
     # table, its join lines
     (re.compile(r"(?m)^Current Wi-Fi Network: (.+?)\s*$"), ("SSID",)),
-    (re.compile(rf"(?m)^\s*(\S.*?) (?=(?:{HEX}{{2}}:){{5}}{HEX}{{2}}\s+-\d+\s+\d)"), ("SSID",)),
+    (re.compile(rf"(?m)^[ \t]*(\S.*?) (?=(?:{HEX}{{2}}:){{5}}{HEX}{{2}}\s+-\d+\s+\d)"), ("SSID",)),
     (re.compile(r"\bSSID\s+\"([^\"\n]+)\""), ("SSID",)),
     (re.compile(r"(?:(?<=\")|(?<=; ))([^;\"\n]{1,64}?)(?=/\d{1,3}/-\d{1,3}/(?:open|wpa|wep|sae|owe|rsn))"), ("SSID",)),
     (re.compile(r"(?m)^[> ][* ] (\S.*?)(?= +\d{1,3} +-\d{1,3}  \S)"), ("SSID",)),
@@ -145,7 +145,7 @@ SECRETS = [
     (re.compile(r"(?i)\bbearer\s+[\w.~+/-]{20,}"), "bearer token"),
     (re.compile(r"\b[MN][A-Za-z\d]{23,25}\.[\w-]{6}\.[\w-]{27,38}\b"), "Discord token"),
     (re.compile(r"discord(?:app)?\.com/api/webhooks/\d+/[\w-]{20,}"), "Discord webhook"),
-    (re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s/:@\"'<>]+:[^\s/@\"'<>]{3,}@"), "URL with a password"),
+    (re.compile(r"(?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]*://[^\s/:@\"'<>]+:[^\s/@\"'<>]{3,}@"), "URL with a password"),
     # an Objective-C selector ("associateToWiFiNetwork:password:is8021X:") names a parameter, it holds no value
     (re.compile(rf"(?i)(?<![\w-])(?:{WORDS})[\"']?[ \t]*[:=][ \t]*(?![A-Za-z]\w*:)[\"']?(?!<?(?:redacted|hidden|private|null|none)\b)"
                 r"[^\s\"']{6,}"), "credential"),

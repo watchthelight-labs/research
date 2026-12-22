@@ -2,10 +2,13 @@
 # <wtl> project: research | file: tests/test_redact_cases.py | author: watchthelight </wtl>
 """One small text per way a log can identify somebody, each on a fresh map, plus texts that must stay as they are.
 All values are made up. Run: python tests/test_redact_cases.py [word in the case name]"""
+import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import redact as R  # noqa: E402
 from redact import leftovers, redact, reserve  # noqa: E402
 
 # name, text, what must be gone, what must still be there
@@ -106,6 +109,45 @@ REFUSE = [
 ]
 
 
+def patterns():
+    """every compiled pattern of redact.py, by name"""
+    for name, val in sorted(vars(R).items()):
+        if isinstance(val, re.Pattern):
+            yield name, val
+        elif isinstance(val, dict):
+            yield from ((f"{name}[{k}]", v) for k, v in val.items() if isinstance(v, re.Pattern))
+        elif isinstance(val, list):
+            yield from ((f"{name}[{i}]", item[0]) for i, item in enumerate(val) if isinstance(item, tuple) and isinstance(item[0], re.Pattern))
+
+
+SIZE = 200_000
+# long runs of the characters a log is full of; none of them may take a pattern more than a moment
+STRESS = {"blank lines": "\n", "blank lines with spaces": "\n  ", "spaces": " ", "tabs": "\t", "dots": ".", "dashes": "-", "hex digits": "0123456789abcdef",
+          "a-": "a-", "0:": "0:", "1.": "1.", "ab:": "ab:", "a.b": "a.b", "quotes": '"', "angle": "<a", "keys": "SSID ", "at": "a@", "slashes": "/a",
+          "words": "word ", "equals": "a=", "colon space": ": ", "paths": "/Users/a ", "versions": "1.2.3.4 ", "uuid": "0-", "scan": "a b "}
+
+
+def slow(limit):
+    """(pattern, input) pairs that take longer than limit seconds over SIZE characters. A hundredth and a tenth of the text go first: a
+    pattern that is quadratic on them would need far too long on the full text, and is reported without it."""
+    found = []
+    for name, regex in patterns():
+        for what, unit in STRESS.items():
+            for size, allowed in ((SIZE // 50, 0.03), (SIZE // 10, limit / 20), (SIZE, limit)):
+                text = (unit * (size // len(unit) + 1))[:size]
+                for variant in (text, "x" + text + "!", text + "\n" + text[:1000]):
+                    t0 = time.time()
+                    for _ in regex.finditer(variant):
+                        pass
+                    if time.time() - t0 > allowed:
+                        found.append(f"{name} on {what}: {time.time() - t0:.1f} s for {size} characters")
+                        break
+                else:
+                    continue
+                break
+    return found
+
+
 def main():
     want, fails, n = (sys.argv[1] if len(sys.argv) > 1 else ""), [], 0
 
@@ -143,6 +185,13 @@ def main():
     text = "BSSID=MAC-9, ssid SSID-1), host HOST-3.local"
     result("set", "tokens an old run stored as values", [] if redact(text, "jane/box", old)[0] == text else [redact(text, "jane/box", old)[0]])
     result("set", "a private value blocks", [] if leftovers("on Doe Net now", old) else ["passed the gate"])
+    if want in "pattern speed":
+        bad = slow(1.5)
+        result("speed", "no pattern is slow on 200,000 characters of anything", bad)
+        for what, unit in (("blank lines", "\n"), ("dots", "1."), ("hex dashes", "ab-"), ("blank lines with spaces", "\n" + " " * 100)):
+            t0 = time.time()
+            leftovers(redact(unit * (SIZE // len(unit)), "jane/box", {})[0])
+            result("speed", f"redact and gate on {what}", [f"{time.time() - t0:.1f} s"] if time.time() - t0 > 6 else [])
     print(f"{n - len(fails)} of {n} cases pass")
     print("FAIL" if fails else "PASS")
     sys.exit(1 if fails else 0)
