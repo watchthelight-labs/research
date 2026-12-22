@@ -125,7 +125,7 @@ def test_rescrub(root):
 
 def test_watch(root):
     (root / "scout").mkdir()
-    (root / "scout/watchlist.json").write_text(json.dumps({"targets": {"T": {"related": [{"repo": "a/b"}, {"repo": "gone/x"}]}}}), encoding="utf-8")
+    (root / "scout/watchlist.json").write_text(json.dumps({"targets": {"T": {"related": [{"repo": "a/b"}, {"repo": "gone/x"}, {"repo": "blocked/y"}]}}}), encoding="utf-8")
     commit = {"commit": {"message": "fix [x](http://evil) *now*\n\nmore"}}
 
     def answer(fail):
@@ -133,6 +133,10 @@ def test_watch(root):
             url = req.full_url
             if "gone/x" in url:
                 raise urllib.error.HTTPError(url, 404, "gone", {}, None)
+            if "blocked/y" in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b'{"message":"Repository access blocked"}'))
+            if fail == "limit" and "/commits" in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b'{"message":"API rate limit exceeded"}'))
             if fail and "/commits" in url:
                 raise urllib.error.HTTPError(url, 502, "bad gateway", {}, None)
             return contextlib.closing(io.BytesIO(json.dumps([commit] * 100 if "/commits" in url else []).encode()))      # every page full: there is no end
@@ -141,7 +145,7 @@ def test_watch(root):
     try:
         watch.time.sleep = lambda s: None
         watch.TOKEN = "t"
-        for fail in (True, False):
+        for fail in (True, "limit", False):
             watch.urllib.request.urlopen, watch.HOOK = answer(fail), ""
             watch.FAILED.clear()
             watch.GONE.clear()
@@ -150,7 +154,7 @@ def test_watch(root):
                 check("a failed request fails the run and posts nothing", rc not in (None, 0) and "a/b" not in out, (rc, out))
             else:
                 check("other people's titles are plain text", "\\[x\\]\\(http://evil\\) \\*now\\*" in out, out)
-                check("a repo that is gone is a warning", rc is None and "::warning::not there any more: gone/x" in out, (rc, out))
+                check("a repo that is gone is a warning", rc is None and "::warning::not there any more: blocked/y, gone/x" in out, (rc, out))
                 check("commits are followed over several pages and the limit is said", "[" + str(watch.PAGE * watch.MAX_PAGES) + "+ commit(s)]" in out and "more than" in out, out)
         watch.FAILED.clear()
         watch.GONE.clear()

@@ -5,7 +5,8 @@ the default branch (minus obvious noise), and new comments from other people on 
 No AI and no writes; the daily scout run reads the details. Run by .github/workflows/related-watch.yml.
 
 A run that could not read everything posts nothing and fails: the workflow then keeps its old SINCE, and the next run
-covers the same time again. A repo that is gone (404, 410, 451) is a warning in the job log and does not fail the run.
+covers the same time again. A repo that is gone (404, 410, 451) or blocked is a warning in the job log and does not fail
+the run.
 
 Env: GITHUB_TOKEN, DISCORD_WEBHOOK, SINCE (ISO time of the last successful run), TEST=1 to post even when quiet.
 """
@@ -40,7 +41,8 @@ def gh(path, params=None, wait=(5, 20)):
                 data = json.load(r)
             return data["items"] if isinstance(data, dict) and "items" in data else data
         except urllib.error.HTTPError as e:
-            if e.code in (404, 410, 451) and not (e.code == 404 and not TOKEN):      # no token: a private repo looks gone too
+            blocked = e.code == 403 and b"access blocked" in e.read()       # taken down by GitHub; every other 403 is a limit
+            if blocked or e.code in (410, 451) or e.code == 404 and TOKEN:      # no token: a private repo looks gone too
                 GONE.add(path.split("/repos/", 1)[-1].rsplit("/", 1)[0])
                 return []
             if e.code == 409:       # an empty repository has no commits
