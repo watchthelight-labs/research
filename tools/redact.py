@@ -43,6 +43,29 @@ COMMON_NAMES = set("admin administrator apple bash computer default desktop gues
                    "user users wheel wifi wi-fi wireless wlan daemon zsh amd nvidia lenovo asus dell acer gigabyte huawei "
                    "xiaomi windows linux ubuntu debian fedora".split())
 
+# words of the project and of the machines it runs on: replaced where they stand as a name, never searched for elsewhere
+PROJECT_WORDS = set("legion github master main boot debug kext kexts tahoe nvram acpi opencore thinkpad bios efi driver drivers kernel hackintosh "
+                    "nvgfx xegfx wtl 15iax10 83f0 sequoia sonoma ventura monterey macos windows bootdump research agents project-legion nullmoth "
+                    "mtkwlan mtkbt mtkwlannative wtlwireless wtlintelgfx kcabi legioncpupower legion-reboot hackintosh-feature-test wifi-guard "
+                    "numpad-arrows gpu-guard watchthelight".split())
+STOP = COMMON_NAMES | PROJECT_WORDS
+
+
+def searchable(kind: str, value: str) -> bool:
+    """whether a value of the map is specific enough to be an identifier when it is found anywhere in a text. A value that is
+    not stays in the map and is still replaced where it stands behind its key, only the search in the rest of the text is skipped."""
+    v = value.lower().strip()
+    if len(v) < 4 or v in STOP or re.fullmatch(r"[\d._:/-]+", v):      # short, a word of the project, numbers, dates, versions
+        return False
+    if all(part in STOP or part.isdigit() for part in re.split(r"[^a-z0-9]+", v) if part):      # "legion-5"
+        return False
+    if kind in ("USER", "HOST", "SSID") and re.fullmatch(r"[a-z]+", v) and len(v) < 6:     # one short plain word
+        return False
+    if kind in ("SERIAL", "MLB") and not (len(v) >= 8 and re.search(r"\d", v)):
+        return False
+    return True
+
+
 # GitHub names of this project's own accounts and bots, and (added by the tools) of everybody who has a folder under logs/: a
 # user name that is public already is never replaced
 PUBLIC_USERS = {"watchthelight", "watchthelight-labs", "related-watch"}
@@ -309,7 +332,7 @@ def _normal(kind: str, v: str):
     if kind in ("SERIAL", "MLB"):
         if re.fullmatch(r"(?:[0-9a-fA-F]{2,}\s)+[0-9a-fA-F]{2,}", v):       # ioreg's <433032 5a4b31 ...>
             v = v.replace(" ", "")
-        return v.upper() if re.fullmatch(r"[\w/+.=-]{5,}", v) and (re.search(r"\d", v) or v.endswith("=")) and not re.fullmatch(r"0x\w+|0+", v) else None
+        return v.upper() if re.fullmatch(r"[\w/+.=-]{6,}", v) and (re.search(r"\d", v) or v.endswith("=")) and not re.fullmatch(r"0x\w+|0+", v) else None
     if kind == "SSID" and v.lower() in ("yes", "no", "on", "off", "true", "false"):
         return None
     if kind in ("HOST", "USER") and re.search(r"[\"\[\]{}|\\<>=]", v):      # code, not a name
@@ -526,9 +549,8 @@ def known_values(table: dict, text: str):
     low, found = text.lower(), {}
     for kind, values in table.items():
         for value, token in values.items():
-            if len(value) < 4 or value.upper() in ALLOW or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
-                    or (kind == "IP" and value.startswith(DOC_IP)) \
-                    or (kind in ("USER", "HOST", "SSID") and value.lower() in COMMON_NAMES):
+            if value.upper() in ALLOW or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
+                    or (kind == "IP" and value.startswith(DOC_IP)) or not searchable(kind, value):
                 continue
             for spelling in _spellings(kind, value):
                 if spelling in low:

@@ -360,6 +360,40 @@ def main():
                 result("window", "gate " + name, [] if a == b and a else [f"windowed {a}, whole {b}"])
     finally:
         R.WINDOW_MIN = 20_000
+    # review 2, N3: a map that holds junk (words, numbers, short serials) must not turn ordinary text into tokens
+    junk_words = ["legion", "legion-5", "15iax10", "github", "master", "main", "boot", "debug", "kext", "tahoe", "nvram", "acpi", "opencore", "thinkpad",
+                  "bios", "efi", "driver", "kernel", "hackintosh", "nvgfx", "xegfx", "wtl", "research", "2026", "2026-12-22", "1401", "5070", "0000", "com", "bash",
+                  "intel", "apple", "wifi", "nvidia", "lenovo", "admin", "test", "jane"]
+    junk_serials = ["HACKINTOSH", "INTEL", "APPLE", "WIFI", "NVIDIA", "LENOVO", "ADMIN", "TEST", "BASH", "AB12C", "ABCDEFG", "ABCDEFGH", "12345678", "2026-12-22", "LEGION"]
+    junk = {"machines": {"jane/box": {"USER": {w: f"USER-{i}" for i, w in enumerate(junk_words, 1)}, "HOST": {w: f"HOST-{i}" for i, w in enumerate(junk_words, 1)},
+                                      "SSID": {w: f"SSID-{i}" for i, w in enumerate(junk_words, 1)}, "SERIAL": {w: f"SERIAL-{i}" for i, w in enumerate(junk_serials, 1)},
+                                      "MLB": {"ABCDEFG": "MLB-1", "ABCDEFGH": "MLB-2"}, "EMAIL": {"admin": "EMAIL-1", "test": "EMAIL-2"}}}}
+    archive = ("legion github master main boot debug kext tahoe nvram acpi opencore thinkpad bios efi driver kernel hackintosh nvgfx xegfx wtl research\n"
+               "2026 2026-12-22 1401 5070 0000 com bash intel apple wifi nvidia lenovo admin test jane legion-5 15iax10 HACKINTOSH ABCDEFG ABCDEFGH AB12C 12345678\n"
+               "see github.com/watchthelight-labs/NvGfx and kexts of Tahoe, the OpenCore EFI driver, boot-args debug=0x100\n")
+    if want in "set junk in a map is not searched for":
+        table = junk["machines"]["jane/box"]
+        out = R.replace_known(archive, table)
+        left = leftovers(archive, junk)
+        bad = [f"changed: {a!r} to {b!r}" for a, b in zip(archive.split(), out.split()) if a != b][:4] + ([f"the gate refuses it: {left[:2]}"] if left else [])
+        table["USER"]["jdoe77"], table["SERIAL"]["C02ZK1ABCD12"] = "USER-90", "SERIAL-90"
+        text = "who is jdoe77 on C02ZK1ABCD12 with c02zk1abcd12\n" + archive
+        out = R.replace_known(text, table)
+        bad += [f"a real value stays: {out.splitlines()[0]!r}"] if "jdoe77" in out or "C02ZK1ABCD12" in out.upper() else []
+        bad += [] if leftovers("jdoe77\n", junk) or leftovers("C02ZK1ABCD12\n", {"machines": {"jane/box": table}}) else ["the gate passes a real value"]
+        del table["USER"]["jdoe77"], table["SERIAL"]["C02ZK1ABCD12"]
+        result("set", "junk in a map is not searched for, real values are", bad)
+        for kind, value, want_ok in (("USER", "ab", False), ("USER", "2026", False), ("USER", "1.2.3.4", False), ("USER", "2026-12-22", False), ("USER", "legion", False),
+                                     ("USER", "Legion-5", False), ("HOST", "github", False), ("HOST", "admin", False), ("SSID", "cafe", False), ("SSID", "Cafe5G", True),
+                                     ("USER", "jdoe77", True), ("HOST", "Janes-MacBook", True), ("USER", "Hackintosh", False), ("SERIAL", "ABCDEFG", False),
+                                     ("SERIAL", "ABCDEFGH", False), ("SERIAL", "C02ZK1AB", True), ("SERIAL", "HACKINTOSH", False), ("MLB", "C02ZK1ABCD", True),
+                                     ("MAC", "A4:5E:60:12:34:56", True), ("UUID", "5B1E7C0A-1111-4222-8333-444455556666", True), ("EMAIL", "admin", False),
+                                     ("EMAIL", "jane@example.org", True)):
+            result("set", f"searchable({kind}, {value})", [] if R.searchable(kind, value) == want_ok else [f"expected {want_ok}"])
+        learn = {"machines": {}}
+        out = redact("Serial Number: AB12C\nSerial Number: AB12C0\nSerial Number: AB12C0D9\n", "jane/box", learn)[0]
+        result("set", "a serial of fewer than 6 characters is not learned", [] if "AB12C\n" in out and "AB12C0\n" not in out and "AB12C0D9" not in out
+               and "AB12C" not in learn["machines"]["jane/box"].get("SERIAL", {}) else [repr(out), repr(learn)])
     # review 2, N1 and N4: one network, one token, whether its name is plain, in hex or in raw bytes
     if want in "set hex ssid shares the token":
         text = 'SSID: Doe Net\nknown network (wifi.ssid.446f65204e6574)\nSSID = {length = 7, bytes = 0x446f65204e6574}\nCurrent Wi-Fi Network: Doe Net\n'
