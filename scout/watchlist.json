@@ -74,6 +74,21 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "chris1111/IOAudioHDA"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Fromnowon/ThinkBook-14-G7-IAH-Hackintosh"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "DexterSLamb/KblAVSAudio"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "eitan3/libernt-qemu-ace-dsp"
     }
    ],
    "title": "Legion audio (VoodooHDA-Legion)"
@@ -147,6 +162,11 @@
       "releases",
       "commits"
      ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "tro1e/legion-83f5-power-tuning"
     }
    ],
    "title": "Arrow Lake CPU power management (LegionCpuPower)"
@@ -223,6 +243,16 @@
      "credited": false,
      "relation": "uses-our-kext",
      "repo": "sortedcord/MotoBook60Pro-Hackintosh-EFI"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Movesxml/VoodooI2C"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "OMGJL/latitude-5310-voodooi2c-apic-alias"
     }
    ],
    "title": "Arrow Lake I2C touchpad (LegionI2CArrowLake)"
@@ -461,6 +491,11 @@
      "credited": true,
      "relation": "same-problem",
      "repo": "KSLengYu/LYLegionHybrid"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "labrouss/S0ixStandby"
     }
    ],
    "title": "Legion 5 15IAX10 OpenCore EFI"
@@ -563,6 +598,16 @@
      "credited": false,
      "relation": "uses-our-code",
      "repo": "zzzyy678/mt7927-macos-driver-kit"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "bjthompson805/mtkbtfw"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Xinoxi/mt7925-a2dp-fix"
     }
    ],
    "title": "MT7925 Bluetooth (WTLWireless Bluetooth part + LegionBtFix)"
@@ -784,6 +829,21 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "angus666888/MacosWifi-AirLink"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "zheznanohana/nekodrop"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "jedbillyb/airdrop-mt7921"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "VaultBSD/mediatek-mt7925"
     }
    ],
    "title": "MT7925 Wi-Fi driver (WTLWireless core)"
@@ -959,6 +1019,11 @@
      "credited": false,
      "relation": "uses-our-code",
      "repo": "tsuchinaka/real88"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "schorpy/RTL8821CU"
     }
    ],
    "title": "MT7925 native Wi-Fi front end (WTLWireless Wi-Fi menu part)"
@@ -1126,6 +1191,36 @@
      "credited": false,
      "relation": "user-of-upstream",
      "repo": "pablo-biasco-411953/gf63-thin-10sc-tahoe-efi"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "X547/nvidia-haiku"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "TheFormidable/xnu-nvg"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "xenios-jp/spirv2air"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "robertlincecum/serval-gpu"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "besiple/surface-laptop-studio-dgpu-fix"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "jtnqr/legion-rtd3"
     }
    ],
    "title": "NVIDIA RTX 50 driver (NvGfx, a NullMoth fork)"
@@ -1446,6 +1541,31 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "blackrion/intelxe-mtl"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "longurara/ArcMTL"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Asmodeus14/Nyx"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Luke1970/netbsd-arc-a770-videodriver"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "instinct457/AuxDim"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "PureDarwin/PureDarwin"
     }
    ],
    "title": "Intel Xe iGPU driver (XeGfx, NvGfx branch xe)"
