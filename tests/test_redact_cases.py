@@ -70,6 +70,7 @@ HIDE = [
     ("bssid in an ioreg dump", '"IO80211BSSID" ssid-5 <504f5e12007f>\n"IO80211BSSID" = <504f5e12007e>\n"BSSID" = "504f5e12007d"', ["504f5e12007"], ["IO80211BSSID"]),
     ("router mac as raw bytes", '"ROUTER_MAC_ADDR" = {length = 6, bytes = 0x02aa00bb00cc};\n"IOMemory" = {length = 6, bytes = 0x02aa00bb00dd};', ["02aa00bb00cc"], ["02aa00bb00dd"]),
     ("user name in an autojoin line", "airportd[220:6fd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: jdoe77\nAutoJoin: <airport[220]> user: root", ["jdoe77"], ["user: root", "AutoJoin: <airport"]),
+    ("provisioning udid of apple silicon (8-16 form)", "Provisioning UDID: 00008103-001A2B3C4D5E801E\nbare 00008103-001A2B3C4D5E801F here", ["001A2B3C4D5E801E", "001A2B3C4D5E801F"], ["Provisioning UDID"]),
     ("bssid after a mangled equals sign", '"IO80211BSSID" mac-5 <504f5e12007f>', ["504f5e12007f"], ["IO80211BSSID"]),
     ("json keys with an underscore", '{"local_host_name":"janes-mbp","user_name":"Jane Doe (jdoe77)","machine_name":"MacBook Pro"}',
      ["janes-mbp", "Jane Doe", "jdoe77"], ['"machine_name":"MacBook Pro"']),
@@ -356,6 +357,16 @@ def main():
                 result("window", "gate " + name, [] if a == b and a else [f"windowed {a}, whole {b}"])
     finally:
         R.WINDOW_MIN = 20_000
+    # review 2, N5 and N6: a character that changes length when lower-cased, a key whose hint word was missing
+    uid40 = "A1B2C3D4E5F60718293A4B5C6D7E8F9012345678"
+    for name, head, body in (("turkish capital i before a network name", "\u0130" * 21000, "Current Wi-Fi Network: Doe Family 5G\n"),
+                             ("provisioning udid key in a big log", "plain line\n" * 2500, f'"ProvisioningUDID" = "{uid40}"\n"provisioning_UDID":"{uid40.lower()}"\n')):
+        if want in "window " + name:
+            big = head + "\n" + body + "plain line\n" * 100
+            out = redact(big, "jane/box", {})[0]
+            bad = [f"still there: {x}" for x in ("Doe Family", uid40, uid40.lower()) if x in out]
+            bad += [f"the gate does not see it: {leftovers(big)}"] if not leftovers(big) else []
+            result("window", name, bad)
     # ALLOW is a set that a caller may extend; it has to hold in redact(), known_values() and leftovers()
     mine, mac, uid = "02:AA:BB:CC:DD:EE", "02:AA:BB:CC:DD:EF", "5B1E7C0A-1111-4222-8333-444455556666"
     R.ALLOW.update({mine, uid, "JDOE77"})

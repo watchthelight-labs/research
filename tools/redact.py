@@ -71,6 +71,8 @@ ALLOW = {
 
 HEX = r"[0-9A-Fa-f]"
 OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
+# Apple silicon's provisioning UDID: eight digits of the chip, then its 16-digit ECID
+UDID_RE = re.compile(rf"(?<![\w-]){HEX}{{8}}-{HEX}{{16}}(?![\w-])")
 UUID_RE = re.compile(rf"\b{HEX}{{8}}-{HEX}{{4}}-{HEX}{{4}}-{HEX}{{4}}-{HEX}{{12}}\b")
 MAC_RE = re.compile(rf"(?<![0-9A-Fa-f:-]){HEX}{{2}}([:-]){HEX}{{2}}(?:\1{HEX}{{2}}){{4}}(?![0-9A-Fa-f:-])")
 # netstat drops the leading zero of each MAC octet ("0c" prints as "c"); the short form needs one such octet
@@ -178,7 +180,7 @@ FIELDS = [(kind, re.compile("(?m)(?:" + key + ")" + SEP + extra + (r"(?(k)(?=[\"
 PLISTS = [(kind, re.compile(rf"<key>[^<\n]*(?:{key})</key>\s*<(?:string|data)>\s*(?P<q>[^<]*?)\s*</")) for kind, key, extra, _ in KEYS if not extra]
 # the lower-case words of which at least one is in the text when the key can match (the text is lower-cased once per run)
 HINTS = [("serial", "identifyingnumber", "ssn"), ("serial",), ("mlb", "board"), ("rom",),
-         ("uuid", "system-id", "crash", "duid"), ("uuid",), ("ssid", "network name", "current network"),
+         ("uuid", "udid", "system-id", "crash", "duid"), ("uuid",), ("ssid", "network name", "current network"),
          ("bssid", "mac", "ethernetaddress", "permanent", "bd_addr", "hwaddr", "address"),
          ("name",), ("name", "product", "kusbproductstring"), ("name",), ("apple",)]
 assert len(HINTS) == len(KEYS)
@@ -295,6 +297,8 @@ def _normal(kind: str, v: str):
         if len(h) == 32 and re.fullmatch(HEX + "+", h):
             h = f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
             return None if h in ALLOW else h
+        if re.fullmatch(HEX + "{8}-" + HEX + "{16}", v):       # Apple silicon's provisioning UDID: chip, then ECID
+            return v.upper()
         if re.fullmatch(HEX + "{8}", h) and re.fullmatch(rf"{HEX}{{4}}-{HEX}{{4}}", v):        # FAT volume id
             return v.upper()
         return h if re.fullmatch(HEX + "{16}|" + HEX + "{40}|" + HEX + "{28,64}", h) else None    # NTFS id, CrashReporter Key, DUID
@@ -562,6 +566,7 @@ def _lower(text: str) -> str:
 
 # what every match of a shape contains (they begin with a character class and a look-behind, which makes them slow to search for)
 NEEDS_UUID = re.compile(rf"-{HEX}{{4}}-{HEX}{{4}}-")
+NEEDS_UDID = re.compile(rf"-{HEX}{{16}}")
 NEEDS_MAC = re.compile(rf"[:-]{HEX}{{2}}[:-]{HEX}{{2}}[:-]")
 NEEDS_MAC_SHORT = re.compile(rf":{HEX}{{1,2}}:{HEX}{{1,2}}:")
 NEEDS_IPV6 = re.compile(rf":{HEX}{{0,4}}:")
@@ -586,6 +591,8 @@ def _windows(text: str, hints, before: int, after: int):
     """[(start, end)] of the lines (with before/after lines around them) that hold one of the lower-case hint words;
     None when that is most of the text anyway, or too many to be worth it"""
     low, spans, cap = _lower(text), [], max(200, len(text) // 400)
+    if len(low) != len(text):      # a capital I with a dot is two letters in lower case: positions in low would not be those of text
+        return None
     for h in hints:
         if not isinstance(h, str):       # a pattern that every match has to contain, quick to look for
             for m in h.finditer(text):
@@ -680,6 +687,7 @@ def redact(text: str, machine: str, mapping: dict):
     for (regex, kinds), (hint, after) in zip(NAMES, NAME_HINTS):
         text = _apply(regex, lambda m, k=kinds: _swap(tok, m, list(enumerate(k, 1))), text, hint, after)
     text = shape(UUID_RE, "UUID", skip=_public_uuid, hints=(NEEDS_UUID,))
+    text = shape(UDID_RE, "UUID", hints=(NEEDS_UDID,))
     text = shape(MAC_RE, "MAC", hints=(NEEDS_MAC,))
     text = shape(MAC_SHORT_RE, "MAC", 1, lambda m: re.fullmatch(r"(?:\d:){5}\d", m.group(1)) is not None, hints=(NEEDS_MAC_SHORT,))
     text = shape(LOCAL_HOST_RE, "HOST", 1, hints=(".local", ".lan", ".localdomain", ".fritz.box", ".home.arpa"))
