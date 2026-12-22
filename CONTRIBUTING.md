@@ -23,5 +23,5 @@ identifying, describe where it is without pasting it.
 
 ## Code
 
-`tools/` is plain Python 3.9+ with no dependencies. Run `python tests/test_redact.py` and
-`python tools/privacy_check.py` before a pull request; CI runs the second one on every push.
+`tools/` is plain Python 3.9+ with no dependencies. Run the three scripts in `tests/` and
+`python tools/privacy_check.py` before a pull request; CI runs all of them on every push.

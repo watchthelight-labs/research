@@ -3,28 +3,31 @@
 
 ## Redaction (`tools/redact.py`)
 
-Redaction runs in four passes over the text, in this order:
+Redaction runs in five passes over the text, in this order:
 
-1. **Keyed values.** A table of keys that hold an identity: `IOPlatformSerialNumber`, `Serial Number (system)`, `MLB`, `ROM`, `Hardware UUID`, `SSID`, `BSSID`, `Computer Name`, the OpenCore `OC: Setting SSN/MLB/ROM` lines and so on. Whatever value follows the key (quoted, `<hex>`, or bare up to the end of the field) is swapped for a token. Values that are already placeholders (`<redacted>`, `(null)`, `<private>`) are left alone.
-2. **Network blocks.** In `system_profiler SPAirPortDataType` output, network names aren't keyed, they're indented headings under "Current Network Information:" and "Other Local Wi-Fi Networks:". Those headings become `SSID-n`.
-3. **Shapes.** UUIDs, MAC addresses, IPv6 (only `::` forms or the full eight groups, so clock times survive), IPv4 (with tcpdump's `address.port` form handled, and four-part version numbers after "version" left alone), e-mail addresses, and the user name in home-folder paths. A short allowlist keeps public constants: EFI variable GUIDs, GPT partition types, broadcast and loopback addresses.
-4. **Second guard.** Every original value the machine has ever had is replaced anywhere it appears, longest first. This catches a serial printed without its key, or a network name inside a sentence.
+1. **Keyed values.** A table of keys that hold an identity: `IOPlatformSerialNumber`, `Serial Number (system)`, `MLB`, `ROM`, `Hardware UUID`, `SSID`, `BSSID`, `IOMACAddress`, `Computer Name`, the OpenCore `OC: Setting SSN/MLB/ROM` lines and so on. The value behind the key becomes a token, whether it comes from ioreg (`"Key" = "value"` or `<hex>`), JSON, `system_profiler`, `nvram -p` or a property list (`<key>` with a `<string>` or `<data>` below it). Values that are already placeholders (`<redacted>`, `(null)`, `<private>`) are left alone.
+2. **Lists of networks.** `system_profiler SPAirPortDataType` prints network names as indented headings, `networksetup` as a list under "Preferred networks on". Both become `SSID-n`.
+3. **Names by position.** User and host names stand in fixed places: shell prompts, `uname -a`, `id`, `sudo` lines, `ls -l`, `ps aux`, home folders. The same goes for the network names in `airport -s`, in WTLWireless's scan list and in its join messages.
+4. **Shapes.** UUIDs, MAC addresses, IPv6 (only `::` forms or the full eight groups, so clock times survive), IPv4 (with tcpdump's `address.port` form handled, and version numbers, netmasks and multicast left alone) and e-mail addresses. A short allowlist keeps public constants: EFI variable GUIDs, GPT partition types, broadcast and loopback addresses. The UUIDs of a kernel or a kext stay too: they are the same on every machine, and a panic can't be read without them.
+5. **Known values.** Every value the machine has ever had is replaced anywhere it appears, longest first. This catches a serial printed without its key, a network name inside a sentence, or a MAC address written without its colons. Names count only as whole words, and ordinary words ("home", "guest") are not searched for.
 
-Tokens are numbered per machine and kind (`MAC-1`, `MAC-2`) and stored in a private map outside this repo, so the same value gets the same token in every log from that machine.
+Tokens are numbered per machine and kind (`MAC-1`, `MAC-2`) and stored in a private map outside this repo, so the same value gets the same token in every log from that machine. If a log already carries tokens from another tool, such as WTLWireless's report script, new ones start above them.
 
-`leftovers()` then looks for anything that still has the shape of an identity: a UUID or MAC that isn't on the allowlist, a serial key followed by a serial-shaped value, or a token, key or password. If it finds one, the file is refused.
+`leftovers()` is the check on the result. It runs the redactor again with an empty map, and if there's still something to replace, the file is refused. A token, key or password is always refused.
+
+`tests/test_redact_cases.py` has one short text for every rule, and one for everything that must stay as it is. A new kind of leak starts there.
 
 ## Ingest (`tools/ingest.py`)
 
 Given an issue, it reads the issue and every comment through `gh api`. Fenced code blocks of five lines or more (or shorter ones that are clearly an ioreg, panic, OpenCore or kernel log) and attached `.txt`/`.log`/`.panic` files become one log set per post, filed under the post's author. Given local files, it takes the list plus `--user`, `--machine` and `--source`.
 
-Every file is redacted, and so are file names, since they can carry a host name. If one file is refused, nothing from that post is written.
+Every file is redacted, and so are file names and the issue title, since they can carry a host name. If one file is refused, nothing from that post is written; the other posts still are, and the exit code says so. A second post from the same day gets a folder of its own.
 
 `logs/ingested.json` remembers each post URL and each local file's hash, so running it twice adds nothing. `machines.json` gets the model, the chips and every macOS build seen. The build is only read next to a label ("macOS", "Build", "ProductBuildVersion") or as "26.7.1 (25G241)", so hex dumps don't count.
 
 ## The privacy check (`tools/privacy_check.py`)
 
-CI runs it on every push, and it scans each tracked file with `leftovers()`. Run locally with the private map, it also checks that no original value from the map appears anywhere. `--fix` runs the redactor again over every log first, because a value learned from a later log (a network name, say) wasn't known yet when an earlier log of the same machine was redacted.
+CI runs it on every push, and it checks each tracked file and its name with `leftovers()`. Run locally with the private map, it also checks that no original value from the map appears anywhere. `--fix` runs the redactor again over every log first and repeats that until nothing changes, because a value learned from a later log (a network name, say) wasn't known yet when an earlier log of the same machine was redacted.
 
 ## The index (`tools/index.py`)
 
@@ -34,4 +37,4 @@ CI runs it on every push, and it scans each tracked file with `leftovers()`. Run
 
 The scout itself runs from the private project repo. It reads the watchlist, collects what changed in each related repository since its last run, searches for new related projects, and has the findings read and judged. What lands here is the write-ups in `scout/<project>/`, the run reports in `scout/reports/` and the public copy of the watchlist (`scout/watchlist.json`).
 
-The `related-watch` workflow in this repo posts a short digest of new releases and commits to Discord every few hours, so nothing big waits for the next daily run.
+The `related-watch` workflow in this repo posts a short digest of new releases and commits to Discord every few hours, so nothing big waits for the next daily run. If a request fails, it posts nothing and the next run covers the same hours.
