@@ -6,9 +6,9 @@
   "README-gpubench.md": "a6054488ff8cae9a34dd19a503ac4d3850ad64ea23b9de5af848ffab5be08e57",
   "README.md": "56ce4d05efb4587d37b4c3ec8b7b6ed1d16f2716330e3c73edab967ac055f055",
   "dmesg-180.txt": "286a12d57b94df25a51aba74653f1a7992cfda0a632f5340173cd1274a8332a3",
-  "dmesg-20.txt": "e27c6800af6a63cf218dfa5ddf6200125ed3efe30e82e8501a54f735ad8802ae",
+  "dmesg-20.txt": "f4f471d06d9d3290a18a4afd54ef4e1fce1c73299d334b8842b9d929666c6d82",
   "dmesg-300.txt": "9c5393b803b64e11999a164b70cfb3d7ab2a30c1fe3b86b55bfa5c98ec424190",
-  "dmesg-60.txt": "b8c80ce76f7e1d216825074830bf67d48d3e5de92d2620ff21e586b5c1d674e8",
+  "dmesg-60.txt": "46e134ec739a359ffd588d434040a7ea496087d1c2bd7a33f7fc2db125490995",
   "dmesg-nvidia.txt": "30b28e4242f923de09daa503425614cc68fadd972008c42863f37b2584d633d7",
   "driver-sums.txt": "d4a51371ffa55cb3200e396b58a1cb7151e90953a8dade187da37b06016a7740",
   "gpubench-state.json": "d070aa5de6d56344c41a008aaf244e1316d327f5fbc6baec00e2215b08e92a24",
@@ -46,7 +46,7 @@
    "SERIAL": 8,
    "UUID": 253
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-186",
  "username": "watchthelight"

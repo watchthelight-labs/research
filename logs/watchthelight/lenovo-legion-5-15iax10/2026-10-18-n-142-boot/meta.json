@@ -20,7 +20,7 @@
   "pcap-summary.txt": "35137f4a3350510dc14d7438ff46c8e91dc1ed681b27932afab17d709c26a9f4",
   "staged-builds.txt": "1ae201ecb1f8c00acd0a807581176ebcc21e134d2ca267d427ff502f84feae2c",
   "wdutil-info.txt": "1e4f125fc094276d6f7ea946747351776bf6d9aa2d8d5e5170392c5a95caa335",
-  "wifi-daemons-join.txt": "0d938456818ed706109bffa8dad353ff73fde369270fc32dc23b1572719ffde8"
+  "wifi-daemons-join.txt": "02cf567db5119e0cb2fdcfac4359b72500d7e1d120f98ff39f85a6714a4e022e"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -34,7 +34,7 @@
    "SSID": 1,
    "UUID": 838
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-142",
  "username": "watchthelight"

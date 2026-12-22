@@ -13,15 +13,15 @@
   "ifconfig.txt": "093e5499cb9091653ed88c66cc2b1725d6332d1b1d47fdba2fcbb725dfdde93e",
   "installed-os-state.txt": "3155242ff6e5501fc9f1db9ea2184d2192afe20143c94e5419f550fe5db10ded",
   "kexts.txt": "d13048f37f06e63b80a107d0b5d70b0eff3e974f1d08ddd8d04352bcb9d8df72",
-  "mtkwlan-after.txt": "26c057c138986a6836a9a7c0e0d7c717efb775c7b2e5c9060dfddebeb4eaeceb",
-  "mtkwlan.txt": "75e939561aa5c707ac07489aa06f731a8c6dc475001d54a3df5229cd19ae26b3",
+  "mtkwlan-after.txt": "3068d87f661c27ef7bc81ccf9d1b59cb6b2aa45eca46050c271cc476f6fd42b4",
+  "mtkwlan.txt": "717cfa54d526663cfd33806585e4bc947a35cfbce0a08ebe20789628041b1587",
   "opencore-2026-10-16-020739.txt": "7b57ca71e74c8dbb4b2c10575ceb3482860fd0342dfb177969f252a444cd12e9",
   "ping-down.txt": "0117048fbe4d7d5e318f417043a4bf90475abdc10bcfc9493d57cf44e1a25492",
   "ping-idle.txt": "4c466e96edfc2a26671261a2ce31d79a8cfe49267486ae143f1dc0c0660801c4",
   "ping-up.txt": "f853211cf9672b7e2da25d16a461736d0124ccc6efd50684f96e8fbd06a923cd",
   "ping.txt": "f19ddb05e04ea3ac9c15aa096841c256e188b03b0c038b5eef446acff517d6e2",
   "routes.txt": "11902f0e12da261c26b0a1e2c53035af73ee92486a8b791e01d48209869b9e36",
-  "rp08.txt": "809eb4c4f9a439cf2f698901e74614d9beaa7bd05426ac001015e0d2e38e1585",
+  "rp08.txt": "7592a0ed736181b3a54d98b226a11cb61caa54de23c9eea6c48a69955abad4fc",
   "up.txt": "fc949352d421a525b117651979f5f035c9e7d0a9d94ba3d36d2af737a0c7282a",
   "vtd.txt": "f43876eaa2a3a42bb4e84ebb83847203a8aaeb594b410df00d7a1089ea8f1030",
   "w6.txt": "a97bfcd155964f44566424960b4624eb0c9fb1ae6d0b402f1c17a9963b148ce9"
@@ -36,7 +36,7 @@
    "IP": 85,
    "UUID": 197
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-45",
  "username": "watchthelight"

@@ -2,8 +2,8 @@
  "collected": "2026-10-28",
  "component": "native",
  "files": {
-  "Kernel-2026-10-28-061910.panic": "0daee705a95f34cdd08481ec037761c01e02a55324fe26218f29d20450e8810c",
-  "N-299.json": "5c7e1282f0922e8a9153d3502099c328d3c0d2d8cd198d1f795a230675e23fbc",
+  "Kernel-2026-10-28-061910.panic": "f095d627c5c85275090e97f83fbfbea6fb7ad429ba2a2028c61cafacb48331ba",
+  "N-299.json": "8aa57d855803b643f0e445d47c7cd4970d05325eb54224f54cb2f63d2433fcfb",
   "README.md": "195413cf71fca2b8796ebb31c073c612fb11e56d2bd8b49e405eecf7e8cb61ea",
   "ioreg.txt": "ad68fc5c9935c9d74ee4336239c1d2d92a70e8e120f118ac322cea46b67a9d3e",
   "load.txt": "ba473d08519ad9c942b1281ff7633f1adb889737ddebcf85c8206310f4d347d2",
@@ -12,7 +12,7 @@
   "ws-progress.txt": "6d8438dc6b7c6792befa96ff6c270bddc24955b3a107573719c87bb4e1dd442f",
   "ws-xegfx-log.txt": "6dc662496c997648d1f5eb5b24d9a47e928cc22f85f2651d909d91905a10156a",
   "ws.txt": "0fa84af0e413d647df669692e1df771ea23a159265d5ee5a110a7061a9c555ef",
-  "xegfx-log.txt": "b4391adb0bdec5799dabc288802db74e592d7378d688186f2f25dd8235f74936"
+  "xegfx-log.txt": "ce7f0b7e30258e29f1cb93e27ef44e949f7defb0621e9cd0abc5a6cd3a04c4b8"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",

@@ -10,9 +10,13 @@
   "post.txt": "0fbc6a32412c035c5110ce294ad44c3d345de567f24e82ea6379cfa78ad2ce98",
   "remote-log-err.txt": "fd121c3bc46939a1271bfa749957434ad8f69d03b152d4c465e68cde736c1254",
   "remote-log.txt": "4ba762d426dbf808740a7cff0a5822221518c047fa42e5bb4e2088b716aed572",
-  "result.json": "08cf6af41abab944bd74b4d4f23f782b0e28ee4f28ab4ffee35d26f5cb36394d",
+  "result.json": "79bdc487cb5951f3b9188a0c8d4854b40454e1d0a6639072ddfe029805bd994d",
   "sysctl.txt": "d91a97fcc2fb5c6a4d3956266b31b5e719a68475005996e061063dc0066502b3",
-  "xegfx-log.txt": "e15953efdf45b77271ee30bc08bf74eb2292b34a7013835e53ad14bd4d480b58"
+  "windowserver-crash-060555-summary.txt": "45ad22af039f46b8d6b8efcd9ece763c3d3a7826a5ecdce2d4f6d26e3c11987a",
+  "ws-progress.txt": "205e4b3176b86116c4693f4d1e7b66f65536c73b6463fb45dab08b48bd647131",
+  "ws.txt": "3db5814990a45204a265d6a911660846eec466b97ef69a423840afed2c1d8402",
+  "xe-guard-state-after.json": "bba370c93ff29715e9fccd00cfa64c7a3b7f73489d2386392bc0b6fb5aa10743",
+  "xegfx-log.txt": "2bf5d1954a01c590ddbfa02ed77dc616ec082759aee1c069fe5d7be03c6ec4ce"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",

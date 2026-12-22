@@ -6,7 +6,7 @@
   "guard-log.txt": "8938ed2446b2ae77d00b9e547c8675cf198ba8373edfddd6f82707b4c41a7b1f",
   "guard-pending.json": "1c4507d2bbdd839efdc0f187d5ee62fb8494cb8916475aa0214b186a9023fd99",
   "ifconfig.txt": "96bf9cc9ec446a4f2f5596042f081f835de7787a7035ae6eba1f2801bed39f2f",
-  "ioreg-mtkwlan-props.txt": "4edc01b16c82f83b4a299bdc879b21d1d2c9664deefb109114d22e1095af3939",
+  "ioreg-mtkwlan-props.txt": "1ad62346a1ee191f7a88bd1f5adac0df7274b0a7ad01e4554002d9e3576bf988",
   "ioreg-mtkwlannative-props.txt": "a17759191a07f55512d51b0e50f5631c239cb11eeb350219bc3368bd213341c5",
   "kextstat.txt": "7fac32d17f5d4731b4085e42e9701d0d74a441c4e694ccce89e6b069086e5ceb",
   "netstat-rn.txt": "9a211507c81c76e63543a5a2c556b9870286e068f819a88d17317d2de25d5bbf",
@@ -24,7 +24,7 @@
    "MAC": 1736,
    "UUID": 9
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3"
  },
  "source": "N-137",
  "username": "watchthelight"

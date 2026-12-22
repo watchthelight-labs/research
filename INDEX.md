@@ -48,7 +48,7 @@
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
 | 2026-11-27 | [watchthelight-labs/WTLIntelGfx#19](https://github.com/watchthelight-labs/WTLIntelGfx/issues/19#issuecomment-7210238572) | WTLIntelGfx | log | [1 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-27-WTLIntelGfx-19-log) |
-| 2026-11-26 | issue19 | WTLIntelGfx | bundle | [9 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-26-issue19-crash-bundle) |
+| 2026-11-26 | issue19 | WTLIntelGfx | crash-bundle | [9 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-26-issue19-crash-bundle) |
 | 2026-11-22 | [watchthelight-labs/WTLIntelGfx#19](https://github.com/watchthelight-labs/WTLIntelGfx/issues/19) | WTLIntelGfx | log | [1 file(s)](logs/ChariskRichy/lenovo-thinkbook-16-g7-plus-iah/2026-11-22-WTLIntelGfx-19-log) |
 
 ## Elezorn
@@ -65,7 +65,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-30 | [watchthelight-labs/WTLIntelGfx#23](https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023) | WTLIntelGfx | log | [2 file(s)](logs/SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025/2026-11-30-WTLIntelGfx-23-log) |
+| 2026-11-30 | [watchthelight-labs/WTLIntelGfx#23](https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023) | WTLIntelGfx | log | [4 file(s)](logs/SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025/2026-11-30-WTLIntelGfx-23-log) |
 | 2026-11-28 | [watchthelight-labs/WTLIntelGfx#23](https://github.com/watchthelight-labs/WTLIntelGfx/issues/23) | WTLIntelGfx | log | [1 file(s)](logs/SorasakiHinaHusband/lenovo-thinkbook-14-plus-2025/2026-11-28-WTLIntelGfx-23-log) |
 
 ## TrDiTu
@@ -74,7 +74,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-30 | XeGfx-3 | XeGfx | panic | [1 file(s)](logs/TrDiTu/hp-victus-15-fa0xxx/2026-10-30-xegfx-3-stage4-panic) |
+| 2026-10-30 | XeGfx-3 | XeGfx | stage4-panic | [1 file(s)](logs/TrDiTu/hp-victus-15-fa0xxx/2026-10-30-xegfx-3-stage4-panic) |
 
 ## WilliamAlexanda
 
@@ -106,7 +106,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-01 | XeGfx-14 | XeGfx | copy | [9 file(s)](logs/change-48/honor-magicbook-art-14-2025/2026-11-01-xegfx-14-3120-panel-zero-copy) |
+| 2026-11-01 | XeGfx-14 | XeGfx | 3120-panel-zero-copy | [9 file(s)](logs/change-48/honor-magicbook-art-14-2025/2026-11-01-xegfx-14-3120-panel-zero-copy) |
 
 ## cxaiverb
 
@@ -170,7 +170,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-24 | [watchthelight-labs/WTLWifiMenu#3](https://github.com/watchthelight-labs/WTLWifiMenu/issues/3) | mt7925-hackintosh-wifi-native | report | [13 file(s)](logs/oliverchu/colorful-battle-ax-b850m-plus-s-wifi7/2026-10-24-mt7925-hackintosh-wifi-native-3-mtk-report) |
+| 2026-10-24 | [watchthelight-labs/WTLWifiMenu#3](https://github.com/watchthelight-labs/WTLWifiMenu/issues/3) | mt7925-hackintosh-wifi-native | mtk-report | [13 file(s)](logs/oliverchu/colorful-battle-ax-b850m-plus-s-wifi7/2026-10-24-mt7925-hackintosh-wifi-native-3-mtk-report) |
 
 ## seaurching
 
@@ -178,7 +178,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-13 | wtlwireless-2 | WTLWireless | report | [6 file(s)](logs/seaurching/lenovo-mt7921-17aa-e0bc/2026-11-13-wtlwireless-2-mtk-report) |
+| 2026-11-13 | wtlwireless-2 | WTLWireless | mtk-report | [6 file(s)](logs/seaurching/lenovo-mt7921-17aa-e0bc/2026-11-13-wtlwireless-2-mtk-report) |
 
 ## shan-889
 
@@ -238,14 +238,14 @@
 | 2026-10-24 | N-289 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-289-boot) |
 | 2026-10-24 | N-288 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-288-boot) |
 | 2026-10-24 | N-287 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-287-boot) |
-| 2026-10-24 | N-286 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-286-boot) |
+| 2026-10-24 | N-286 | project-legion | boot | [14 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-286-boot) |
 | 2026-10-24 | N-285 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-285-boot) |
 | 2026-10-24 | N-284 | project-legion | boot | [12 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-284-boot) |
 | 2026-10-24 | N-283 | project-legion | boot | [13 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-283-boot) |
 | 2026-10-24 | N-282 | project-legion | boot | [10 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-282-boot) |
 | 2026-10-24 | N-281 | project-legion | boot | [7 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-281-boot) |
 | 2026-10-24 | N-278 | project-legion | boot | [5 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-278-boot) |
-| 2026-10-24 | N-277 | project-legion | boot | [11 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-277-boot) |
+| 2026-10-24 | N-277 | project-legion | boot | [15 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-277-boot) |
 | 2026-10-24 | N-274 | project-legion | boot | [85 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-24-n-274-boot) |
 | 2026-10-23 | N-267 | project-legion | boot | [2 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-23-n-267-boot) |
 | 2026-10-22 | N-220 | project-legion | boot | [9 file(s)](logs/watchthelight/lenovo-legion-5-15iax10/2026-10-22-n-220-boot) |
@@ -437,7 +437,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-11-10 | [watchthelight-labs/WTLMtkWireless#6](https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6766385971) | WTLMtkWireless | ioreg | [1 file(s)](logs/xiaoyizpast/hp-hyperx-omen-pro-16/2026-11-10-WTLMtkWireless-6-ioreg) |
+| 2026-11-10 | [watchthelight-labs/WTLMtkWireless#6](https://github.com/watchthelight-labs/WTLMtkWireless/issues/6#issuecomment-6766385971) | WTLMtkWireless | ioreg | [2 file(s)](logs/xiaoyizpast/hp-hyperx-omen-pro-16/2026-11-10-WTLMtkWireless-6-ioreg) |
 | 2026-11-09 | [watchthelight-labs/WTLMtkWireless#6](https://github.com/watchthelight-labs/WTLMtkWireless/issues/6) | WTLMtkWireless | log | [3 file(s)](logs/xiaoyizpast/hp-hyperx-omen-pro-16/2026-11-09-WTLMtkWireless-6-log) |
 
 ## zdienos
@@ -456,7 +456,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-27 | mt7925-hackintosh-wifi#4 | mt7925-hackintosh-wifi | report | [5 file(s)](logs/zld96969/asus-rog-strix-b860-g-gaming-wifi-s/2026-10-27-mt7925-hackintosh-wifi-4-26-7-2-wifi-bt-report) |
+| 2026-10-27 | mt7925-hackintosh-wifi#4 | mt7925-hackintosh-wifi | 26-7-2-wifi-bt-report | [5 file(s)](logs/zld96969/asus-rog-strix-b860-g-gaming-wifi-s/2026-10-27-mt7925-hackintosh-wifi-4-26-7-2-wifi-bt-report) |
 
 ## zsct648gn6-dev
 
@@ -464,7 +464,7 @@
 
 | Date | Source | Project | Topic | Files |
 |---|---|---|---|---|
-| 2026-10-31 | [watchthelight-labs/WTLIntelGfx#3](https://github.com/watchthelight-labs/WTLIntelGfx/issues/3#issuecomment-6538047492) | XeGfx | probe | [2 file(s)](logs/zsct648gn6-dev/lenovo-legion-y9000p-2022/2026-10-31-XeGfx-3-stage2-probe) |
+| 2026-10-31 | [watchthelight-labs/WTLIntelGfx#3](https://github.com/watchthelight-labs/WTLIntelGfx/issues/3#issuecomment-6538047492) | XeGfx | stage2-probe | [2 file(s)](logs/zsct648gn6-dev/lenovo-legion-y9000p-2022/2026-10-31-XeGfx-3-stage2-probe) |
 
 ## Upstream scout reports
 

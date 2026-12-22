@@ -3847,7 +3847,7 @@
 2026-10-24 04:20:00.078 Df airportd[220:10c0] [com.apple.WiFiManager:] Info: <airport[220]> QUERY ALL WIFI NETWORKS request received from pid 478 (WiFiAgent)
 2026-10-24 04:20:00.078 Df airportd[220:10c0] [com.apple.WiFiManager:] Info: <airport[220]> GET CONFIGURATION request received from pid 478 (WiFiAgent)
 2026-10-24 04:20:00.078 Df airportd[220:b5c] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Successfully created private MAC (<redacted>) for network (<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[(null) ((null))], captive=[state=?, login=(null)], bbh=[(null) ((null))]), returned error ((null))
-2026-10-24 04:20:00.078 Df airportd[220:b5c] [com.apple.WiFiManager:] Assoc: <airport[220]> Will use private MAC address for association (mac=mac-02:00:00:00:00:00, macData=96814e3ebbd6, network=<redacted> - ssid=<redacted> (3856912178), bssid=<redacted>, security=wpa2-personal, rsn=[mcast=aes_ccm, bip=none, ucast={ aes_ccm }, auths={ psk }, mfp=no, caps=0xC], channel=5g44/20, phy=n/ac/ax/be, rssi=-67, wasConnectedDuringSleep=0, bi=100, age=5828ms (50199976879))
+2026-10-24 04:20:00.078 Df airportd[220:b5c] [com.apple.WiFiManager:] Assoc: <airport[220]> Will use private MAC address for association (mac=mac-02:00:00:00:00:00, macData=MAC-9, network=<redacted> - ssid=<redacted> (3856912178), bssid=<redacted>, security=wpa2-personal, rsn=[mcast=aes_ccm, bip=none, ucast={ aes_ccm }, auths={ psk }, mfp=no, caps=0xC], channel=5g44/20, phy=n/ac/ax/be, rssi=-67, wasConnectedDuringSleep=0, bi=100, age=5828ms (50199976879))
 2026-10-24 04:20:00.078 Df airportd[220:10be] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Forgetting IP configuration for updated networkID for network (<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[(null) ((null))], captive=[state=?, login=(null)], bbh=[(null) ((null))])
 2026-10-24 04:20:00.078 Df airportd[220:b5c] [com.apple.WiFiManager:] [corewifi] PRIVATE MAC: Successfully set networkID (<redacted>) for association (<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[(null) ((null))], captive=[state=?, login=(null)], bbh=[(null) ((null))])
 2026-10-24 04:20:00.078 Df airportd[220:6fd] [com.apple.WiFiManager:] Info: <airport[220]> QUERY ALL WIFI NETWORKS request received from pid 478 (WiFiAgent)
@@ -6964,7 +6964,7 @@ ssid-9 04:20:06.153 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[2
 2026-10-24 04:20:06.157 Df airportd[220:1944] -[CWXPCSubsystem usageMonitorNetworkDetailsWithInterfaceContext:] - returning networkDetails:NetworkName:REDACTED BSSDetails:{BSSID:MAC-6
 2026-10-24 04:20:06.157 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000067447s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=E0CA9 err=0 reply=<redacted>
 2026-10-24 04:20:06.157 Df airportd[220:1a39] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=en1 uuid=2222D info=(null))
-2026-10-24 04:20:06.157 Df airportd[220:1944] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'OliverWiFi_5G' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/80, assoc=2026-10-24 04:20:06.150 +0800)])
+2026-10-24 04:20:06.157 Df airportd[220:1944] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'SSID-141' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/80, assoc=2026-10-24 04:20:06.150 +0800)])
 2026-10-24 04:20:06.157 Df airportd[220:1a39] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET OP MODE] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=4DB80 info=(null))
 2026-10-24 04:20:06.157 Df airportd[220:1a39] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000120886s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=en1 uuid=2222D err=0 reply=<redacted>
 2026-10-24 04:20:06.157 Df airportd[220:1a39] [com.apple.WiFiManager:] [corewifi] END REQ [GET OP MODE] took 0.000123081s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=4DB80 err=0 reply=<redacted>
@@ -7117,7 +7117,7 @@ ssid-9 04:20:06.157 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:20:06.161 Df airportd[220:194d] [com.apple.WiFiManager:] [corewifi] END REQ [GET SUPP CHANNELS] took 0.000143610s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=4BC7C err=0 reply=<redacted>
 2026-10-24 04:20:06.161 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] END REQ [GET MAC ADDR] took 0.000108804s (pid=0 proc=airportd bundleID=(null) codesignID=(null) service=com.apple.private.corewifi.internal-xpc qos=25 intf=(null) uuid=0D672 err=0 reply=<redacted>
 2026-10-24 04:20:06.161 Df airportd[220:1945] -[CWXPCSubsystem usageMonitorNetworkDetailsWithInterfaceContext:] - returning networkDetails:NetworkName:REDACTED BSSDetails:{BSSID:MAC-6
-2026-10-24 04:20:06.161 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'OliverWiFi_5G' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)])
+2026-10-24 04:20:06.161 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'SSID-141' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)])
 2026-10-24 04:20:06.161 Df airportd[220:18cf] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Updated associated network (<redacted> - ssid=<redacted> (3856912178), bssid=<redacted>, security=wpa2-personal, rsn=[mcast=aes_ccm, bip=none, ucast={ aes_ccm }, auths={ psk }, mfp=no, caps=0xC], channel=5g44/20, phy=n/ac/ax/be, rssi=-67, wasConnectedDuringSleep=0, bi=100, age=597ms (61513981583), match=[<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)]])
 2026-10-24 04:20:06.161 Df airportd[220:18cf] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Updated location
 2026-10-24 04:20:06.161 Df airportd[220:18cf] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Auto-join triggered (uuid=9181C, addedAt=(null), params=trigger=known_network_added, mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0)
@@ -7856,7 +7856,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:20:06.763 Df airportd[220:1a38] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000149861s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=F89B5 err=0 reply=<redacted>
 2026-10-24 04:20:06.763 Df airportd[220:18d0] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCInterfaceContext handleIPStatusNotification:]_block_invoke: -[CWXPCInterfaceContext handleIPStatusNotification:]_block_invoke, All tether devices removed from blacklist due to non PH infra join
 2026-10-24 04:20:06.763 Df airportd[220:18d0] [com.apple.WiFiManager:] Scan: <airport[220]> -[CWXPCInterfaceContext handleIPStatusNotification:]_block_invoke: Full band scan request on successful association and IP acq. to <redacted>
-2026-10-24 04:20:06.763 Df airportd[220:194d] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'OliverWiFi_5G' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)])
+2026-10-24 04:20:06.763 Df airportd[220:194d] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'SSID-141' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)])
 2026-10-24 04:20:06.763 Df airportd[220:b5c] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [SCAN] (pid=0 proc=airportd bundleID=(null) codesignID=(null) service=com.apple.private.corewifi.internal-xpc qos=25 intf=(null) uuid=8319E info=<redacted>)
 2026-10-24 04:20:06.763 Df airportd[220:18d0] [com.apple.WiFiManager:] Scan: <airport[220]> -[CWXPCInterfaceContext handleIPStatusNotification:]_block_invoke_2: Scan did not succeed. Reverting to cache with earlier results Error Domain=NSPOSIXErrorDomain Code=37 "Operation already in progress" UserInfo={NSLocalizedDescription=Operation already in progress}
 2026-10-24 04:20:06.763 Df airportd[220:1a38] [com.apple.WiFiManager:] [corewifi] END REQ [GET SUPP CHANNELS] took 0.000168666s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=9BF40 err=0 reply=<redacted>
@@ -7955,7 +7955,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:20:06.767 Df airportd[220:1042] [com.apple.WiFiManager:] [corewifi] END REQ [GET MAC ADDR] took 0.000110457s (pid=0 proc=airportd bundleID=(null) codesignID=(null) service=com.apple.private.corewifi.internal-xpc qos=25 intf=(null) uuid=1F719 err=0 reply=<redacted>
 2026-10-24 04:20:06.767 Df airportd[220:194d] -[CWXPCSubsystem usageMonitorNetworkDetailsWithInterfaceContext:] - returning networkDetails:NetworkName:REDACTED BSSDetails:{BSSID:MAC-6
 2026-10-24 04:20:06.767 Df airportd[220:1a3a] [com.apple.WiFiManager:] [corewifi] END REQ [GET SUPP CHANNELS] took 0.000165170s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=2B754 err=0 reply=<redacted>
-2026-10-24 04:20:06.767 Df airportd[220:194d] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'OliverWiFi_5G' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)])
+2026-10-24 04:20:06.767 Df airportd[220:194d] [com.apple.WiFiManager:] [corewifi] Updated IP config for known network 'SSID-141' (network=<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)])
 2026-10-24 04:20:06.768 Df airportd[220:18d0] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Updated associated network (<redacted> - ssid=<redacted> (3856912178), bssid=<redacted>, security=wpa2-personal, rsn=[mcast=aes_ccm, bip=none, ucast={ aes_ccm }, auths={ psk }, mfp=no, caps=0xC], channel=5g44/20, phy=n/ac/ax/be, rssi=-67, wasConnectedDuringSleep=0, bi=100, age=1204ms (61513981583), match=[<redacted> - ssid=<redacted> (3856912178), security=wpa3-transition, privateMAC=[<redacted> (2026-10-24 04:20:06.145 +0800), netID={length = 32, bytes = 0x1c068948 74e50214 599adf9e abe4b0d4 ... 94a65b32 9e60d898 }], captive=[state=?, login=(null)], bbh=[(null) ((null))], assoc=2026-10-24 04:20:06.145 +0800 (user), addedAt=[2026-10-24 04:20:06.145 +0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=<redacted>, channel=5g44/20, assoc=2026-10-24 04:20:06.152 +0800)]])
 2026-10-24 04:20:06.768 Df airportd[220:18d0] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Updated location
 2026-10-24 04:20:06.768 Df airportd[220:18d0] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Auto-join triggered (uuid=47776, addedAt=(null), params=trigger=known_network_added, mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0)
@@ -11920,7 +11920,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
     NetworkIsWidelyDeployed = 0;
     NetworkJoinDate = "2026-10-24 04:20:06 +0000";
     NetworkLowDataModeEnabled = 0;
-    NetworkName = "OliverWiFi_5G";
+    NetworkName = "SSID-141";
     NetworkPrivateMacDisabledByProfile = 0;
     NetworkPrivateMacFeatureToggled = 0;
     NetworkPrivateMacNetworkTypeHome = 0;
@@ -12173,7 +12173,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
     NetworkIsWidelyDeployed = 0;
     NetworkJoinDate = "2026-10-24 04:20:06 +0000";
     NetworkLowDataModeEnabled = 0;
-    NetworkName = "OliverWiFi_5G";
+    NetworkName = "SSID-141";
     NetworkPrivateMacDisabledByProfile = 0;
     NetworkPrivateMacFeatureToggled = 0;
     NetworkPrivateMacNetworkTypeHome = 0;
@@ -13468,7 +13468,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
     NetworkIsWidelyDeployed = 0;
     NetworkJoinDate = "2026-10-24 04:20:06 +0000";
     NetworkLowDataModeEnabled = 0;
-    NetworkName = "OliverWiFi_5G";
+    NetworkName = "SSID-141";
     NetworkPrivateMacDisabledByProfile = 0;
     NetworkPrivateMacFeatureToggled = 0;
     NetworkPrivateMacNetworkTypeHome = 0;
@@ -13720,7 +13720,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
     NetworkIsWidelyDeployed = 0;
     NetworkJoinDate = "2026-10-24 04:20:06 +0000";
     NetworkLowDataModeEnabled = 0;
-    NetworkName = "OliverWiFi_5G";
+    NetworkName = "SSID-141";
     NetworkPrivateMacDisabledByProfile = 0;
     NetworkPrivateMacFeatureToggled = 0;
     NetworkPrivateMacNetworkTypeHome = 0;
@@ -17915,7 +17915,7 @@ ssid-9 04:22:07.257 Df airportd[220:b5e] [com.apple.WiFiManager:] SC: <airport[2
     NetworkIsWidelyDeployed = 0;
     NetworkJoinDate = "2026-10-24 04:20:06 +0000";
     NetworkLowDataModeEnabled = 0;
-    NetworkName = "OliverWiFi_5G";
+    NetworkName = "SSID-141";
     NetworkPrivateMacDisabledByProfile = 0;
     NetworkPrivateMacFeatureToggled = 0;
     NetworkPrivateMacNetworkTypeHome = 0;
@@ -18166,7 +18166,7 @@ ssid-9 04:22:07.257 Df airportd[220:b5e] [com.apple.WiFiManager:] SC: <airport[2
     NetworkIsWidelyDeployed = 0;
     NetworkJoinDate = "2026-10-24 04:20:06 +0000";
     NetworkLowDataModeEnabled = 0;
-    NetworkName = "OliverWiFi_5G";
+    NetworkName = "SSID-141";
     NetworkPrivateMacDisabledByProfile = 0;
     NetworkPrivateMacFeatureToggled = 0;
     NetworkPrivateMacNetworkTypeHome = 0;

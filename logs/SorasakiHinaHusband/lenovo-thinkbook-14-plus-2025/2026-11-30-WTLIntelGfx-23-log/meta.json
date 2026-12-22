@@ -2,8 +2,10 @@
  "collected": "2026-11-30",
  "component": "",
  "files": {
-  "c7268101023-1-log.txt": "884be6d54c68e4812c5890882a0e7b270613962f6b9d3755f58ae668defa1e80",
-  "c7268101023-2-ioreg.txt": "39da20f1f7b776e8f724c3ad4528f159909c2447db2fffc008a975f38cc2cffb"
+  "c7268085756-1-log.txt": "8fc7f60fc24506bd8eb63ab3f2028d34b39996ac3d1ed6ae12aaac678a3ecb2b",
+  "c7268085756-2-log.txt": "bcdff26c21fcde182c8779c85d37ad01f173639a5556ab6691ac45f1082e367c",
+  "c7268101023-1-log.txt": "22fd5769925da8ceb7ff1ba53a547d550d8f7bad87b014951def8eab314ea4c1",
+  "c7268101023-2-ioreg.txt": "c2a7224dc6a32be52e691c86f0edc4293f50c8f29f1598c09b47ffc0343bf8e0"
  },
  "issue_title": "Display takeover ends at iop_vbl_pipe = -1 on 8086:7D51 (ThinkBook 14+ 2025, U5-225H, macOS 26.7.3)",
  "kexts": {},
@@ -16,5 +18,9 @@
   "tool": "tools/redact.py v2"
  },
  "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023",
+ "sources": [
+  "https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268085756",
+  "https://github.com/watchthelight-labs/WTLIntelGfx/issues/23#issuecomment-7268101023"
+ ],
  "username": "SorasakiHinaHusband"
 }
