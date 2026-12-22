@@ -283,6 +283,44 @@ def main():
             bad += ["not stable on a second run: " + repr(redact(out, "jane/box", {})[0])] if redact(out, "jane/box", {})[0] != out else []
             bad += [f"still there: {x}" for x in ("Doe Net", "jdoe77") if x in out]
             result("encoding", name, bad and bad + [repr(out)])
+    # ALLOW is a set that a caller may extend; it has to hold in redact(), known_values() and leftovers()
+    mine, mac, uid = "02:AA:BB:CC:DD:EE", "02:AA:BB:CC:DD:EF", "5B1E7C0A-1111-4222-8333-444455556666"
+    R.ALLOW.update({mine, uid, "JDOE77"})
+    try:
+        text = f"BSSID {mine} and {mac}\nvolume uuid {uid}\nuser: JDOE77 jdoe77@box ~ % ls"
+        out, _ = redact(text, "jane/box", {})
+        bad = [f"still there: {x}" for x in (mac,) if x in out] + [f"changed: {x}" for x in (mine, uid) if x not in out]
+        old = {"machines": {"jane/box": {"MAC": {mine: "MAC-1", mac: "MAC-2"}, "UUID": {uid: "UUID-1"}}}}
+        bad += ["known_values takes an allowed value from the map"] if any(x in R.known_values(old["machines"]["jane/box"], text)[1] for x in (mine.lower(), uid.lower())) else []
+        left = leftovers(f"BSSID {mine}\nvolume uuid {uid}\n", old)
+        bad += [f"leftovers refuses allowed values: {left}"] if left else []
+        bad += [] if leftovers(f"BSSID {mac}\n", old) else ["leftovers passes a value that is not allowed"]
+        result("allow", "a caller may extend ALLOW", bad and bad + [repr(out)])
+    finally:
+        R.ALLOW.difference_update({mine, uid, "JDOE77"})
+    link = "7f0e5c1a-2b3d-4e5f-8a9b-0c1d2e3f4a5b"
+    old = {"machines": {"jane/box": {"UUID": {link.upper(): "UUID-1"}}}}
+    for name, text, public in (
+            ("assets", f"see https://github.com/user-attachments/assets/{link} here", True),
+            ("files", f"https://github.com/user-attachments/files/123456/{link}", True),
+            ("githubusercontent", f"![x](https://private-user-images.githubusercontent.com/1/2/{link}.png?jwt=a.b.c)", True),
+            ("plain uuid", f"Volume UUID: {link}", False),
+            ("other site", f"https://example.org/assets/{link}", False),
+            ("a word before it", f"the assets {link}", False)):
+        if want in "link " + name:
+            out = redact(text, "jane/box", {})[0]
+            fixed = R.replace_known(text, old["machines"]["jane/box"])
+            gate = leftovers(text, old)
+            bad = []
+            if public:
+                bad += ["redact() changed a public file link"] if link not in out else []
+                bad += ["replace_known() changed a public file link"] if link not in fixed else []
+                bad += [f"leftovers refuses a public file link: {gate}"] if gate else []
+            else:
+                bad += ["redact() kept a private uuid"] if link in out.lower() else []
+                bad += ["replace_known() kept a private uuid"] if link in fixed.lower() else []
+                bad += ["leftovers passes a private uuid"] if not gate else []
+            result("link", name, bad and bad + [repr(out)])
     if want in "pattern speed":
         bad = slow(1.5)
         result("speed", "no pattern is slow on 200,000 characters of anything", bad)

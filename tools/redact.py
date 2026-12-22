@@ -48,7 +48,8 @@ COMMON_NAMES = set("admin administrator apple bash computer default desktop gues
 PUBLIC_USERS = {"watchthelight", "watchthelight-labs", "related-watch"}
 
 # Public constants that look like identifiers but identify nobody: EFI variable GUIDs OpenCore and Apple
-# use, GPT partition types, all-zero/broadcast values.
+# use, GPT partition types, all-zero/broadcast values. A set a caller may extend (ALLOW.update({...}), upper case):
+# a value in it is never replaced by redact(), never taken from a map by known_values() and never reported by leftovers().
 ALLOW = {
     # EFI / OpenCore / Apple NVRAM GUIDs
     "7C436110-AB2A-4BBB-A880-FE41995C9F82", "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14",
@@ -302,13 +303,15 @@ class Tokens:
     def get(self, kind: str, value: str):
         """the token for a value, or None when it has to stay as it is"""
         key, tail = value.strip(), ""
+        if key.upper() in ALLOW:
+            return None
         if TOKEN_SHAPE.match(key):     # already one of ours (HOST-1.local): a rescrub must not renumber it
             return None
         if kind == "HOST" and re.search(LOCAL + "$", key):      # one machine, one token: with and without .local
             key, tail = re.fullmatch(rf"(.*?)({LOCAL})", key).groups()
         if kind in ("SERIAL", "MLB", "ROM", "UUID", "MAC", "SSID", "HOST", "USER"):
             key = _normal(kind, key)
-            if key is None or (kind == "USER" and key.lower() in (self.owner, *PUBLIC_USERS)):
+            if key is None or key.upper() in ALLOW or (kind == "USER" and key.lower() in (self.owner, *PUBLIC_USERS)):
                 return None
         table = self.m.setdefault(kind, {})
         if key not in table:
@@ -329,10 +332,19 @@ def _swap(tok: Tokens, m, groups):
     return text
 
 
+PUBLIC_LINK = re.compile(r"(?i)(?:user-attachments/(?:assets/|files/\d+/)|githubusercontent\.com/[^\s\"'<>()]{0,200}?)$")
+
+
+def _public_link(text: str, start: int) -> bool:
+    """the UUID that starts at start is the name of a file on github.com (an attachment link): public, anybody can open it"""
+    return bool(PUBLIC_LINK.search(text[max(0, start - 260):start]))
+
+
 def _public_uuid(m) -> bool:
-    """a build's UUID (kernel, kext, library): needed to find its symbols, and the same on every machine"""
+    """a build's UUID (kernel, kext, library): needed to find its symbols, and the same on every machine;
+    the name of a file in a github.com attachment link"""
     before, after = m.string[max(0, m.start() - 40):m.start()], m.string[m.end():m.end() + 12]
-    return bool(re.search(r"(?i)kernel ?(?:cache|collection)? uuid: *$", before)
+    return _public_link(m.string, m.start()) or bool(re.search(r"(?i)kernel ?(?:cache|collection)? uuid: *$", before)
                 or (before.endswith(")[") and after.startswith("]"))
                 or (re.search(r"\([\w.]+\) $", before) and after.startswith(" <"))
                 or (before.endswith("<") and after.startswith("> /"))
@@ -470,7 +482,7 @@ def known_values(table: dict, text: str):
     low, found = text.lower(), {}
     for kind, values in table.items():
         for value, token in values.items():
-            if len(value) < 4 or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
+            if len(value) < 4 or value.upper() in ALLOW or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
                     or (kind == "IP" and value.startswith(DOC_IP)) \
                     or (kind in ("USER", "HOST", "SSID") and value.lower() in COMMON_NAMES):
                 continue
@@ -493,6 +505,8 @@ def replace_known(text: str, table: dict) -> str:
     starts = [a for a, _ in spans]
 
     def sub(m):
+        if UUID_RE.fullmatch(m.group(0)) and _public_link(text, m.start()):
+            return m.group(0)
         i = bisect.bisect_right(starts, m.start()) - 1
         inside = (i >= 0 and m.start() < spans[i][1]) or (i + 1 < len(spans) and spans[i + 1][0] < m.end())
         return m.group(0) if inside else tokens.get(m.group(0).lower(), m.group(0))
@@ -570,7 +584,7 @@ def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
     if mapping:   # no known private value may survive anywhere
         for table in mapping.get("machines", {}).values():
             regex, _tokens = known_values(table, text)
-            if regex and regex.search(text):
+            if regex and any(not (UUID_RE.fullmatch(m.group(0)) and _public_link(text, m.start())) for m in regex.finditer(text)):
                 problems.append("a value from the private map is still present")
                 break
     return problems
