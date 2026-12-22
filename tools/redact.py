@@ -73,6 +73,8 @@ PUBLIC_USERS = {"watchthelight", "watchthelight-labs", "related-watch"}
 # Public constants that look like identifiers but identify nobody: EFI variable GUIDs OpenCore and Apple
 # use, GPT partition types, all-zero/broadcast values. A set a caller may extend (ALLOW.update({...}), upper case):
 # a value in it is never replaced by redact(), never taken from a map by known_values() and never reported by leftovers().
+# Case does not matter (is_allowed). The set belongs to the process: workers that privacy_check starts on Windows import this module
+# afresh and do not see what a caller added, so extend it before the program starts a pool only if the pool forks.
 ALLOW = {
     # EFI / OpenCore / Apple NVRAM GUIDs
     "7C436110-AB2A-4BBB-A880-FE41995C9F82", "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14",
@@ -171,6 +173,10 @@ NAMES = [
     (re.compile(r"(?i)\{length = 6, bytes = 0x([0-9a-f]{12})\}"), ("MAC",)),
     (re.compile(r"(?i)ssid[^\n]{0,20}?\{length = \d+, bytes = 0x((?:[0-9a-f]{2}){1,32})\}"), ("SSIDHEX",)),
     (re.compile(r"(?i)wifi\.ssid\.((?:[0-9a-f]{2}){1,32})(?![0-9a-f])"), ("SSIDHEX",)),
+    # lines a command prints without a key: the output of whoami, a dhcp client's host name, the comment of an ssh public key
+    (re.compile(rf"(?m)^(?:[^\n]*[$%#>] ?)?whoami[ \t]*\n[ \t]*({NAME})[ \t]*$"), ("USER",)),
+    (re.compile(r"\boption host-name \"([^\"\n]+)\""), ("HOST",)),
+    (re.compile(rf"\b(?:ssh-(?:rsa|ed25519|dss)|ecdsa-sha2-\S+|sk-\S+) [A-Za-z0-9+/=]{{20,}} ({NAME})@({HOSTNAME})"), ("USER", "HOST")),
     (re.compile(rf"(?m)\bAutoJoin: <airport\[\d+\]> user: ({NAME})\b"), ("USER",)),
 ]
 
@@ -222,7 +228,7 @@ NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~
               (None, 2), (None, 2), (("current wi-fi network:",), 2), (None, 2), (("ssid",), 2), (("acct",), 14),
               (("wifi.network.ssid.",), 2), (("bssid",), 2), (("iserial",), 2), (("serialnumber", "identifyingnumber"), 4),
               (("'s ", "\u2019s "), 2), (("/volumes/",), 2), (("/open", "/wpa", "/wep", "/sae", "/owe", "/rsn"), 2), (None, 2),
-              (("joining ", "associated to "), 2), (("bytes = 0x",), 2), (("length = 6",), 2), (("bytes = 0x",), 2), (("wifi.ssid.",), 2), (("autojoin:",), 2)]
+              (("joining ", "associated to "), 2), (("bytes = 0x",), 2), (("length = 6",), 2), (("bytes = 0x",), 2), (("wifi.ssid.",), 2), (("whoami",), 2), (("option host-name",), 2), (("ssh-", "ecdsa-"), 2), (("autojoin:",), 2)]
 assert len(NAME_HINTS) == len(NAMES)
 # "OC: Setting SSN x MLB y SmUUID z ROM w": one line holds all of them
 OPENCORE = re.compile(r"(?m)OC: Setting .*$")
@@ -249,7 +255,7 @@ SECRETS = [
                 r"(?!0x[0-9a-f]{1,8}\b)[^\s\"']{5,}[^\s\"',;.)\]}]"), "credential"),
     (re.compile(r"(?i)(?<![A-Za-z0-9])token[\"']?[ \t]*[:=][ \t]*[\"']?(?=[\w+/=-]{0,64}\d)(?=[\w+/=-]{0,64}[a-z])[\w+/=-]{16,512}"), "credential"),
     (re.compile(r"(?i)\bauthorization[\"']?[ \t]*[:=][ \t]*[\"']?(?:basic|digest|negotiate|token|apikey)[ \t]+(?!<?redacted)[^\s\"']{8,}"), "credential"),
-    (re.compile(r"(?i)\b(?:curl|wget|http)\b[^\n]{0,300}?[ \t](?:-u|--user|--proxy-user)[ =]+[\"']?[^\s:\"']+:[^\s\"']{3,}"), "credential"),
+    (re.compile(r"(?i)\b(?:curl|wget|http)\b(?:\\\n|[^\n]){0,300}?[ \t](?:-u|--user|--proxy-user)[ =]+[\"']?[^\s:\"']+:[^\s\"']{3,}"), "credential"),
     (re.compile(r"(?i)\blogin[ \t]+\S+\s+password[ \t]+(?!<?redacted)\S{4,}|\bmachine[ \t]+\S+\s+password[ \t]+\S{4,}"), "credential"),
     (re.compile(rf"(?i)<key>[^<\n]*(?:{WORDS})</key>\s*<string>[^<]{{4,}}</"), "credential"),
 ]
@@ -310,6 +316,18 @@ def _bytes(v: str, n: int):
     return raw if len(raw) == n else None
 
 
+_ALLOWED = [None, frozenset()]
+
+
+def is_allowed(value: str) -> bool:
+    """value is in ALLOW, in any case (the set is rebuilt in upper case when a caller has changed it)"""
+    if not value:
+        return False
+    if _ALLOWED[0] != ALLOW:
+        _ALLOWED[:] = [set(ALLOW), frozenset(a.upper() for a in ALLOW)]
+    return value.upper() in _ALLOWED[1]
+
+
 def _normal(kind: str, v: str):
     """the form a value is stored under, or None when it is not a value of this kind"""
     if not v or PLACEHOLDER.match(v) or "redacted" in v.lower():
@@ -317,7 +335,7 @@ def _normal(kind: str, v: str):
     if kind == "MAC":
         b = _bytes(v, 6)
         mac = b.hex(":").upper() if b else None
-        return None if mac in ALLOW else mac
+        return None if is_allowed(mac) else mac
     if kind == "ROM":
         b = _bytes(v, 6)
         return b.hex().upper() if b and any(b) else None
@@ -325,7 +343,7 @@ def _normal(kind: str, v: str):
         h = re.sub(r"[-: ]", "", v).upper()
         if len(h) == 32 and re.fullmatch(HEX + "+", h):
             h = f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
-            return None if h in ALLOW else h
+            return None if is_allowed(h) else h
         if re.fullmatch(HEX + "{8}-" + HEX + "{16}", v):       # Apple silicon's provisioning UDID: chip, then ECID
             return v.upper()
         if re.fullmatch(HEX + "{8}", h) and re.fullmatch(rf"{HEX}{{4}}-{HEX}{{4}}", v):        # FAT volume id
@@ -369,7 +387,7 @@ class Tokens:
         key, tail = value.strip(), ""
         if kind == "SSIDHEX":      # a network name written as hex digits: the token of the plain name
             kind, key = "SSID", _hex_name(key)
-        if key.upper() in ALLOW:
+        if is_allowed(key):
             return None
         if TOKEN_SHAPE.match(key):     # already one of ours (HOST-1.local): a rescrub must not renumber it
             return None
@@ -377,7 +395,7 @@ class Tokens:
             key, tail = re.fullmatch(rf"(.*?)({LOCAL})", key).groups()
         if kind in ("SERIAL", "MLB", "ROM", "UUID", "MAC", "SSID", "HOST", "USER"):
             key = _normal(kind, key)
-            if key is None or key.upper() in ALLOW or (kind == "USER" and key.lower() in (self.owner, *PUBLIC_USERS)):
+            if key is None or is_allowed(key) or (kind == "USER" and key.lower() in (self.owner, *PUBLIC_USERS)):
                 return None
         table = self.m.setdefault(kind, {})
         if key not in table:
@@ -398,7 +416,8 @@ def _swap(tok: Tokens, m, groups):
     return text
 
 
-PUBLIC_LINK = re.compile(r"(?i)(?:user-attachments/(?:assets/|files/\d+/)|githubusercontent\.com/[^\s\"'<>()]{0,200}?)$")
+# a link on github.com or on a host of githubusercontent.com; the host is part of it, so another site's path that names them is no link
+PUBLIC_LINK = re.compile(r"(?i)https?://(?:[\w-]+\.)*(?:github\.com/user-attachments/(?:assets/|files/\d+/)|githubusercontent\.com/[^\s\"'<>()]{0,200}?)$")
 
 
 def _public_link(text: str, start: int) -> bool:
@@ -551,7 +570,7 @@ def known_values(table: dict, text: str):
     low, found = text.lower(), {}
     for kind, values in table.items():
         for value, token in values.items():
-            if value.upper() in ALLOW or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
+            if is_allowed(value) or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
                     or (kind == "IP" and value.startswith(DOC_IP)) or not searchable(kind, value):
                 continue
             for spelling in _spellings(kind, value):
@@ -701,7 +720,7 @@ def redact(text: str, machine: str, mapping: dict):
     def shape(regex, kind, group=0, skip=lambda m: False, hints=None):
         def sub(m):
             v = m.group(group)
-            token = None if v.upper() in ALLOW or skip(m) else tok.get(kind, v)
+            token = None if is_allowed(v) or skip(m) else tok.get(kind, v)
             return m.group(0).replace(v, token) if token else m.group(0)
         return _apply(regex, sub, text, hints)
 
@@ -750,7 +769,7 @@ def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
     The test for identities is the redactor itself: with an empty map it must find nothing left to replace."""
     problems = []
     for (regex, what), hints in zip(SECRETS, SECRET_HINTS):
-        for m in _finditer(regex, text, hints):
+        for m in _finditer(regex, text, hints, 8):       # a command can go over lines
             problems.append(f"line {text.count(chr(10), 0, m.start()) + 1}: {what}")
     again, hits = redact(text, machine, {})
     if hits:

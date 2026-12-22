@@ -17,6 +17,16 @@ Tokens are numbered per machine and kind (`MAC-1`, `MAC-2`) and stored in a priv
 
 `tests/test_redact_cases.py` has one short text for every rule, and one for everything that must stay as it is. A new kind of leak starts there.
 
+### What the redactor does not catch (known limits)
+
+Lines that carry no key and no prompt are only caught where a rule knows their shape: the output of `whoami` after a prompt, the dhcp option `host-name` and the comment of an ssh public key are. These are not: the output of `last`, `who` and `ps`, a kernel line such as "en0: hostname ...", a `search domain` line, a `machine_name` value, a volume path with an escaped space, a bare device name such as "Jane's MacBook Pro" on a line of its own, and a plist `<data>` value that is wrapped over several lines. When the same user or host also appears in a prompt, the map has it and the second guard replaces it everywhere; alone it can leak.
+
+A value of the private map is searched for in the rest of a text only when it is specific enough to be an identifier (`searchable()` in `tools/redact.py`): not shorter than 4 characters, not only digits, dates or versions, not a common word or a word of the project, not one short plain word for a user, host or network, and a serial or board id of at least 8 characters with a digit. Such a value is still replaced where it stands behind its key. A serial of fewer than 6 characters is not learned.
+
+The second run of `redact()` over its own output gives the same text on every real log in the tree. A random mix of fragments with neighbours glued together (an address directly followed by a UUID, say) can still change on a second run; no real log looks like that.
+
+`ALLOW` (public constants such as EFI GUIDs) is one set for all kinds, case does not matter, and it belongs to the process: the pool of `privacy_check` on Windows does not see an entry a caller added after import.
+
 ## Ingest (`tools/ingest.py`)
 
 Given an issue, it reads the issue and every comment through `gh api`. Fenced code blocks of five lines or more (or shorter ones that are clearly an ioreg, panic, OpenCore or kernel log) and attached `.txt`/`.log`/`.panic` files become one log set per post, filed under the post's author. Given local files, it takes the list plus `--user`, `--machine` and `--source`.

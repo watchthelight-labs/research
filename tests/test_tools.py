@@ -248,6 +248,9 @@ def test_wide(root):
 def test_workflow(root):
     steps = [l.strip() for l in (REPO / ".github/workflows/privacy.yml").read_text(encoding="utf-8").splitlines() if l.strip().startswith("- run:")]
     check("every check of the workflow runs the same way (all show their output, or none do)", len(steps) >= 4 and len({"/dev/null" in s for s in steps}) == 1, steps)
+    watch_yml = (REPO / ".github/workflows/related-watch.yml").read_text(encoding="utf-8")
+    step = watch_yml.split("run: python3 tools/related_watch.py")[0].rsplit("- name:", 1)[-1]
+    check("the related-watch step that runs the tool gets the token", "GITHUB_TOKEN: ${{ github.token }}" in step, step)
     check("every test file is a step of the workflow", all(any(t.name in s for s in steps) for t in sorted((REPO / "tests").glob("test_*.py"))), steps)
 
 

@@ -115,11 +115,15 @@ HIDE = [
     # finding 18: the one-line form of OpenCore
     ("opencore setting line", "00:121 00:008 OC: Setting SSN C02ZK1ABCD12 MLB C02912345ABCDEFG1 SmUUID 1A2B3C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D ROM a45e60123456",
      ["C02ZK1ABCD12", "C02912345ABCDEFG1", "1A2B3C4D", "a45e60123456"], ["OC: Setting SSN "]),
+    ("whoami output on the next line", "$ whoami\njdoe77\njdoe78@box ~ % whoami\njdoe79\n% whoami\nroot\n", ["jdoe77", "jdoe79"], ["whoami", "root"]),
+    ("dhcp host name option", 'option host-name "janes-mbp";\n  option domain-name "home.example";', ["janes-mbp"], ["option host-name", "domain-name"]),
+    ("ssh key comment", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK0123456789abcdefghijklmnopqrstuvwxyzABCD jdoe77@janes-mbp\n", ["jdoe77", "janes-mbp"], ["ssh-ed25519 AAAA"]),
     ("mdns service instance", "Janes-MBP._airplay._tcp.local and Janes-MBP._companion-link._tcp.local\nplain _airplay._tcp.local", ["Janes-MBP"], ["._airplay._tcp.local", "plain _airplay._tcp.local"]),
     # finding 16: a folder name with the path's slashes written as dashes
     ("dash encoded home", "/private/tmp/claude-501/-Users-jdoe77-project/tasks/x.output\n", ["jdoe77"], ["/private/tmp/claude-501/-Users-USER-project/tasks"]),
 ]
 KEEP = [
+    ("whoami in a sentence", "run whoami to see your user\nwhoami: command not found\nthen whoami\nanswers"),
     ("efi and device paths with two backslashes", "\\\\EFI\\BOOT\\BOOTx64.efi\n\\\\efi\\OC\n\\\\wsl$\\Ubuntu\\home\n\\\\.\\PhysicalDrive0\n\\\\?\\C:\\x\n\\\\localhost\\c$"),
     ("a vendor heading with a possessive", "    Apple's Bluetooth Stack:\n    Intel's Thunderbolt Controller:\n  NVIDIA's Driver:  \n"),
     ("versions after a word", "FW 1.2.3.4 build\nmacOS 15.6.1.2\nFirmware: 4.19.201.50\ndriver=1.2.3.4\nlibFoo.1.2.3.4.dylib\nOCABC: Matching 1.0.9.4 gcc\nrev 1.2.3.4 release 1.2.3.4 kext 1.2.3.4"),
@@ -173,6 +177,7 @@ REFUSE = [
     ("bare token", "token=abcd1234efgh5678ijkl9012"), ("basic authorization", "Authorization: Basic dXNlcjpwYXNzd29yZA=="),
     ("quoted authorization", '"Authorization": "Basic dXNlcjpwYXNzd29yZA=="'), ("curl user", "curl -u jane:hunter2xx https://example.org/x"),
     ("curl long user", "curl --user jane:hunter2xx https://example.org/x"), ("netrc", "machine example.org login jane password hunter2hunter2"),
+    ("curl split over lines", "curl \\\n  -u jane:hunter2xx https://example.org/x"), ("curl split twice", "curl -s \\\n  -H 'a: b' \\\n  --user jane:hunter2xx https://example.org"),
     ("netrc on lines", "machine example.org\nlogin jane\npassword hunter2hunter2"),
     # things redact() would have replaced: a text that never went through it must not pass the gate
     ("raw ioreg mac", '"IOMACAddress" = <a45e60123456>'), ("raw plist serial", "<key>MLB</key>\n<string>C02912345ABCDEFG1</string>"),
@@ -428,6 +433,18 @@ def main():
         result("allow", "a caller may extend ALLOW", bad and bad + [repr(out)])
     finally:
         R.ALLOW.difference_update({mine, uid, "JDOE77"})
+    low_mac, low_uid = "02:aa:bb:cc:dd:f0", "5b1e7c0a-2222-4333-8444-555566667777"
+    R.ALLOW.update({low_mac, low_uid})
+    try:
+        text = f"BSSID {low_mac.upper()} and {low_uid.upper()} and {low_uid}\n"
+        out, _ = redact(text, "jane/box", {})
+        old = {"machines": {"jane/box": {"MAC": {low_mac.upper(): "MAC-1"}, "UUID": {low_uid.upper(): "UUID-1"}}}}
+        bad = [] if out == text else [f"redact changed an allowed value written in lower case: {out!r}"]
+        bad += ["known_values takes it from the map"] if R.known_values(old["machines"]["jane/box"], text)[0] else []
+        bad += [f"leftovers: {leftovers(text, old)}"] if leftovers(text, old) else []
+        result("allow", "an entry in lower case works the same as one in upper case", bad)
+    finally:
+        R.ALLOW.difference_update({low_mac, low_uid})
     link = "7f0e5c1a-2b3d-4e5f-8a9b-0c1d2e3f4a5b"
     old = {"machines": {"jane/box": {"UUID": {link.upper(): "UUID-1"}}}}
     for name, text, public in (
@@ -436,7 +453,11 @@ def main():
             ("githubusercontent", f"![x](https://private-user-images.githubusercontent.com/1/2/{link}.png?jwt=a.b.c)", True),
             ("plain uuid", f"Volume UUID: {link}", False),
             ("other site", f"https://example.org/assets/{link}", False),
-            ("a word before it", f"the assets {link}", False)):
+            ("a word before it", f"the assets {link}", False),
+            ("a github name in the path of another site", f"https://evil.example/githubusercontent.com/{link}", False),
+            ("user-attachments in the path of another site", f"https://evil.example/github.com/user-attachments/assets/{link}", False),
+            ("a subdomain of githubusercontent", f"https://user-images.githubusercontent.com/{link}", True),
+            ("a look-alike domain", f"https://notgithubusercontent.com/{link}", False)):
         if want in "link " + name:
             out = redact(text, "jane/box", {})[0]
             fixed = R.replace_known(text, old["machines"]["jane/box"])
