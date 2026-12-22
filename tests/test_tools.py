@@ -44,6 +44,12 @@ def test_pages():
     check("a single object", ingest.join_pages('{"title": "x"}\n') == {"title": "x"})
 
 
+def put(path, text):
+    """write_text(newline=) needs Python 3.10"""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def args(**kw):
     base = dict.fromkeys(("issue", "user", "machine", "source", "project", "component", "topic", "date", "macos_build", "opencore",
                           "model", "board", "cpu", "gpu", "chips"))
@@ -99,7 +105,7 @@ def test_rescrub(root):
     folder = root / "logs/jane/box"
     for day, text in (("01", "host Janes-Box here\n"), ("02", "Hostname: Janes-Box\n\"IOMACAddress\" = <a45e60123456>\n"), ("03", "ether MAC-1\n")):
         (folder / f"2026-11-{day}-a-log").mkdir(parents=True)
-        (folder / f"2026-11-{day}-a-log/x.txt").write_text(text, encoding="utf-8", newline="\n")
+        put(folder / f"2026-11-{day}-a-log/x.txt", text)
         (folder / f"2026-11-{day}-a-log/meta.json").write_text(json.dumps({"files": {}}), encoding="utf-8")
     n = privacy_check.rescrub({"version": 1, "machines": {}})
     seen = [(folder / f"2026-11-{d}-a-log/x.txt").read_text(encoding="utf-8") for d in ("01", "02", "03")]
