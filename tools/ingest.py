@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import index  # noqa: E402
-from redact import VERSION as REDACT_VERSION, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
+from redact import VERSION as REDACT_VERSION, add_public_users, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "logs"
@@ -162,7 +162,7 @@ def write_entry(user, machine, date, source_slug, topic, files, meta, mapping, d
         name = re.sub(r"[^\w.+-]", "_", redact(name, who, mapping)[0])   # names can carry a hostname
         text, hits = redact(raw, who, mapping)
         text = text if text.endswith("\n") else text + "\n"
-        left = leftovers(text, mapping) + leftovers(name, mapping)
+        left = leftovers(text, mapping, who) + leftovers(name, mapping, who)
         if left:
             print(f"REFUSED {folder.relative_to(ROOT)}/{name}: " + "; ".join(left[:5]), file=sys.stderr)
             return None
@@ -276,6 +276,7 @@ def main():
     ap.add_argument("files", nargs="*")
     a = ap.parse_args()
     mapping = load_map(a.map)
+    add_public_users(LOGS)
     ledger = load_json(LEDGER, {})
     machines = load_json(MACHINES, {})
     rc = ingest_issue(a, mapping, ledger, machines) if a.issue else ingest_files(a, mapping, ledger, machines)

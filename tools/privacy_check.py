@@ -18,7 +18,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from redact import VERSION, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
+from redact import VERSION, add_public_users, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "tests", "__pycache__"}
@@ -40,6 +40,7 @@ def files():
 def _start(mapping, root):
     global MAPPING, ROOT
     MAPPING, ROOT = mapping, root
+    add_public_users(root / "logs")
 
 
 def check(name: str):
@@ -47,7 +48,8 @@ def check(name: str):
         text = read(ROOT / name)
     except UnicodeDecodeError:
         return [f"{name}: binary file in the repo"]
-    return [f"{name}: {p}" for p in leftovers(text, MAPPING)] + [f"{name}: file name: {p}" for p in leftovers(name, MAPPING)]
+    machine = "/".join(Path(name).parts[1:3]) if name.startswith("logs/") else "-/-"      # whose folder: its owner's name is public
+    return [f"{name}: {p}" for p in leftovers(text, MAPPING, machine)] + [f"{name}: file name: {p}" for p in leftovers(name, MAPPING, machine)]
 
 
 def _would_change(name: str) -> bool:
@@ -65,6 +67,7 @@ def write(path: Path, text: str):
 def rescrub(mapping) -> int:
     """Apply the current rules and the whole map to every log. A value first seen in a later log was not known yet when
     earlier logs of the same machine were redacted, so this repeats until nothing changes. Returns the files changed."""
+    add_public_users(ROOT / "logs")
     metas = sorted((ROOT / "logs").glob("*/*/*/meta.json"))
     names = [f.relative_to(ROOT).as_posix() for m in metas for f in sorted(m.parent.iterdir()) if f.name != "meta.json"]
     for name in names:

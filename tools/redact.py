@@ -41,6 +41,10 @@ COMMON_NAMES = set("admin administrator apple bash computer default desktop gues
                    "user users wheel wifi wi-fi wireless wlan daemon zsh amd nvidia lenovo asus dell acer gigabyte huawei "
                    "xiaomi windows linux ubuntu debian fedora".split())
 
+# GitHub names of this project's own accounts and bots, and (added by the tools) of everybody who has a folder under logs/: a
+# user name that is public already is never replaced
+PUBLIC_USERS = {"watchthelight", "watchthelight-labs", "related-watch"}
+
 # Public constants that look like identifiers but identify nobody: EFI variable GUIDs OpenCore and Apple
 # use, GPT partition types, all-zero/broadcast values.
 ALLOW = {
@@ -77,13 +81,15 @@ IPV4_RE = re.compile(rf"(?<!\d)(?<!\d\.)({OCTET}(?:\.{OCTET}){{3}})(?!\d|\.\d)")
 IPV4_PORT_RE = re.compile(rf"(?<![\d.])({OCTET}(?:\.{OCTET}){{3}})\.\d{{1,5}}(?=[\s:,>)]|$)", re.M)
 # IPv6 candidates; _is_ipv6 then keeps only "::" forms or the full eight groups, so clock times (12:34:56),
 # MAC-like strings and C++ names (add::face) are left alone
-IPV6_RE = re.compile(rf"(?<![\w:])((?:{HEX}{{0,4}}:){{2,7}}{HEX}{{0,4}}(?:%\w+)?)(?![\w:])")
+IPV6_RE = re.compile(rf"(?<![\w:])((?:{HEX}{{0,4}}:){{2,7}}(?:(?:{OCTET}\.){{3}}{OCTET}|{HEX}{{0,4}})(?:%\w+)?)(?![\w:.])")
 # not "icon@2x.png" and not the user name of a git remote
 EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])(?!git@|noreply@)[A-Za-z0-9._%+-]{1,64}@(?!\d+x\.)(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\."
                       r"(?!(?:png|jpe?g|gif|icns|svg|tiff?|pdf|plist|kext|dylib|swift|cpp|h|c|m)\b)[A-Za-z]{2,}\b")
 # a home folder; with a space in its name only when the path goes on behind it
-HOME_RE = re.compile(r"(/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2})(?!(?:Shared|USER|Public|Default)\b)"
-                     r"(\w[^/\\\s\"'<>:|]*(?: [^/\\\s\"'<>:|]+){1,2}(?=[/\\])|\w[^/\\\s\"'<>:|]*)")
+HOME_RE = re.compile(r"(/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2})(?!(?:Shared|USER|Public|Default|runner|vagrant|jenkins)\b)"
+                     r"(\w[^/\\\s\"'<>:|#$%]*(?: [^/\\\s\"'<>:|#$%]+){1,2}(?=[/\\])|\w[^/\\\s\"'<>:|#$%]*)")
+# a folder name made from a path with its slashes written as dashes (Claude Code's project folders)
+DASH_HOME_RE = re.compile(r"(?<![\w-])(-(?:Users|home)-)(?!(?:USER|Shared|Public|Default|runner)\b)([A-Za-z0-9_.]+)")
 NAME = r"[A-Za-z][\w.-]*"
 HOSTNAME = r"[A-Za-z0-9][\w.-]*"
 # (pattern, kinds of its groups)
@@ -92,6 +98,12 @@ NAMES = [
     (re.compile(rf"(?m)^(?:\([\w.-]+\) )?({HOSTNAME})@({HOSTNAME})(?=(?: \S+ |:\S* ?)[%$#](?: |$))"), ("USER", "HOST")),
     (re.compile(rf"(?m)^\[({HOSTNAME})@({HOSTNAME}) [^\]\n]*\][%$#]"), ("USER", "HOST")),
     (re.compile(rf"(?m)^({HOSTNAME}):[~/\w][^\s:]* ({NAME})[$#] "), ("HOST", "USER")),
+    # fish, zsh themes and powerline put the user and host before a folder: "jdoe@box ~/src> ", "╭─jdoe@box ~/src ‹main›", "jdoe in ~/src"
+    (re.compile(rf"(?m)^[^\w\n]{{0,6}}({HOSTNAME})@({HOSTNAME}) (?=[~/])"), ("USER", "HOST")),
+    (re.compile(rf"(?m)^({NAME}) in (?=[~/])"), ("USER",)),
+    # windows: whoami prints host\user, Get-ComputerInfo prints CsUserName like that
+    (re.compile(r"(?m)^(?:[$>#] ?|PS [^>\n]*> ?)?whoami\b[^\n]*\n[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
+    (re.compile(r"(?mi)^[ \t]*(?:CsUserName|UserName|Logon ?Name)[ \t.]*:[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
     # uname -a, and the host column of a syslog line
     (re.compile(rf"\bDarwin ({HOSTNAME}) \d+\.\d+\.\d+ Darwin Kernel Version"), ("HOST",)),
     (re.compile(rf"(?m)^[A-Z][a-z]{{2}} [ \d]\d \d\d:\d\d:\d\d ({HOSTNAME}) [\w.() -]+\[\d+\]"), ("HOST",)),
@@ -106,7 +118,18 @@ NAMES = [
     # table, its join lines
     (re.compile(r"(?m)^Current Wi-Fi Network: (.+?)\s*$"), ("SSID",)),
     (re.compile(rf"(?m)^[ \t]*(\S.*?) (?=(?:{HEX}{{2}}:){{5}}{HEX}{{2}}\s+-\d+\s+\d)"), ("SSID",)),
-    (re.compile(r"\bSSID\s+\"([^\"\n]+)\""), ("SSID",)),
+    (re.compile(r"\bSSID\s+(?:\\\"([^\"\\\n]+)\\\"|\"([^\"\n]+)\")"), ("SSID", "SSID")),
+    # the keychain's name for a wi-fi password is the network, and the preferences name their keys after it
+    (re.compile(r"(?m)\"acct\"<blob>=\"([^\"\n]+)\"(?=(?:\n[^\n]*){0,12}?\n[^\n]*\"svce\"<blob>=\"AirPort)"), ("SSID",)),
+    (re.compile(r"(?m)wifi\.network\.ssid\.([^<\n\"]+?)(?=</key>|[ \t]*$)"), ("SSID",)),
+    # a BSSID whose "=" an old run turned into a token (a name in lower case, a number, then the address in angle brackets)
+    (re.compile(r"(?i)\"(?:IO80211)?BSSID\"[ \t]*(?:=|(?:ssid|mac|host)-\d+)?[ \t]*<([0-9a-f]{12})>"), ("MAC",)),
+    # lsusb, wmic and Get-CimInstance: the serial is behind a word of its own, or on the line below the title
+    (re.compile(r"(?m)^[ \t]*iSerial[ \t]+\d+[ \t]+(\S+)"), ("SERIAL",)),
+    (re.compile(r"(?m)^[ \t]*(?:SerialNumber|IdentifyingNumber)[ \t]*\n(?:[ \t]*-+[ \t]*\n)?[ \t]*(\S+)[ \t]*$"), ("SERIAL",)),
+    # a person's device and volume names: a possessive as a heading line, or as a folder under /Volumes
+    (re.compile(r"(?m)^[ \t]+([A-Z][\w-]*['\u2019]s [^:\n]{1,40}):[ \t]*$"), ("HOST",)),
+    (re.compile(r"/Volumes/([^/\n\"<>:]{0,30}?\w['\u2019]s(?: [^/\s\"<>:]+){0,3})"), ("HOST",)),
     (re.compile(r"(?:(?<=\")|(?<=; ))([^;\"\n]{1,64}?)(?=/\d{1,3}/-\d{1,3}/(?:open|wpa|wep|sae|owe|rsn))"), ("SSID",)),
     (re.compile(r"(?m)^[> ][* ] (\S.*?)(?= +\d{1,3} +-\d{1,3}  \S)"), ("SSID",)),
     (re.compile(r"\b(?:joining|associated to) (.{1,32}?)(?= \(ch \d)"), ("SSID",)),
@@ -114,25 +137,39 @@ NAMES = [
 
 # key names per kind. Values are taken from ioreg ("Key" = "value" / <hex>), JSON, system_profiler ("Key: value"),
 # nvram -p (Key<tab>value), property lists (<key>Key</key><string>value</string>) and OpenCore ("OC: Setting SSN value")
+# (kind, key names, what must follow the separator, a value may hold brackets)
+POSSESSIVE = r"(?=[\"<]?[^\n\"<>]{1,40}?\w['\u2019]s\b)"       # "Jane's MacBook Pro": a person's device
+MIXED = r"(?=[\"<]?[\w-]*\d)(?=[\"<]?[\w-]*[A-Za-z])"           # letters and digits: a serial, not "Serial: 115200"
+VOLUME_ID = rf"(?=[\"<]?(?:{HEX}{{4}}-{HEX}{{4}}|{HEX}{{16}})(?![\w-]))"       # FAT and NTFS volume ids
 KEYS = [
-    ("SERIAL", r"(?i:serial[ _-]?(?:number|num|no)(?:string)?(?: \(system\))?)|\b(?:HW_)?SSN"),
-    ("MLB", r"\b(?:HW_)?MLB|(?i:board[ _-]serial)"),
-    ("ROM", r"\b(?:HW_)?ROM"),
-    ("UUID", r"(?i:IOPlatformUUID|(?:hardware|platform)[ _-]?uuid|SystemUUID|provisioning[ _]udid|system-id|crashreporter key)"),
-    ("SSID", r"(?<![Bb])(?:SSID|Ssid|\bssid)(?:_STR|String|Name)?|Network Name|Current Network"),
+    ("SERIAL", r"(?i:serial[ _-]?(?:number|num|no)(?:string)?(?: \(system\))?|IdentifyingNumber)|\b(?:HW_)?SSN", "", False),
+    ("SERIAL", r"(?i:(?<![A-Za-z])(?:[a-z]+[ _-])?serial(?:[ _-]short)?)", MIXED, False),
+    ("MLB", r"\b(?:HW_)?MLB|(?i:board[ _-]serial)", "", False),
+    ("ROM", r"\b(?:HW_)?ROM", "", False),
+    ("UUID", r"(?i:IOPlatformUUID|(?:hardware|platform)[ _-]?uuid|SystemUUID|provisioning[ _]?udid|system-id|crash[ _-]?reporter[ _-]?key|"
+             r"DHCPv6[ \w]*DUID|(?<![A-Za-z])DUID)", "", False),
+    ("UUID", r"(?<![A-Za-z])(?:PART|Volume |Disk / Partition )?UUID(?:_SUB)?", VOLUME_ID, False),
+    ("SSID", r"(?<![Bb])(?:SSID|Ssid|\bssid)(?:_STR|String|Name)?|Network Name|Current Network", "", True),
     ("MAC", r"(?i:bssid|mac[ _-]?addr(?:ess)?|IOEthernetAddress|permanent[ _-]address|bd_addr|hwaddr|fallbackMAC|"
-            r"(?:bluetooth|controller|device)[ _-]?address)"),
-    ("HOST", r"(?i:\b(?:computer|local ?host|host|node) ?name)"),
-    ("EMAIL", r"(?i:apple[ _]?id)"),
+            r"(?:bluetooth|controller|device)[ _-]?address)", "", False),
+    ("HOST", r"(?i:(?<![A-Za-z])(?:computer|local[ _-]?host|host|node)[ _-]?name|CsName|CsDNSHostName)", "", False),
+    ("HOST", r"(?i:(?<![A-Za-z])(?:[a-z]+ ){0,3}(?:name|product)|device_?name|kUSBProductString)", POSSESSIVE, True),
+    ("USER", r"(?i:(?<![A-Za-z])(?:user|login|real|full|account)[ _-]?name)", "", True),
+    ("EMAIL", r"(?i:apple[ _]?id)", "", False),
 ]
-SEP = r"(?P<k>\")?(?:[ \t]*[=:][ \t]*|\t)"
+# a dotted line of ipconfig ("Host Name . . . . : x") separates like a colon
+SEP = r"(?P<k>\")?(?:[ \t]*(?:\.[ \t]*)*[=:][ \t]*|\t)"
 # a value without quotes ends at the line's end, before the next field, or (except in network names) at a bracket or comma
 NEXT = r"\s*$|\s{2,}|\s+[\w.-]{1,24}=|[,;]\s*\"?[\w .-]{1,24}\"?\s*[=:]"
 VALUE = r"(?:\"(?P<q>(?:[^\"\\\n]|\\.)*)\"|<(?P<a>[^>\n]*)>|(?P<b>[^\s\"<>(\[{][^\n]*?)(?=" + NEXT
-FIELD = {kind: re.compile("(?m)(?:" + key + ")" + SEP + VALUE + (r")(?(k)(?!)))" if kind == "SSID" else r"|[,;)}\]]| [(]))"))
-         for kind, key in KEYS}     # an SSID behind a quoted key is quoted too: "SSID": 12 is a count
-PLIST = {kind: re.compile(rf"<key>[^<\n]*(?:{key})</key>\s*<(?:string|data)>\s*(?P<q>[^<]*?)\s*</") for kind, key in KEYS}
-OPENCORE = re.compile(r"OC: Setting (?:HW_)?(SSN|MLB|ROM) (\S+)")
+# an SSID behind a quoted key is quoted too: "SSID": 12 is a count
+FIELDS = [(kind, re.compile("(?m)(?:" + key + ")" + SEP + extra + VALUE + (r")(?(k)(?!)))" if kind == "SSID" else r"|[,;)}\]]| [(]))" if not brackets else r"))")))
+          for kind, key, extra, brackets in KEYS]
+PLISTS = [(kind, re.compile(rf"<key>[^<\n]*(?:{key})</key>\s*<(?:string|data)>\s*(?P<q>[^<]*?)\s*</")) for kind, key, extra, _ in KEYS if not extra]
+# "OC: Setting SSN x MLB y SmUUID z ROM w": one line holds all of them
+OPENCORE = re.compile(r"(?m)OC: Setting .*$")
+OPENCORE_PAIR = re.compile(r"\b(?:HW_)?(SSN|MLB|ROM|SmUUID)\s+(\S+)")
+OPENCORE_KIND = {"SSN": "SERIAL", "MLB": "MLB", "ROM": "ROM", "SmUUID": "UUID"}
 SSID_LIST = re.compile(r"(?<=Ssids)\"?\s*=\s*\((?:\"[^\"\n]*\"|[^)\"\n])*\)")
 
 # a few things are never published, token or not
@@ -160,6 +197,12 @@ SECRETS = [
 ]
 
 
+def add_public_users(logs: Path):
+    """everybody with a folder under logs/ is known by a GitHub name: never replaced"""
+    if logs.is_dir():
+        PUBLIC_USERS.update(p.name.lower() for p in logs.iterdir() if p.is_dir())
+
+
 def decode(raw: bytes, strict: bool = False) -> str:
     """Text of a file as every tool reads it: UTF-8 with or without a byte order mark, UTF-16 with a mark or recognised by
     its NUL bytes (PowerShell's > writes it), else UTF-8 where a byte that is not valid becomes U+FFFD (strict: an error)."""
@@ -175,14 +218,22 @@ def decode(raw: bytes, strict: bool = False) -> str:
     return raw.decode("utf-8", errors)
 
 
+# colours, cursor moves and window titles of a terminal ("\x1b[32m", "\x1b]0;user@host: ~\x07"): not part of the text
+ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b\n]*(?:\x07|\x1b\\)|\x1b[()][A-Za-z0-9]|\x1b[=>78]")
+
+
 def clean(text: str) -> str:
-    """what a text is stored as: LF line ends (a lone CR ends a line too), no NUL, no byte order mark, no lone surrogate"""
+    """what a text is stored as: LF line ends (a lone CR ends a line too), no NUL, no byte order mark, no lone surrogate,
+    no terminal control codes"""
+    text = ANSI.sub("", text) if "\x1b" in text else text
     text = re.sub(r"\r+\n|\r", "\n", text.replace("\0", "").replace("\ufeff", ""))
     return re.sub("[\ud800-\udfff]", "\ufffd", text) if re.search("[\ud800-\udfff]", text) else text
 
 
 def _is_ipv6(s: str) -> bool:
     core = s.split("%")[0]
+    if core.lower() in ("::", "::1", "fe80::1", "fe80::") or re.match(r"(?i)ff[0-9a-f]{2}:", core):     # loopback, multicast: no one's
+        return False
     groups = [g for g in core.split(":") if g]
     return len(groups) >= 2 and ("::" in core or core.count(":") == 7) and any(c.isdigit() for c in core)
 
@@ -213,13 +264,17 @@ def _normal(kind: str, v: str):
         b = _bytes(v, 6)
         return b.hex().upper() if b and any(b) else None
     if kind == "UUID":
-        h = v.replace("-", "").upper()
+        h = re.sub(r"[-: ]", "", v).upper()
         if len(h) == 32 and re.fullmatch(HEX + "+", h):
             h = f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
             return None if h in ALLOW else h
-        return h if re.fullmatch(HEX + "{40}", h) else None      # CrashReporter Key
+        if re.fullmatch(HEX + "{8}", h) and re.fullmatch(rf"{HEX}{{4}}-{HEX}{{4}}", v):        # FAT volume id
+            return v.upper()
+        return h if re.fullmatch(HEX + "{16}|" + HEX + "{40}|" + HEX + "{28,64}", h) else None    # NTFS id, CrashReporter Key, DUID
     if kind in ("SERIAL", "MLB"):
-        return v.upper() if re.fullmatch(r"[\w/+.-]{5,}", v) and re.search(r"\d", v) and not re.fullmatch(r"0x\w+|0+", v) else None
+        if re.fullmatch(r"(?:[0-9a-fA-F]{2,}\s)+[0-9a-fA-F]{2,}", v):       # ioreg's <433032 5a4b31 ...>
+            v = v.replace(" ", "")
+        return v.upper() if re.fullmatch(r"[\w/+.=-]{5,}", v) and (re.search(r"\d", v) or v.endswith("=")) and not re.fullmatch(r"0x\w+|0+", v) else None
     if kind == "SSID" and v.lower() in ("yes", "no", "on", "off", "true", "false"):
         return None
     if kind in ("HOST", "USER") and re.search(r"[\"\[\]{}|\\<>=]", v):      # code, not a name
@@ -249,7 +304,7 @@ class Tokens:
             key, tail = re.fullmatch(rf"(.*?)({LOCAL})", key).groups()
         if kind in ("SERIAL", "MLB", "ROM", "UUID", "MAC", "SSID", "HOST", "USER"):
             key = _normal(kind, key)
-            if key is None or (kind == "USER" and key.lower() == self.owner):
+            if key is None or (kind == "USER" and key.lower() in (self.owner, *PUBLIC_USERS)):
                 return None
         table = self.m.setdefault(kind, {})
         if key not in table:
@@ -280,9 +335,29 @@ def _public_uuid(m) -> bool:
                 or re.match(r" \((?:x86_64|arm64)", after))
 
 
+ROLES = set("support info security sales contact help press abuse postmaster webmaster noreply no-reply donotreply feedback privacy "
+            "legal license licensing developer developers bugs bugreport bug-report".split())
+
+
 def _public_email(m) -> bool:
-    """a message id in the address of a mailing list archive (https://lore.kernel.org/<list>/2026...@example.org/)"""
+    """a mailbox of a role (support@vendor.example), or a message id in the address of a mailing list archive
+    (https://lore.kernel.org/<list>/2026...@example.org/)"""
+    if m.group(0).split("@")[0].lower() in ROLES:
+        return True
     return m.string[max(0, m.start() - 200):m.start()].split(" ")[-1].count("://") > 0
+
+
+# what stands in front of a version number: "version 1.0.8.2", "FW 1.2.3.4", "driver=1.2.3.4", "libFoo.1.2.3.4.dylib",
+# "<key>CFBundleShortVersionString</key><string>1.0.0.2</string>", "com.apple.driver.AppleHDA (1.2.3.4)"
+VERSIONISH = re.compile(r"(?i)(?:(?<!\w)\w*version\w*|\bver|\bv|\bfw|firmware|driver|rev(?:ision)?|release|build|matching|macos|kext|bios|bootloader)"
+                        r"[\s\"':=<(]*$|(?<!\w)\w*version\w*</key>\s*<string>$|(?<![\w.-])[a-z]+(?:\.[\w-]+)+ ?\($|[A-Za-z]\.$")
+# an address with a port ("192.0.2.1.68") is tcpdump's or netstat's: the line says so
+NETLINE = re.compile(r"(?i)\b(?:tcp\d?|udp\d?|IP6?|ESTABLISHED|LISTEN|SYN_SENT|SYN_RCVD|TIME_WAIT|CLOSE_WAIT|FIN_WAIT_?\d)\b|>")
+
+
+def _not_net_port(m) -> bool:
+    line = m.string[m.string.rfind("\n", 0, m.start()) + 1:(m.string.find("\n", m.end()) + 1 or len(m.string) + 1) - 1]
+    return _public_ip(m) or not NETLINE.search(line)
 
 
 def _public_ip(m) -> bool:
@@ -291,7 +366,7 @@ def _public_ip(m) -> bool:
         return True
     before = m.string[max(0, m.start() - 60):m.start()]
     # "version 1.0.8.2", "CFBundleVersion" = "1.0.0.1", com.apple.driver.AppleHDA (1.2.3.4): versions, not addresses
-    return bool(re.search(r"(?i)(?:version\w*|\bver|\bv)[\s\"':=<(]*$|version</key>\s*<string>$|\b[a-z]+(?:\.[\w-]+)+ ?\($", before))
+    return bool(VERSIONISH.search(before))
 
 
 def _ssid_blocks(text: str, tok: Tokens) -> str:
@@ -312,6 +387,65 @@ def _ssid_blocks(text: str, tok: Tokens) -> str:
             line = line.replace(name, tok.get("SSID", name) or name, 1)
         out.append(line)
     return "\n".join(out)
+
+
+# system_profiler -json names the networks of a Wi-Fi card "_name" inside these keys
+AIRPORT_KEY = re.compile(r"\"spairport_(?:current_network_information|airport_other_local_wireless_networks|airport_known_networks|"
+                         r"preferred_networks)\"\s*:\s*")
+JSON_TOKEN = re.compile(r"\"(?:[^\"\\]|\\.)*\"|[\[\]{}]")
+JSON_NAME = re.compile(r"(\"_name\"\s*:\s*\")((?:[^\"\\]|\\.)*)(\")")
+
+
+def _airport_json(text: str, tok: Tokens) -> str:
+    out, pos = [], 0
+    for key in AIRPORT_KEY.finditer(text):
+        if key.start() < pos:
+            continue
+        depth, end = 0, key.end()
+        for t in JSON_TOKEN.finditer(text, key.end()):
+            if t.group(0) in "[{":
+                depth += 1
+            elif t.group(0) in "]}":
+                depth -= 1
+            end = t.end()
+            if depth <= 0:
+                break
+        out.append(text[pos:key.end()])
+        out.append(JSON_NAME.sub(lambda n: n.group(1) + (tok.get("SSID", n.group(2).replace('\\"', '"')) or n.group(2)) + n.group(3),
+                                 text[key.end():end]))
+        pos = end
+    return "".join(out) + text[pos:] if out else text
+
+
+def _dns_suffixes(text: str, tok: Tokens) -> str:
+    """ipconfig: "DNS Suffix Search List. . . : fritz.box" with the next suffixes on lines below, indented"""
+    if "uffix" not in text:
+        return text
+    out, more = [], False
+    for line in text.split("\n"):
+        m = re.match(r"(?i)^(\s*(?:[\w -]*)DNS Suffix[^:\n]*:\s*)([\w.-]+)\s*$", line)
+        if m or (more and re.match(r"^\s{12,}[\w-]+(?:\.[\w-]+)*\s*$", line)):
+            head, value = (m.group(1), m.group(2)) if m else (line[:len(line) - len(line.lstrip())], line.strip())
+            line = head + (tok.get("HOST", value) or value)
+            more = True
+        else:
+            more = False
+        out.append(line)
+    return "\n".join(out)
+
+
+LABEL_RE = re.compile(r"\bLABEL=(?:\"([^\"\n]*)\"|([^\s\"]+))")
+COMMON_LABELS = re.compile(r"(?i)(?:EFI|ESP|Macintosh|Windows|Recovery|Preboot|macOS|Install|OpenCore|Boot|System|Basic|Microsoft|Linux|Untitled|No ?Name|Apple|Data|OS)\b")
+
+
+def _label(m, tok: Tokens) -> str:
+    """a volume label with a space or a possessive in it ("Jane Backup", "Jane's SSD") is a person's; "EFI" is nobody's"""
+    value = m.group(1) if m.group(1) is not None else m.group(2)
+    plain = value.replace("\\040", " ")
+    if COMMON_LABELS.match(plain) or not re.search(r" |['\u2019]s\b", plain):
+        return m.group(0)
+    token = tok.get("HOST", plain)
+    return m.group(0).replace(value, token) if token else m.group(0)
 
 
 def _spellings(kind: str, value: str):
@@ -378,22 +512,27 @@ def redact(text: str, machine: str, mapping: dict):
         tok.get("USER", name)
         return m.group(1) + ("USER" if not TOKEN_SHAPE.match(name) else name)
 
-    text = OPENCORE.sub(lambda m: _swap(tok, m, [(2, {"SSN": "SERIAL"}.get(m.group(1), m.group(1)))]), text)
-    for kind, _ in KEYS:
-        text = PLIST[kind].sub(lambda m, k=kind: _swap(tok, m, [("q", k)]), text)
-        text = FIELD[kind].sub(lambda m, k=kind: _swap(tok, m, [("q", k), ("a", k), ("b", k)]), text)
+    text = OPENCORE.sub(lambda m: OPENCORE_PAIR.sub(lambda n: _swap(tok, n, [(2, OPENCORE_KIND[n.group(1)])]), m.group(0)), text)
+    for kind, regex in PLISTS:
+        text = regex.sub(lambda m, k=kind: _swap(tok, m, [("q", k)]), text)
+    for kind, regex in FIELDS:
+        text = regex.sub(lambda m, k=kind: _swap(tok, m, [("q", k), ("a", k), ("b", k)]), text)
+    text = _airport_json(text, tok)
+    text = _dns_suffixes(text, tok)
+    text = LABEL_RE.sub(lambda m: _label(m, tok), text)
     text = SSID_LIST.sub(lambda m: re.sub(r"(?<=[(,])\s*\"([^\"]+)\"", lambda n: n.group(0) if n.group(1).lower() in PUBLIC_VALUES
                                           else _swap(tok, n, [(1, "SSID")]), m.group(0)), text)
     text = _ssid_blocks(text, tok)
     text = HOME_RE.sub(home, text)
+    text = DASH_HOME_RE.sub(lambda m: m.group(1) + ("USER" if tok.get("USER", m.group(2)) or True else ""), text)
     for regex, kinds in NAMES:
         text = regex.sub(lambda m, k=kinds: _swap(tok, m, list(enumerate(k, 1))), text)
     text = shape(UUID_RE, "UUID", skip=_public_uuid)
     text = shape(MAC_RE, "MAC")
-    text = shape(MAC_SHORT_RE, "MAC", 1)
+    text = shape(MAC_SHORT_RE, "MAC", 1, lambda m: re.fullmatch(r"(?:\d:){5}\d", m.group(1)) is not None)
     text = shape(LOCAL_HOST_RE, "HOST", 1)
     text = shape(IPV6_RE, "IP", 1, lambda m: not _is_ipv6(m.group(1)))
-    text = shape(IPV4_PORT_RE, "IP", 1, _public_ip)
+    text = shape(IPV4_PORT_RE, "IP", 1, _not_net_port)
     text = shape(IPV4_RE, "IP", 1, _public_ip)
     text = shape(EMAIL_RE, "EMAIL", skip=_public_email)
     # second guard: every value this machine ever had, anywhere in the text (also catches a serial printed
