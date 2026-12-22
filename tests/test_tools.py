@@ -205,6 +205,7 @@ def test_wide(root):
         ("possessive device", "Jane's MacBook Pro", ("possessive device or volume", "Jane's MacBook Pro")),
         ("possessive volume path", "/Volumes/Jane's Backup/x", ("possessive volume path", "Jane's Backup")),
         ("user at host", "jdoe77@box ~ % ls", ("user at host", "jdoe77@box")),
+        ("user at a host named like a short commit", "jdoe77@0123456789ab ~ % ls", ("user at host", "jdoe77@0123456789ab")),
         ("home folder", "C:\\Users\\jdoe77\\x and /home/jdoe77/y", ("home folder", "jdoe77")),
         ("dash home folder", "/private/tmp/-Users-jdoe77/x", ("home folder", "jdoe77")),
         ("address near a name", "bssid=02:aa:00:bb:00:cc", ("address near a name", "02:aa:00:bb:00:cc")),
@@ -223,7 +224,8 @@ def test_wide(root):
         check(f"wide: {name}", want in hits(text), hits(text))
     quiet_text = ("SSID: SSID-3\nHostname: HOST-1\nuser: USER-1\nFW 1.2.3.4\nCFBundleShortVersionString = 1.2.3\nmac = 00:00:00:00:00:00\n"
                   "/Users/Shared/x\nUSER-1@HOST-1 ~ % ls\nmail support@example.org and git@host.example\nconsole user=related-watch\n"
-                  "color 0.000000, 1.000000 and 0.640000, 0.330000\n")
+                  "color 0.000000, 1.000000 and 0.640000, 0.330000\n"
+                  "- uses: actions/checkout@" + "0123456789" * 4 + "  # v4.4.0\n")
     check("wide: tokens, placeholders, versions, zero addresses, public names and colour numbers stay quiet", hits(quiet_text) == set(), hits(quiet_text))
     out = wide.scan("x.txt", "line one\nHostname: Janes-Box and more text\n")
     check("wide: the line number and a masked excerpt", len(out) == 1 and out[0][0] == 2 and "Janes-Box" not in out[0][3] and "Hostname" in out[0][3], out)

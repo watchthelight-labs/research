@@ -75,7 +75,8 @@ def _skip(name: str, value: str, key: str = "") -> bool:
     if name == "address near a name":
         return bool(ZEROISH.match(re.sub(r"[:.-]", "", v)))
     if name == "user at host":
-        return all(TOKENISH.match(x) for x in v.split("@", 1))
+        return (all(TOKENISH.match(x) for x in v.split("@", 1))
+                or re.fullmatch(r"(?:checkout|setup-python)@[0-9a-f]{40}", low) is not None)      # a workflow action pinned to a commit
     if name == "home folder":
         return low.startswith("user-") or low in WORDS or low in {"shared", "public", "default", "runner", "all", "username", "name", "you", "me", "yourname"}
     if name == "e-mail":
