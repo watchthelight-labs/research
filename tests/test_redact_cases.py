@@ -119,10 +119,16 @@ HIDE = [
     ("dhcp host name option", 'option host-name "janes-mbp";\n  option domain-name "home.example";', ["janes-mbp"], ["option host-name", "domain-name"]),
     ("ssh key comment", "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK0123456789abcdefghijklmnopqrstuvwxyzABCD jdoe77@janes-mbp\n", ["jdoe77", "janes-mbp"], ["ssh-ed25519 AAAA"]),
     ("mdns service instance", "Janes-MBP._airplay._tcp.local and Janes-MBP._companion-link._tcp.local\nplain _airplay._tcp.local", ["Janes-MBP"], ["._airplay._tcp.local", "plain _airplay._tcp.local"]),
+    ("mdns names with spaces", "resolved Jane's iPhone._airplay._tcp.local.\nJane\u2019s iPad Pro._companion-link._tcp.local\nfound Brother HL-L2350DW series._ipp._tcp.local\nReached Jane's iPhone._airplay._tcp.local.",
+     ["Jane", "iPad Pro", "Brother", "L2350"], ["resolved ", "found ", "._ipp._tcp.local"]),
+    ("mdns names with escapes", "Janes\\032iPhone._airplay._tcp.local\nJane\\226\\128\\153s\\032Mac\\.home._ssh._tcp.local.", ["Jane", "iPhone", "Mac"], ["._airplay._tcp.local", "._ssh._tcp.local."]),
+    ("mdns browse list", "Timestamp     A/R    Flags  if Domain               Service Type         Instance Name\n15:11:01.123  Add        2   6 local.               _airplay._tcp.       Jane's iPhone (2)\n",
+     ["Jane", "iPhone"], ["Instance Name", "local.               _airplay._tcp.       "]),
     # finding 16: a folder name with the path's slashes written as dashes
     ("dash encoded home", "/private/tmp/claude-501/-Users-jdoe77-project/tasks/x.output\n", ["jdoe77"], ["/private/tmp/claude-501/-Users-USER-project/tasks"]),
 ]
 KEEP = [
+    ("dns-sd meta queries", "db._dns-sd._udp.local and lb._dns-sd._udp.local and _services._dns-sd._udp.local"),
     ("whoami in a sentence", "run whoami to see your user\nwhoami: command not found\nthen whoami\nanswers"),
     ("efi and device paths with two backslashes", "\\\\EFI\\BOOT\\BOOTx64.efi\n\\\\efi\\OC\n\\\\wsl$\\Ubuntu\\home\n\\\\.\\PhysicalDrive0\n\\\\?\\C:\\x\n\\\\localhost\\c$"),
     ("a vendor heading with a possessive", "    Apple's Bluetooth Stack:\n    Intel's Thunderbolt Controller:\n  NVIDIA's Driver:  \n"),

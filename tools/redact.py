@@ -174,7 +174,11 @@ NAMES = [
     # the machine of a UNC path
     (re.compile(r"(?<![\w\\])\\\\(?!(?i:efi)\\)([A-Za-z0-9][\w.-]*)(?=\\(?!\\))"), ("HOST",)),
     # the service instance of an mDNS name (a name, then a service type and tcp or udp, then local)
-    (re.compile(r"(?<![\w.-])([A-Za-z0-9][\w-]{1,62})(?=\._[a-z-]+\._(?:tcp|udp)\.local\b)"), ("HOST",)),
+    # a device's name in front of a service (<name>._airplay._tcp.local), with spaces (back to the first word with a capital, a digit or
+    # a possessive) or with the escapes of dns-sd (\032 is a space); and the last column of dns-sd -B
+    (re.compile(r"(?<![\w.\\'\u2019()+&-])((?:(?:[a-z]?[A-Z0-9][\w'\u2019()+&-]*|\w+['\u2019]s) ){0,5}" + rf"(?!(?:{KINDS})-\d+\._)"
+                r"(?:\\.|[\w'\u2019()+&-]){1,80})(?=\._(?!dns-sd\b)[a-z0-9-]+\._(?:tcp|udp)\.local\b)"), ("HOST",)),
+    (re.compile(r"(?m)\blocal\.[ \t]+_[a-z0-9-]+\._(?:tcp|udp)\.[ \t]+(\S[^\n]{0,80}?)[ \t]*$"), ("HOST",)),
     # windows: whoami prints host\user, Get-ComputerInfo prints CsUserName like that
     (re.compile(r"(?m)^(?:[$>#] ?|PS [^>\n]*> ?)?whoami\b[^\n]*\n[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
     (re.compile(r"(?mi)^[ \t]*(?:CsUserName|UserName|Logon ?Name)[ \t.]*:[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
@@ -262,7 +266,7 @@ assert len(HINTS) == len(KEYS)
 FIELD_HINTS = HINTS
 PLIST_HINTS = [h for h, (_, _, extra, _) in zip(HINTS, KEYS) if not extra]
 # for NAMES: (the words of which one is in every match, lines to look at after a hit); None: look at everything
-NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~", " in /"), 2), (("\\\\",), 2), (("._tcp.local", "._udp.local"), 2), (("whoami",), 3),
+NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~", " in /"), 2), (("\\\\",), 2), (("._tcp.local", "._udp.local"), 2), (("._tcp.", "._udp."), 2), (("whoami",), 3),
               (("username", "logon"), 2), (("darwin kernel version",), 2), (None, 2), (("id=",), 2), (("sudo",), 2),
               (("user", "logname", "login"), 2), (("user name", "username", "account name", "full name", "real name", "realname", "login name"), 2),
               (None, 2), (None, 2), (("current wi-fi network:",), 2), (None, 2), (("ssid",), 2), (("acct",), 14),
@@ -388,6 +392,8 @@ def _normal(kind: str, v: str):
         return v.upper() if re.fullmatch(r"[\w/+.=-]{6,}", v) and (re.search(r"\d", v) or v.endswith("=")) and not re.fullmatch(r"0x\w+|0+", v) else None
     if kind == "SSID" and v.lower() in ("yes", "no", "on", "off", "true", "false"):
         return None
+    if kind == "HOST" and re.search(r"\\(?:\d{3}|\.)", v):
+        v = _dns_name(v)
     if kind in ("HOST", "USER") and re.search(r"[\"\[\]{}|\\<>=]", v):      # code, not a name
         return None
     if kind == "HOST" and (v.lower() in ("localhost", "localhost.local", "broadcasthost") or v.isdigit()):
@@ -395,6 +401,12 @@ def _normal(kind: str, v: str):
     if kind == "USER" and (v.lower() in ("root", "nobody", "daemon", "user", "users") or v.startswith("_")):
         return None
     return v
+
+
+def _dns_name(v: str) -> str:
+    """the plain name behind the escapes of dns-sd: \\032 is the byte 32, \\. a dot"""
+    raw = re.sub(rb"\\(\d{3}|\.)", lambda m: b"." if m[1] == b"." else bytes([int(m[1]) & 255]), v.encode("utf-8", "replace"))
+    return raw.decode("utf-8", "replace")
 
 
 def _hex_name(h: str) -> str:
