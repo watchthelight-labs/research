@@ -283,6 +283,42 @@ def main():
             bad += ["not stable on a second run: " + repr(redact(out, "jane/box", {})[0])] if redact(out, "jane/box", {})[0] != out else []
             bad += [f"still there: {x}" for x in ("Doe Net", "jdoe77") if x in out]
             result("encoding", name, bad and bad + [repr(out)])
+    # a big log is read window by window (only around the words a rule needs): the same result as reading it whole
+    R.WINDOW_MIN = 0
+    try:
+        for name, text, _gone, _stay in HIDE:
+            if want in "window " + name:
+                for pad in ("", "\n" * 5 + "plain line\n" * 40):
+                    mixed = pad + text + "\n" + pad + text.replace("\n", "\n\n") + pad
+                    whole = redact(mixed, "jane/box", {})[0]
+                    R.WINDOW_MIN, saved = 10 ** 9, R.WINDOW_MIN
+                    plain = redact(mixed, "jane/box", {})[0]
+                    R.WINDOW_MIN = saved
+                    gate_whole = leftovers(mixed.replace("jdoe77", "jdoe78"))
+                    R.WINDOW_MIN, saved = 10 ** 9, R.WINDOW_MIN
+                    gate_plain = leftovers(mixed.replace("jdoe77", "jdoe78"))
+                    R.WINDOW_MIN = saved
+                    if gate_whole != gate_plain:
+                        result("window", name, ["the gate differs from reading the text whole", repr(gate_whole), repr(gate_plain)])
+                        break
+                    if whole != plain:
+                        result("window", name, ["differs from reading the text whole", repr(whole[:200]), repr(plain[:200])])
+                        break
+                else:
+                    result("window", name, [])
+    finally:
+        R.WINDOW_MIN = 20_000
+    R.WINDOW_MIN = 0
+    try:
+        for name, text in REFUSE:
+            if want in "window " + name:
+                a = leftovers("plain line\n" * 30 + text + "\n" + "plain line\n" * 30)
+                R.WINDOW_MIN = 10 ** 9
+                b = leftovers("plain line\n" * 30 + text + "\n" + "plain line\n" * 30)
+                R.WINDOW_MIN = 0
+                result("window", "gate " + name, [] if a == b and a else [f"windowed {a}, whole {b}"])
+    finally:
+        R.WINDOW_MIN = 20_000
     # ALLOW is a set that a caller may extend; it has to hold in redact(), known_values() and leftovers()
     mine, mac, uid = "02:AA:BB:CC:DD:EE", "02:AA:BB:CC:DD:EF", "5B1E7C0A-1111-4222-8333-444455556666"
     R.ALLOW.update({mine, uid, "JDOE77"})

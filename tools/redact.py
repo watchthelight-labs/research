@@ -171,6 +171,23 @@ VALUE = r"(?:\"(?P<q>(?:[^\"\\\n]|\\.)*)\"|<(?P<a>[^>\n]*)>|(?P<b>[^\s\"<>(\[{][
 FIELDS = [(kind, re.compile("(?m)(?:" + key + ")" + SEP + extra + VALUE + (r")(?(k)(?!)))" if kind == "SSID" else r"|[,;)}\]]| [(]))" if not brackets else r"))")))
           for kind, key, extra, brackets in KEYS]
 PLISTS = [(kind, re.compile(rf"<key>[^<\n]*(?:{key})</key>\s*<(?:string|data)>\s*(?P<q>[^<]*?)\s*</")) for kind, key, extra, _ in KEYS if not extra]
+# the lower-case words of which at least one is in the text when the key can match (the text is lower-cased once per run)
+HINTS = [("serial", "identifyingnumber", "ssn"), ("serial",), ("mlb", "board"), ("rom",),
+         ("uuid", "system-id", "crash", "duid"), ("uuid",), ("ssid", "network name", "current network"),
+         ("bssid", "mac", "ethernetaddress", "permanent", "bd_addr", "hwaddr", "address"),
+         ("name",), ("name", "product", "kusbproductstring"), ("name",), ("apple",)]
+assert len(HINTS) == len(KEYS)
+FIELD_HINTS = HINTS
+PLIST_HINTS = [h for h, (_, _, extra, _) in zip(HINTS, KEYS) if not extra]
+# for NAMES: (the words of which one is in every match, lines to look at after a hit); None: look at everything
+NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~", " in /"), 2), (("\\\\",), 2), (("whoami",), 3),
+              (("username", "logon"), 2), (("darwin kernel version",), 2), (None, 2), (("id=",), 2), (("sudo",), 2),
+              (("user", "logname", "login"), 2), (("user name", "username", "account name", "full name", "real name", "realname", "login name"), 2),
+              (None, 2), (None, 2), (("current wi-fi network:",), 2), (None, 2), (("ssid",), 2), (("acct",), 14),
+              (("wifi.network.ssid.",), 2), (("bssid",), 2), (("iserial",), 2), (("serialnumber", "identifyingnumber"), 4),
+              (("'s ", "\u2019s "), 2), (("/volumes/",), 2), (("/open", "/wpa", "/wep", "/sae", "/owe", "/rsn"), 2), (None, 2),
+              (("joining ", "associated to "), 2)]
+assert len(NAME_HINTS) == len(NAMES)
 # "OC: Setting SSN x MLB y SmUUID z ROM w": one line holds all of them
 OPENCORE = re.compile(r"(?m)OC: Setting .*$")
 OPENCORE_PAIR = re.compile(r"\b(?:HW_)?(SSN|MLB|ROM|SmUUID)\s+(\S+)")
@@ -433,9 +450,12 @@ def _airport_json(text: str, tok: Tokens) -> str:
     return "".join(out) + text[pos:] if out else text
 
 
+DNS_SUFFIX = re.compile(r"(?i)DNS Suffix")
+
+
 def _dns_suffixes(text: str, tok: Tokens) -> str:
     """ipconfig: "DNS Suffix Search List. . . : fritz.box" with the next suffixes on lines below, indented"""
-    if "uffix" not in text:
+    if not DNS_SUFFIX.search(text):
         return text
     out, more = [], False
     for line in text.split("\n"):
@@ -513,13 +533,112 @@ def replace_known(text: str, table: dict) -> str:
     return regex.sub(sub, text)
 
 
+TOKEN_HINTS = tuple(k + "-" for k in ("serial", "mlb", "rom", "uuid", "ssid", "mac", "host", "ip", "email", "user"))
+
+
 def reserve(text: str, machine: str, mapping: dict):
     """Note the tokens a log already carries (WTLWireless's report script uses the same names): new ones get higher
     numbers, so MAC-1 never means two things in one set of files. Call it for every file of a set before redact()."""
     used = mapping.setdefault("used", {}).setdefault(machine, {})
-    for m in TOKEN.finditer(text):
+    for m in _finditer(TOKEN, text, TOKEN_HINTS):
         kind = m.group(1).upper()
         used[kind] = max(used.get(kind, 0), int(m.group(2)))
+
+
+_LOW = [None, ""]
+
+
+def _lower(text: str) -> str:
+    """text.lower(), kept for the next rule when the text is still the same"""
+    if _LOW[0] is not text:
+        _LOW[:] = [text, text.lower()]
+    return _LOW[1]
+
+
+# what every match of a shape contains (they begin with a character class and a look-behind, which makes them slow to search for)
+NEEDS_UUID = re.compile(rf"-{HEX}{{4}}-{HEX}{{4}}-")
+NEEDS_MAC = re.compile(rf"[:-]{HEX}{{2}}[:-]{HEX}{{2}}[:-]")
+NEEDS_MAC_SHORT = re.compile(rf":{HEX}{{1,2}}:{HEX}{{1,2}}:")
+NEEDS_IPV6 = re.compile(rf":{HEX}{{0,4}}:")
+NEEDS_IPV4 = re.compile(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}")
+WINDOW_MIN = 20_000       # a shorter text is read whole by every rule
+
+
+def _line_end(text: str, p: int, after: int) -> int:
+    """the end of the line `after` lines below the one that holds p (empty lines do not count)"""
+    e = text.find("\n", p)
+    for _ in range(after):
+        while e >= 0:
+            nxt = text.find("\n", e + 1)
+            blank = not text[e + 1:len(text) if nxt < 0 else nxt].strip()
+            e = nxt
+            if not blank:
+                break
+    return len(text) if e < 0 else e + 1
+
+
+def _windows(text: str, hints, before: int, after: int):
+    """[(start, end)] of the lines (with before/after lines around them) that hold one of the lower-case hint words;
+    None when that is most of the text anyway, or too many to be worth it"""
+    low, spans, cap = _lower(text), [], max(200, len(text) // 400)
+    for h in hints:
+        if not isinstance(h, str):       # a pattern that every match has to contain, quick to look for
+            for m in h.finditer(text):
+                spans.append(m.start())
+                if len(spans) > cap:
+                    return None
+            continue
+        pos = low.find(h)
+        while pos >= 0:
+            spans.append(pos)
+            if len(spans) > cap:
+                return None
+            pos = low.find(h, pos + 1)
+    if not spans:
+        return []
+    out = []
+    for p in sorted(spans):
+        if out and p < out[-1][1]:       # inside the window before
+            e = _line_end(text, p, after)
+            out[-1][1] = max(out[-1][1], e)
+            continue
+        start = p
+        for _ in range(before + 1):      # the start of the line, and before more lines above it
+            start = low.rfind("\n", 0, start)
+            if start < 0:
+                break
+        start = start + 1 if start >= 0 else 0
+        if out:
+            start = max(start, out[-1][1])
+        out.append([start, _line_end(text, p, after)])
+    return out
+
+
+def _apply(regex, repl, text: str, hints=None, after: int = 2):
+    """regex.sub(repl, text), but only on the lines around the words (hints) that a match has to contain: on a big log
+    most rules have nothing to do, and they would still read all of it. Matches never span more than `after` lines."""
+    if not hints or len(text) < WINDOW_MIN:
+        return regex.sub(repl, text)
+    spans = _windows(text, hints, 2, after)
+    if spans is None:
+        return regex.sub(repl, text)
+    out, pos, changed = [], 0, False
+    for start, end in spans:
+        out.append(text[pos:start])
+        old = text[start:end]
+        new = regex.sub(repl, old)
+        changed = changed or new != old
+        out.append(new)
+        pos = end
+    out.append(text[pos:])
+    return "".join(out) if changed else text
+
+
+def _finditer(regex, text: str, hints=None, after: int = 2):
+    """regex.finditer(text), but only around the hint words (see _apply); the matches are those of the whole text"""
+    spans = _windows(text, hints, 2, after) if hints and len(text) >= WINDOW_MIN else None
+    for start, end in spans if spans is not None else [(0, len(text))]:
+        yield from regex.finditer(text, start, end)
 
 
 def redact(text: str, machine: str, mapping: dict):
@@ -528,12 +647,12 @@ def redact(text: str, machine: str, mapping: dict):
     reserve(text, machine, mapping)
     tok = Tokens(mapping, machine)
 
-    def shape(regex, kind, group=0, skip=lambda m: False):
+    def shape(regex, kind, group=0, skip=lambda m: False, hints=None):
         def sub(m):
             v = m.group(group)
             token = None if v.upper() in ALLOW or skip(m) else tok.get(kind, v)
             return m.group(0).replace(v, token) if token else m.group(0)
-        return regex.sub(sub, text)
+        return _apply(regex, sub, text, hints)
 
     def home(m):
         name = m.group(2)
@@ -541,39 +660,45 @@ def redact(text: str, machine: str, mapping: dict):
         return m.group(1) + ("USER" if not TOKEN_SHAPE.match(name) else name)
 
     text = OPENCORE.sub(lambda m: OPENCORE_PAIR.sub(lambda n: _swap(tok, n, [(2, OPENCORE_KIND[n.group(1)])]), m.group(0)), text)
-    for kind, regex in PLISTS:
-        text = regex.sub(lambda m, k=kind: _swap(tok, m, [("q", k)]), text)
-    for kind, regex in FIELDS:
-        text = regex.sub(lambda m, k=kind: _swap(tok, m, [("q", k), ("a", k), ("b", k)]), text)
+    for (kind, regex), hint in zip(PLISTS, PLIST_HINTS):
+        text = _apply(regex, lambda m, k=kind: _swap(tok, m, [("q", k)]), text, hint, 4)
+    for (kind, regex), hint in zip(FIELDS, FIELD_HINTS):
+        text = _apply(regex, lambda m, k=kind: _swap(tok, m, [("q", k), ("a", k), ("b", k)]), text, hint)
     text = _airport_json(text, tok)
     text = _dns_suffixes(text, tok)
-    text = LABEL_RE.sub(lambda m: _label(m, tok), text)
+    text = _apply(LABEL_RE, lambda m: _label(m, tok), text, ("label=",))
     text = SSID_LIST.sub(lambda m: re.sub(r"(?<=[(,])\s*\"([^\"]+)\"", lambda n: n.group(0) if n.group(1).lower() in PUBLIC_VALUES
                                           else _swap(tok, n, [(1, "SSID")]), m.group(0)), text)
     text = _ssid_blocks(text, tok)
-    text = HOME_RE.sub(home, text)
-    text = DASH_HOME_RE.sub(lambda m: m.group(1) + ("USER" if tok.get("USER", m.group(2)) or True else ""), text)
-    for regex, kinds in NAMES:
-        text = regex.sub(lambda m, k=kinds: _swap(tok, m, list(enumerate(k, 1))), text)
-    text = shape(UUID_RE, "UUID", skip=_public_uuid)
-    text = shape(MAC_RE, "MAC")
-    text = shape(MAC_SHORT_RE, "MAC", 1, lambda m: re.fullmatch(r"(?:\d:){5}\d", m.group(1)) is not None)
-    text = shape(LOCAL_HOST_RE, "HOST", 1)
-    text = shape(IPV6_RE, "IP", 1, lambda m: not _is_ipv6(m.group(1)))
-    text = shape(IPV4_PORT_RE, "IP", 1, _not_net_port)
-    text = shape(IPV4_RE, "IP", 1, _public_ip)
-    text = shape(EMAIL_RE, "EMAIL", skip=_public_email)
+    text = _apply(HOME_RE, home, text, ("/users/", "/home/", "users\\"))
+    text = _apply(DASH_HOME_RE, lambda m: m.group(1) + ("USER" if tok.get("USER", m.group(2)) or True else ""), text, ("-users-", "-home-"))
+    for (regex, kinds), (hint, after) in zip(NAMES, NAME_HINTS):
+        text = _apply(regex, lambda m, k=kinds: _swap(tok, m, list(enumerate(k, 1))), text, hint, after)
+    text = shape(UUID_RE, "UUID", skip=_public_uuid, hints=(NEEDS_UUID,))
+    text = shape(MAC_RE, "MAC", hints=(NEEDS_MAC,))
+    text = shape(MAC_SHORT_RE, "MAC", 1, lambda m: re.fullmatch(r"(?:\d:){5}\d", m.group(1)) is not None, hints=(NEEDS_MAC_SHORT,))
+    text = shape(LOCAL_HOST_RE, "HOST", 1, hints=(".local", ".lan", ".localdomain", ".fritz.box", ".home.arpa"))
+    text = shape(IPV6_RE, "IP", 1, lambda m: not _is_ipv6(m.group(1)), hints=(NEEDS_IPV6,))
+    text = shape(IPV4_PORT_RE, "IP", 1, _not_net_port, hints=(NEEDS_IPV4,))
+    text = shape(IPV4_RE, "IP", 1, _public_ip, hints=(NEEDS_IPV4,))
+    text = shape(EMAIL_RE, "EMAIL", skip=_public_email, hints=("@",))
     # second guard: every value this machine ever had, anywhere in the text (also catches a serial printed
     # without its key, the way the OpenCore log redactor does)
     return replace_known(text, tok.m), tok.hits
+
+
+SECRET_HINTS = [("-----begin",), ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"), ("xox", "sk-", "akia", "asia", "aiza"), ("eyj",),
+                ("bearer",), None, ("webhooks/",), ("://",), ("pass", "psk", "pmk", "secret", "api", "token"), ("token",),
+                ("authorization",), ("curl", "wget", "http"), ("login", "machine"), ("<key>",)]
+assert len(SECRET_HINTS) == len(SECRETS)
 
 
 def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
     """Anything that still looks like an identity or a secret. Empty list = safe to publish.
     The test for identities is the redactor itself: with an empty map it must find nothing left to replace."""
     problems = []
-    for regex, what in SECRETS:
-        for m in regex.finditer(text):
+    for (regex, what), hints in zip(SECRETS, SECRET_HINTS):
+        for m in _finditer(regex, text, hints):
             problems.append(f"line {text.count(chr(10), 0, m.start()) + 1}: {what}")
     again, hits = redact(text, machine, {})
     if hits:
