@@ -38,6 +38,9 @@ HIDE = [
     ("user keys", "User: jdoe77 (501)\nUSER=jdoe77\nLOGNAME=jdoe77", ["jdoe77"], ["(501)"]),
     ("sudo line", "Oct 21 10:11:12 localhost sudo:   jdoe77 : TTY=ttys000 ; PWD=/ ; USER=root", ["jdoe77"], ["USER=root"]),
     ("user name of a home path elsewhere", "path /Users/jdoe77/Desktop/EFI\nowner jdoe77 staff", ["jdoe77"], ["/Users/USER/Desktop/EFI", "owner USER-"]),
+    ("home folder with a mark behind it", "see `/Users/jdoe77`) and (C:\\Users\\jdoe77), then /home/jdoe77.\n", ["jdoe77"],
+     ["`/Users/USER`) and (C:\\Users\\USER), then /home/USER.\n"]),
+    ("home folder and a comma", "in /Users/jdoe77, docs/x.md and /home/jdoe77; src/y.c", ["jdoe77"], ["/Users/USER, docs/x.md and /home/USER; src/y.c"]),
     ("home folder with a space", "/Users/Jane Doe/Documents/log.txt and C:\\Users\\Jane Doe\\Desktop", ["Jane", "Doe"], ["Documents/log.txt", "\\Desktop"]),
     ("networksetup", "Current Wi-Fi Network: Doe Family 5G", ["Doe Family"], ["Current Wi-Fi Network: "]),
     ("preferred networks", "Preferred networks on en0:\n\tDoe Family 5G\n\tCafe Doe\nen1: active", ["Doe"], ["Preferred networks on en0:", "en1: active"]),
@@ -158,6 +161,7 @@ KEEP = [
     ("clock times", "12:34:56 11:14:50-11:14:57"),
     ("selector", "associateToWiFiNetwork:password:is8021X:"),
     ("null mac", '"IOMACAddress" = <000000000000>\n00:00:00:00:00:00 ff:ff:ff:ff:ff:ff'),
+    ("a wrapped sentence with 'in' and a folder", "the old plugin was put\nup in /Library/XeGfx/backup-20261024.\nEverything\nis in ~/src and\nstored in /var/log\n"),
     ("generic account names", "/Users/USER/Desktop and the mac user opened Users & Groups"),
     ("addresses in a panic", "0xffffffa0a45e6012 : 0xffffff8001c0a45e"),
     ("a count under the name of a kind", '"replaced": {"MAC": 4, "SSID": 12, "HOST": 3}'),
@@ -310,6 +314,12 @@ def main():
             left = leftovers(out)
             bad += [f"its own output is refused: {left[:2]}"] if left else []
             result("hide", name, bad and bad + [repr(out)])
+    for text, name in (("see `/Users/jdoe77`) or /Users/jdoe77, docs/x and C:\\Users\\jdoe77.", "jdoe77"), ("/Users/Jane Doe/x, /Users/Jane Doe (Work)/y", None)):
+        if want in "learned home names":
+            mapping = {}
+            redact(text, "jane/box", mapping)
+            got = set(mapping["machines"]["jane/box"].get("USER", {}))
+            result("learned", text, [f"{got}"] if got != ({name} if name else {"Jane Doe", "Jane Doe (Work)"}) else [])
     for name, text in KEEP:
         if want in name:
             out, _ = redact(text, "jane/box", {})

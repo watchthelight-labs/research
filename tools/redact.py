@@ -155,12 +155,15 @@ IPV6_RE = re.compile(rf"(?<![\w:])((?:{HEX}{{0,4}}:){{2,7}}(?:(?:{OCTET}\.){{3}}
 # not an image scale suffix of a file name (a 2x icon) and not the user name of a git remote
 EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])(?!git@|noreply@)[A-Za-z0-9._%+-]{1,64}@(?!\d+x\.)(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\."
                       r"(?!(?:png|jpe?g|gif|icns|svg|tiff?|pdf|plist|kext|dylib|swift|cpp|h|c|m)\b)[A-Za-z]{2,}\b")
-# a home folder; with a space in its name only when the path goes on behind it
+# a home folder; with a space in its name only when the path goes on behind it. A comma, a semicolon and a backtick end the name
 HOME_RE = re.compile(r"(/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2})(?!(?:Shared|USER|Public|Default|runner|vagrant|jenkins)\b)"
-                     r"(\w[^/\\\s\"'<>:|#$%]*(?: [^/\\\s\"'<>:|#$%]+){1,2}(?=[/\\])|\w[^/\\\s\"'<>:|#$%]*)")
+                     r"(\w[^/\\\s\"'<>:|#$%`,;]*(?: [^/\\\s\"'<>:|#$%`,;]+){1,2}(?=[/\\])|\w[^/\\\s\"'<>:|#$%`,;]*)")
 # a folder name made from a path with its slashes written as dashes (Claude Code's project folders)
 DASH_HOME_RE = re.compile(r"(?<![\w-])(-(?:Users|home)-)(?!(?:USER|Shared|Public|Default|runner)\b)([A-Za-z0-9_.]+)")
 NAME = r"[A-Za-z][\w.-]*"
+SENTENCE = ("(?i:a|again|all|also|and|are|as|back|be|build|builds|built|copied|copies|copy|directly|down|everything|file|files|folder|found|go|goes|here|"
+            "installed|is|it|its|kept|lies|live|lives|located|log|logs|look|looks|not|now|nothing|one|only|or|out|placed|put|run|runs|saved|see|sits|"
+            "something|still|stored|that|them|there|they|this|up|used|was|were|work|works|writes|written)")
 HOSTNAME = r"[A-Za-z0-9][\w.-]*"
 # (pattern, kinds of its groups)
 NAMES = [
@@ -170,7 +173,8 @@ NAMES = [
     (re.compile(rf"(?m)^({HOSTNAME}):[~/\w][^\s:]* ({NAME})[$#] "), ("HOST", "USER")),
     # fish, zsh themes and powerline put user and host before a folder, sometimes after a box-drawing character, or write "name in folder"
     (re.compile(rf"(?m)^[^\w\n]{{0,6}}({HOSTNAME})@({HOSTNAME}) (?=[~/])"), ("USER", "HOST")),
-    (re.compile(rf"(?m)^({NAME}) in (?=[~/])"), ("USER",)),
+    # (not a wrapped sentence: "up in /Library", "stored in ~/x")
+    (re.compile(rf"(?m)^(?!(?:{SENTENCE}) )({NAME}) in (?=[~/])"), ("USER",)),
     # the machine of a UNC path
     (re.compile(r"(?<![\w\\])\\\\(?!(?i:efi)\\)([A-Za-z0-9][\w.-]*)(?=\\(?!\\))"), ("HOST",)),
     # the service instance of an mDNS name (a name, then a service type and tcp or udp, then local)
@@ -770,9 +774,9 @@ def redact(text: str, machine: str, mapping: dict):
         return _apply(regex, sub, text, hints)
 
     def home(m):
-        name = m.group(2)
+        name = m.group(2).rstrip(".)]}!?*") if m.end() == len(text) or text[m.end()] not in "/\\" else m.group(2)     # a bracket or a full stop behind the path
         tok.get("USER", name)
-        return m.group(1) + ("USER" if not TOKEN_SHAPE.match(name) else name)
+        return m.group(1) + ("USER" if not TOKEN_SHAPE.match(name) else name) + m.group(2)[len(name):]
 
     text = OPENCORE.sub(lambda m: OPENCORE_PAIR.sub(lambda n: _swap(tok, n, [(2, OPENCORE_KIND[n.group(1)])]), m.group(0)), text)
     for (kind, regex), hint in zip(PLISTS, PLIST_HINTS):
