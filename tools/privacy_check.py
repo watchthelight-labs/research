@@ -2,7 +2,7 @@
 # <wtl> project: research | file: tools/privacy_check.py | author: watchthelight </wtl>
 """Gate before every push: nothing identifying may be in the repo.
 
-  python tools/privacy_check.py [--map <private map.json> [--fix]]
+  python tools/privacy_check.py [--map <private map.json> [--fix]] [--wide]
 
 Without --map (as in CI) it runs the redactor over every tracked text file, file names included, and reports what it
 would still replace, plus secret shapes. With the private map it also looks for every original value the map has ever
@@ -18,6 +18,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wide  # noqa: E402
 from redact import VERSION, add_public_users, atomic_write, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +51,31 @@ def check(name: str):
         return [f"{name}: binary file in the repo"]
     machine = "/".join(Path(name).parts[1:3]) if name.startswith("logs/") else "-/-"      # whose folder: its owner's name is public
     return [f"{name}: {p}" for p in leftovers(text, MAPPING, machine)] + [f"{name}: file name: {p}" for p in leftovers(name, MAPPING, machine)]
+
+
+def check_wide(name: str):
+    try:
+        text = read(ROOT / name)
+    except UnicodeDecodeError:
+        return []
+    return [(name, *f) for f in wide.scan(name, text)]
+
+
+def run_wide(names) -> int:
+    """the second opinion (tools/wide.py): groups of findings that nobody has looked at yet; 1 if there are any"""
+    allowed, groups = wide.load_allow(), {}
+    with ProcessPoolExecutor() as pool:
+        for found in pool.map(check_wide, names, chunksize=16):
+            for name, line, pat, value, shown in found:
+                key = (pat, wide.digest(pat, value))
+                if key not in allowed:
+                    groups.setdefault(key, []).append((name, line, shown))
+    for (pat, h), hits in sorted(groups.items(), key=lambda kv: (kv[0][0], -len(kv[1]))):
+        print(f"[{pat}] {h} x{len(hits)} in {len({n for n, _, _ in hits})} file(s)")
+        for name, line, shown in hits[:3]:
+            print(f"    {name}:{line}: {shown}")
+    print(f"wide check: {len(names)} files, {len(groups)} group(s) not looked at yet, {len(wide.load_allow())} allowed")
+    return 1 if groups else 0
 
 
 def _would_change(name: str) -> bool:
@@ -106,6 +132,8 @@ def rescrub(mapping, map_path=None) -> int:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--map")
+    ap.add_argument("--wide", action="store_true", help="also run the broad second check (tools/wide.py); findings are grouped, "
+                    "and what was looked at and is harmless goes into tools/wide-allow.txt as a hash")
     ap.add_argument("--fix", action="store_true", help="re-apply the rules and the full map to every log first (needs --map)")
     a = ap.parse_args()
     if a.fix and not a.map:
@@ -119,7 +147,8 @@ def main():
     for b in bad[:50]:
         print(b)
     print(f"{len(names)} files checked, {len(bad)} problem(s)" + (" (map values checked)" if mapping else ""))
-    sys.exit(1 if bad else 0)
+    wide_bad = run_wide(names) if a.wide else 0
+    sys.exit(1 if bad or wide_bad else 0)
 
 
 if __name__ == "__main__":

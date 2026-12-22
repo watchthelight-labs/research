@@ -21,6 +21,7 @@ import index  # noqa: E402
 import ingest  # noqa: E402
 import privacy_check  # noqa: E402
 import related_watch as watch  # noqa: E402
+import wide  # noqa: E402
 
 CHECKS = []
 
@@ -179,6 +180,69 @@ def test_watch(root):
         watch.GONE.update(saved[5])
 
 
+class InProcess:
+    """a pool that runs in this process, so that the test's ROOT is seen"""
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def map(self, fn, items, chunksize=1):
+        return map(fn, items)
+
+
+def hits(text):
+    return {(pat, val) for _, pat, val, _ in wide.scan("x.txt", text)}
+
+
+def test_wide(root):
+    cases = [
+        ("possessive device", "Jane's MacBook Pro", ("possessive device or volume", "Jane's MacBook Pro")),
+        ("possessive volume path", "/Volumes/Jane's Backup/x", ("possessive volume path", "Jane's Backup")),
+        ("user at host", "jdoe77@box ~ % ls", ("user at host", "jdoe77@box")),
+        ("home folder", "C:\\Users\\jdoe77\\x and /home/jdoe77/y", ("home folder", "jdoe77")),
+        ("dash home folder", "/private/tmp/-Users-jdoe77/x", ("home folder", "jdoe77")),
+        ("address near a name", "bssid=02:aa:00:bb:00:cc", ("address near a name", "02:aa:00:bb:00:cc")),
+        ("address as bytes", '"PEER_MAC_ADDR" = {length = 6, bytes = 0x02aa00bb00cc}', ("address as raw bytes", "02aa00bb00cc")),
+        ("serial key", 'Serial Number: ZX81QRT7', ("value behind a key", "ZX81QRT7")),
+        ("ssid key", '"ssid_name": "DoeNet"', ("value behind a key", "DoeNet")),
+        ("owner key", "owner = jdoe77", ("value behind a key", "jdoe77")),
+        ("e-mail", "write to jdoe77@mail.example.net now", ("e-mail", "jdoe77@mail.example.net")),
+        ("coordinates", "at 51.50735, -0.12776 today", ("coordinates", "51.50735, -0.12776")),
+        ("phone number", "call +1 202 555 0143 now", ("phone number", "+1 202 555 0143")),
+        ("long base64", "<data>\nQWxsIHlvdXIgYmFzZSBhcmUgYmVsb25nIHRvIHVz\n</data>", ("long base64 in data", "QWxsIHlvdXIgYmFzZSBhcmUgYmVsb25nIHRvIHVz")),
+    ]
+    for name, text, want in cases:
+        check(f"wide: {name}", want in hits(text), hits(text))
+    quiet_text = ("SSID: SSID-3\nHostname: HOST-1\nuser: USER-1\nFW 1.2.3.4\nCFBundleShortVersionString = 1.2.3\nmac = 00:00:00:00:00:00\n"
+                  "/Users/Shared/x\nUSER-1@HOST-1 ~ % ls\nmail support@example.org and git@host.example\nconsole user=related-watch\n"
+                  "color 0.000000, 1.000000 and 0.640000, 0.330000\n")
+    check("wide: tokens, placeholders, versions, zero addresses, public names and colour numbers stay quiet", hits(quiet_text) == set(), hits(quiet_text))
+    out = wide.scan("x.txt", "line one\nHostname: Janes-Box and more text\n")
+    check("wide: the line number and a masked excerpt", len(out) == 1 and out[0][0] == 2 and "Janes-Box" not in out[0][3] and "Hostname" in out[0][3], out)
+    check("wide: a digest does not depend on the case of the value", wide.digest("p", "AbC") == wide.digest("p", "abc") != wide.digest("q", "abc"))
+    allow = root / "allow.txt"
+    pat, val = "value behind a key", "Janes-Box"
+    put(allow, f"# comment\n{pat} | {wide.digest(pat, val)} | a host name that is the point of the test\nbad line | nothing\n")
+    check("wide: the allow file is read, comments and bad lines are skipped", wide.load_allow(allow) == {(pat, wide.digest(pat, val))}, wide.load_allow(allow))
+    put(root / "notes.md", "Hostname: Janes-Box\n")
+    old_pool, old_allow = privacy_check.ProcessPoolExecutor, wide.ALLOW_FILE
+    privacy_check.ProcessPoolExecutor = InProcess
+    try:
+        wide.ALLOW_FILE = root / "none.txt"
+        code, out = quiet(privacy_check.run_wide, ["notes.md"])
+        check("wide: a hit nobody looked at fails and is listed with a masked excerpt", code == 1 and "Janes-Box" not in out and "notes.md:1" in out and "1 group" in out, (code, out))
+        wide.load_allow.__defaults__ = (allow,)
+        code, out = quiet(privacy_check.run_wide, ["notes.md"])
+        check("wide: the same hit, once allowed, passes", code == 0 and "0 group" in out and "1 allowed" in out, (code, out))
+    finally:
+        privacy_check.ProcessPoolExecutor, wide.ALLOW_FILE = old_pool, old_allow
+        wide.load_allow.__defaults__ = (old_allow,)
+    code, out = run_main(privacy_check, "--wide", "--fix")
+    check("wide: --fix still needs a map", code == 2 and "--fix needs --map" in out, (code, out))
+
+
 def test_workflow(root):
     steps = [l.strip() for l in (REPO / ".github/workflows/privacy.yml").read_text(encoding="utf-8").splitlines() if l.strip().startswith("- run:")]
     check("every check of the workflow runs the same way (all show their output, or none do)", len(steps) >= 4 and len({"/dev/null" in s for s in steps}) == 1, steps)
@@ -325,7 +389,7 @@ def test_ingest_interrupt(root):
 
 def main():
     test_pages()
-    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps, test_rescrub_interrupt, test_ingest_interrupt, test_workflow):
+    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps, test_rescrub_interrupt, test_ingest_interrupt, test_wide, test_workflow):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve()
             ingest.ROOT = index.ROOT = privacy_check.ROOT = watch.ROOT = root

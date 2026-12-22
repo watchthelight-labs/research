@@ -1,0 +1,40 @@
+# reviewed by hand on 2026-12-22: <pattern> | <sha256 of pattern, newline, lower-cased value> | what it is (never the value)
+e-mail | 1d09ce855deccb6fe4f7f0cc6fa8536daee8577d5a5f034d7539a793b110de9f | a message id of a mailing list or a commit link
+e-mail | f46deb33497f8ea5d80177ca10d7c22769734743859b5538bdbea25b63702de6 | a message id of a mailing list or a commit link
+value behind a key | 01091afcda617601de6eab08290ac4bd1cedeebb497ca88a2a0a3f568b64454b | words of an airportd log line, no address
+value behind a key | 08dc13d9febdccf409a8194e0318ba5f44635840d6e5230dba12d068307d2f58 | words of an airportd log line, no address
+value behind a key | 1be8158900d3e33dbe587b720eca2d43037d6cf9196af8272fd061fd57bcf326 | product or model name of a device
+value behind a key | 29778a7c5c59cc6cc24aa3c13941ea9c5fbfe5db9c4cc9b83c7a595def03b4d5 | name of an operating system or of a boot file
+value behind a key | 4ed6645d5b01465e072d8d7d1eb84158bfb1b1846848d92a5faa1080a529c7ad | words of an airportd log line, no address
+value behind a key | 529023ed54800e1ad6bbf1d19095a5ccc0ed029f9f525b0c48b6fb091f5399b6 | product or model name of a device
+value behind a key | 52e4483f3f2bbe9ae9a5461f5ec86715743265c5cd0cc87e4aa3201b625c83f8 | product or model name of a device
+value behind a key | 5670b6e29a643632706d7424ff94975572734028f833eb4e0fad95c83cd39d2c | product or model name of a device
+value behind a key | 586ad8f64c8ee55900c280736d1a817ed5c047122b9ddc1caabfed69bc28336b | words of a log line or a note, no host name
+value behind a key | 5e0e4206743cd4a7c8ffe59a081856a0d01ea485fd8f7c120cba679a191141c8 | words of a log line or a note
+value behind a key | 660cb9ba36cabc6f4233312f3994721999419bdc2d4cbac6fd398a19310788a3 | source code or a comment of a tool, no value
+value behind a key | 6659c36b9e3731cc739d5a4272cb44e19736695a564a98c6b304ef8858d4e69a | words of a log line or a note
+value behind a key | 6f99c3faa5a0367d876e26ec1326c08fa35015fde75274d5c1caff7275e42200 | product or model name of a device
+value behind a key | 71fd4a0cb28119d55ccd1d48ca21f69a8bec6083b5bee97d4069304e0b50f948 | words of a log line or a note
+value behind a key | 7747c0ab886d62a1d7f2a4ba6457f7da39caecb6cbb94b4bd5eeb59c486bfc75 | source code or a comment of a tool, no value
+value behind a key | 7925ce21d91d90064ff760afe985662fd2659859fbcf513e338e795a2d195f17 | words of an airportd log line, no address
+value behind a key | 87d76c3cb94e4d4f82b81cc183bea120d11ebf8b7378b3ca19e6f13997366d85 | product or model name of a device
+value behind a key | 885284e9c9f2268417f10f2c1055c3a696fbd2da5d03a0589502d010b8b9a58f | product or model name of a device
+value behind a key | 8a3fa6aac1d70440ece121c01e30410b68ff00fceef2edec4bb127d7bc102728 | an Objective-C selector, no user name
+value behind a key | 90fd80f30c410d690fa5ff7eb74a232d63cd84e2dee4d076ce6cae88ea1920bb | product or model name of a device
+value behind a key | 96c9438e14436c778fb8ab8b98c083702f5c48090b25bfc58c3f2e89be984468 | words of a log line or a note
+value behind a key | 97ce2e8bfdf4ae2e23928acc5f3d769fcfc8476662590cdfacfd2244c799da4f | words of a log line or a note, no host name
+value behind a key | a31b774dbb86a2bf1c48879b6e6867d93a55123e2ed139657ced86554ae59793 | product or model name of a device
+value behind a key | a5528363414f4f7d49dc6033bf2d49174fa40d7977053e66da2fafdf5d5780be | product or model name of a device
+value behind a key | a73632f1e332ed966b8609abdbfdf2d7395372a8a9b414828c3864f89291541a | product or model name of a device
+value behind a key | aa6ff1a4855df567264fb40752392dfafb179f76c5099a52865799d7b210e862 | source code or a comment of a tool, no value
+value behind a key | abadc21b3cbd68c709460be58db2713ab92adc8d9c66a4cd018757f6bef47b3b | product or model name of a device
+value behind a key | b3a9943031cf3724917bfa011d8205d10c7f7c94805a0364413b00ab40270dd5 | product or model name of a device
+value behind a key | c1ef90046fede89c556e5926ca090aa7cafbeb2b5194d5e92eeb186e3d0fcfce | product or model name of a device
+value behind a key | c3603e166d0ec006db687b2b12471f8e3924bf9f8b5a1047b3d996fc517428d5 | words of an airportd log line, no address
+value behind a key | c3cf2e2453f589eb9904fa7b304c054402ea9b54ca948ab24594597b660decfe | words of a log line or a note
+value behind a key | c3d8fc24a14558b1226511b2dc0ab3b2558aaa36a1b7ac47ad8fe4fbd2047113 | source code or a comment of a tool, no value
+value behind a key | c733e94b59a1ddc3fea26439046c48a7da6b8292174421e9252d15e6283472e9 | words of a log line or a note
+value behind a key | cf3ea1d5ed1a048e60c76e5d58deb2cc1ac34316e56d21e32ab83a139b2b09f2 | source code or a comment of a tool, no value
+value behind a key | ddcdd90a30b92f07a8d6b0ddd4ca4bd424b307b3853a47fd794fed9f16b65166 | words of an airportd log line, no address
+value behind a key | f2e84a71191913c7a829a705e68724d2ac5d9b4f07b52d2fd17ca77e92cd5548 | words of a log line or a note
+value behind a key | f451940d9fe47e6d8a8539229ff8c7e1785c7b270218a2d4c843a23778d53016 | source code or a comment of a tool, no value
