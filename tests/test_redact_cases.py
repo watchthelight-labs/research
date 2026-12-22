@@ -445,6 +445,32 @@ def main():
         result("allow", "an entry in lower case works the same as one in upper case", bad)
     finally:
         R.ALLOW.difference_update({low_mac, low_uid})
+    # a caller with thousands of public ids (every build id of a release archive) must not make each look-up slower
+    ids = {f"{k:08X}-0000-4000-8000-00000000{k % 65536:04X}" for k in range(1, 4001)}
+
+    def cost(times=20000):
+        best = 9.0
+        for _ in range(3):
+            t0 = time.perf_counter()
+            for _ in range(times):
+                R.is_allowed("AA:BB:CC:DD:EE:01")
+            best = min(best, time.perf_counter() - t0)
+        return best / times
+    few = cost()
+    R.ALLOW.update(ids)
+    try:
+        many = cost()
+        bad = [f"{few * 1e6:.2f} us per look-up with the built-in set, {many * 1e6:.2f} us with {len(ids)} ids more"] if many > few * 4 else []
+    finally:
+        R.ALLOW.difference_update(ids)
+    result("speed", "a look-up in ALLOW does not depend on how many ids a caller added", bad)
+    # a short text against the values of many machines: the search for the value comes first, the rules for it only after a hit
+    table = {"MAC": {f"02:{k >> 8:02X}:{k & 255:02X}:11:22:33": f"MAC-{k}" for k in range(1, 1501)}, "HOST": {f"box-of-{k}x": f"HOST-{k}" for k in range(1, 501)}}
+    t0 = time.perf_counter()
+    for k in range(300):
+        R.known_values(table, f"wifi: join again after a deauth, attempt {k}")
+    took = time.perf_counter() - t0
+    result("speed", "300 short texts against a map of 2000 values", [f"{took:.2f} s, 1 s allowed"] if took > 1 else [])
     link = "7f0e5c1a-2b3d-4e5f-8a9b-0c1d2e3f4a5b"
     old = {"machines": {"jane/box": {"UUID": {link.upper(): "UUID-1"}}}}
     for name, text, public in (

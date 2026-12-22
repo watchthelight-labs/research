@@ -70,12 +70,35 @@ def searchable(kind: str, value: str) -> bool:
 # user name that is public already is never replaced
 PUBLIC_USERS = {"watchthelight", "watchthelight-labs", "related-watch"}
 
+
+class UpperSet(set):
+    """a set of strings that keeps and finds them in upper case, so a look-up costs the same for ten entries and for ten thousand"""
+
+    def __init__(self, items=()):
+        super().__init__(x.upper() for x in items)
+
+    def __contains__(self, x):
+        return super().__contains__(x.upper())
+
+    def add(self, x):
+        super().add(x.upper())
+
+    def discard(self, x):
+        super().discard(x.upper())
+
+    def update(self, *more):
+        super().update(x.upper() for items in more for x in items)
+
+    def difference_update(self, *less):
+        super().difference_update({x.upper() for items in less for x in items})
+
+
 # Public constants that look like identifiers but identify nobody: EFI variable GUIDs OpenCore and Apple
-# use, GPT partition types, all-zero/broadcast values. A set a caller may extend (ALLOW.update({...}), upper case):
+# use, GPT partition types, all-zero/broadcast values. A set a caller may extend (ALLOW.update({...})):
 # a value in it is never replaced by redact(), never taken from a map by known_values() and never reported by leftovers().
-# Case does not matter (is_allowed). The set belongs to the process: workers that privacy_check starts on Windows import this module
-# afresh and do not see what a caller added, so extend it before the program starts a pool only if the pool forks.
-ALLOW = {
+# Case does not matter. The set belongs to the process: workers that privacy_check starts on Windows import this module afresh
+# and do not see what a caller added, so a caller with a pool extends it in every worker.
+ALLOW = UpperSet({
     # EFI / OpenCore / Apple NVRAM GUIDs
     "7C436110-AB2A-4BBB-A880-FE41995C9F82", "4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14",
     "4D1FDA02-38C7-4A6A-9CC6-4BCCA8B38C14", "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
@@ -92,7 +115,7 @@ ALLOW = {
     "426F6F74-0000-11AA-AA11-00306543ECAC", "52637672-7900-11AA-AA11-00306543ECAC",
     "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
     "00:00:00:00:00:00", "FF:FF:FF:FF:FF:FF",
-}
+})
 
 HEX = r"[0-9A-Fa-f]"
 OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
@@ -316,16 +339,9 @@ def _bytes(v: str, n: int):
     return raw if len(raw) == n else None
 
 
-_ALLOWED = [None, frozenset()]
-
-
 def is_allowed(value: str) -> bool:
-    """value is in ALLOW, in any case (the set is rebuilt in upper case when a caller has changed it)"""
-    if not value:
-        return False
-    if _ALLOWED[0] != ALLOW:
-        _ALLOWED[:] = [set(ALLOW), frozenset(a.upper() for a in ALLOW)]
-    return value.upper() in _ALLOWED[1]
+    """value is in ALLOW, in any case"""
+    return bool(value) and value in ALLOW
 
 
 def _normal(kind: str, v: str):
@@ -570,13 +586,13 @@ def known_values(table: dict, text: str):
     low, found = text.lower(), {}
     for kind, values in table.items():
         for value, token in values.items():
-            if is_allowed(value) or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
+            here = [s for s in _spellings(kind, value) if s in low]      # nearly always none: the rules below cost more than the search
+            if not here or is_allowed(value) or PLACEHOLDER.match(value) or TOKEN_SHAPE.match(value) or value.lower() in PUBLIC_VALUES \
                     or (kind == "IP" and value.startswith(DOC_IP)) or not searchable(kind, value):
                 continue
-            for spelling in _spellings(kind, value):
-                if spelling in low:
-                    edge = HEX if kind == "MAC" else "[A-Za-z0-9]" if kind in ("USER", "HOST", "SSID") else None
-                    found.setdefault(spelling, (token, rf"(?<!{edge}){re.escape(spelling)}(?!{edge})" if edge else re.escape(spelling)))
+            edge = HEX if kind == "MAC" else "[A-Za-z0-9]" if kind in ("USER", "HOST", "SSID") else None
+            for s in here:
+                found.setdefault(s, (token, rf"(?<!{edge}){re.escape(s)}(?!{edge})" if edge else re.escape(s)))
     if not found:
         return None, {}
     order = sorted(found, key=len, reverse=True)
