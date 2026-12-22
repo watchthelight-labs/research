@@ -142,6 +142,10 @@ NAMES = [
     (re.compile(r"\b(?:joining|associated to) (.{1,32}?)(?= \(ch \d)"), ("SSID",)),
     # a MAC address that ioreg prints as raw bytes, and the user name airportd logs when it joins a network
     (re.compile(r"(?i)(?<![A-Za-z])mac_?addr[^\n]{0,40}?bytes = 0x([0-9a-f]{12})\b"), ("MAC",)),
+    # a MAC or a network name as raw bytes, under any key ("IOMACAddress", "bssid", "SSID"), and a name in hex in a roaming line
+    (re.compile(r"(?i)\{length = 6, bytes = 0x([0-9a-f]{12})\}"), ("MAC",)),
+    (re.compile(r"(?i)ssid[^\n]{0,20}?\{length = \d+, bytes = 0x((?:[0-9a-f]{2}){1,32})\}"), ("SSIDHEX",)),
+    (re.compile(r"(?i)wifi\.ssid\.((?:[0-9a-f]{2}){1,32})(?![0-9a-f])"), ("SSIDHEX",)),
     (re.compile(rf"(?m)\bAutoJoin: <airport\[\d+\]> user: ({NAME})\b"), ("USER",)),
 ]
 
@@ -193,7 +197,7 @@ NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~
               (None, 2), (None, 2), (("current wi-fi network:",), 2), (None, 2), (("ssid",), 2), (("acct",), 14),
               (("wifi.network.ssid.",), 2), (("bssid",), 2), (("iserial",), 2), (("serialnumber", "identifyingnumber"), 4),
               (("'s ", "\u2019s "), 2), (("/volumes/",), 2), (("/open", "/wpa", "/wep", "/sae", "/owe", "/rsn"), 2), (None, 2),
-              (("joining ", "associated to "), 2), (("bytes = 0x",), 2), (("autojoin:",), 2)]
+              (("joining ", "associated to "), 2), (("bytes = 0x",), 2), (("length = 6",), 2), (("bytes = 0x",), 2), (("wifi.ssid.",), 2), (("autojoin:",), 2)]
 assert len(NAME_HINTS) == len(NAMES)
 # "OC: Setting SSN x MLB y SmUUID z ROM w": one line holds all of them
 OPENCORE = re.compile(r"(?m)OC: Setting .*$")
@@ -317,6 +321,15 @@ def _normal(kind: str, v: str):
     return v
 
 
+def _hex_name(h: str) -> str:
+    """the text that hex digits spell, or the digits when they are not text"""
+    try:
+        text = bytes.fromhex(h).decode("utf-8")
+    except ValueError:
+        return h
+    return text if text.isprintable() else h
+
+
 class Tokens:
     """value -> token for one machine, persisted in the private map."""
 
@@ -329,6 +342,8 @@ class Tokens:
     def get(self, kind: str, value: str):
         """the token for a value, or None when it has to stay as it is"""
         key, tail = value.strip(), ""
+        if kind == "SSIDHEX":      # a network name written as hex digits: the token of the plain name
+            kind, key = "SSID", _hex_name(key)
         if key.upper() in ALLOW:
             return None
         if TOKEN_SHAPE.match(key):     # already one of ours (HOST-1.local): a rescrub must not renumber it

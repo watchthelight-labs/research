@@ -68,7 +68,10 @@ HIDE = [
     ("e-mail", "Contact: jane.doe@example.org.", ["jane.doe"], ["Contact: "]),
     # review 1, finding 5 and 6: keys with other separators, other spellings and other tools' output
     ("bssid in an ioreg dump", '"IO80211BSSID" ssid-5 <504f5e12007f>\n"IO80211BSSID" = <504f5e12007e>\n"BSSID" = "504f5e12007d"', ["504f5e12007"], ["IO80211BSSID"]),
-    ("router mac as raw bytes", '"ROUTER_MAC_ADDR" = {length = 6, bytes = 0x02aa00bb00cc};\n"IOMemory" = {length = 6, bytes = 0x02aa00bb00dd};', ["02aa00bb00cc"], ["02aa00bb00dd"]),
+    ("router mac as raw bytes", '"ROUTER_MAC_ADDR" = {length = 6, bytes = 0x02aa00bb00cc};\n"IOMemory" = {length = 4, bytes = 0x02aa00bb};', ["02aa00bb00cc"], ["02aa00bb"]),
+    ("mac and ssid as raw bytes under any key", '"IOMACAddress" = {length = 6, bytes = 0x02aa00bb00cc}\nbssid = {length = 6, bytes = 0x02aa00bb00cd}\nBSSID: {length = 6, bytes = 0x02aa00bb00ce}\nSSID = {length = 7, bytes = 0x446f65204e6574}',
+     ["02aa00bb00cc", "02aa00bb00cd", "02aa00bb00ce", "446f65204e6574"], ["length = 6, bytes = 0x", "SSID = {length"]),
+    ("ssid in hex behind wifi.ssid.", "Roam profile Single (2) from known network (wifi.ssid.446f65204e6574)\nand (wifi.ssid.446F65204E6574)", ["446f65204e6574", "446F65204E6574"], ["wifi.ssid."]),
     ("user name in an autojoin line", "airportd[220:6fd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: jdoe77\nAutoJoin: <airport[220]> user: root", ["jdoe77"], ["user: root", "AutoJoin: <airport"]),
     ("provisioning udid of apple silicon (8-16 form)", "Provisioning UDID: 00008103-001A2B3C4D5E801E\nbare 00008103-001A2B3C4D5E801F here", ["001A2B3C4D5E801E", "001A2B3C4D5E801F"], ["Provisioning UDID"]),
     ("bssid after a mangled equals sign", '"IO80211BSSID" mac-5 <504f5e12007f>', ["504f5e12007f"], ["IO80211BSSID"]),
@@ -357,6 +360,12 @@ def main():
                 result("window", "gate " + name, [] if a == b and a else [f"windowed {a}, whole {b}"])
     finally:
         R.WINDOW_MIN = 20_000
+    # review 2, N1 and N4: one network, one token, whether its name is plain, in hex or in raw bytes
+    if want in "set hex ssid shares the token":
+        text = 'SSID: Doe Net\nknown network (wifi.ssid.446f65204e6574)\nSSID = {length = 7, bytes = 0x446f65204e6574}\nCurrent Wi-Fi Network: Doe Net\n'
+        out = redact(text, "jane/box", {})[0]
+        tokens = re.findall(r"SSID-\d+", out)
+        result("set", "a network name in hex gets the token of the plain name", [] if len(tokens) == 4 and len(set(tokens)) == 1 else [repr(out)])
     # review 2, N5 and N6: a character that changes length when lower-cased, a key whose hint word was missing
     uid40 = "A1B2C3D4E5F60718293A4B5C6D7E8F9012345678"
     for name, head, body in (("turkish capital i before a network name", "\u0130" * 21000, "Current Wi-Fi Network: Doe Family 5G\n"),

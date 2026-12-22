@@ -42,6 +42,7 @@ PATTERNS = {
     "address near a name": (re.compile(
         rf"(?i)(?:bssid|\bmac\b|mac[ _-]?addr|hw[ _-]?addr|ether|physical address|permanent address|bd_addr)[^\n]{{0,40}}?(?<![0-9a-fx:.-])({H}{{2}}(?:[:.-]?{H}{{2}}){{5}}|{H}{{4}}\.{H}{{4}}\.{H}{{4}})(?![0-9a-f:.-])"), 1),
     "address as raw bytes": (re.compile(rf"(?i)(?:mac|addr|bssid)[^\n]{{0,50}}?bytes = 0x({H}{{12}})\b"), 1),
+    "network name in hex": (re.compile(r"(?i)(?:\.ssid\.|ssid[^\n]{0,30}?bytes = 0x)([0-9a-f]{8,})"), 1),
     "value behind a key": (re.compile(
         rf"(?i){SEPKEY}[\"']?(?:[ \t]*\.)*[ \t]*(?:[:=]|\t)[ \t]*[\"'<\[]?([^\s\"'<>,;\]\[(){{}}]{{3,}})"), 1),
     "e-mail": (re.compile(r"(?<![\w.%+-])([\w.%+-]{1,64}@[\w-]+(?:\.[\w-]+)+)"), 1),

@@ -205,6 +205,8 @@ def test_wide(root):
         ("dash home folder", "/private/tmp/-Users-jdoe77/x", ("home folder", "jdoe77")),
         ("address near a name", "bssid=02:aa:00:bb:00:cc", ("address near a name", "02:aa:00:bb:00:cc")),
         ("address as bytes", '"PEER_MAC_ADDR" = {length = 6, bytes = 0x02aa00bb00cc}', ("address as raw bytes", "02aa00bb00cc")),
+        ("ssid as hex digits", "known network (wifi.ssid.446f65204e6574)", ("network name in hex", "446f65204e6574")),
+        ("ssid as raw bytes", "SSID = {length = 7, bytes = 0x446f65204e6574}", ("network name in hex", "446f65204e6574")),
         ("serial key", 'Serial Number: ZX81QRT7', ("value behind a key", "ZX81QRT7")),
         ("ssid key", '"ssid_name": "DoeNet"', ("value behind a key", "DoeNet")),
         ("owner key", "owner = jdoe77", ("value behind a key", "jdoe77")),
