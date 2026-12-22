@@ -371,13 +371,13 @@ def main():
     # review 2, N3: a map that holds junk (words, numbers, short serials) must not turn ordinary text into tokens
     junk_words = ["legion", "legion-5", "15iax10", "github", "master", "main", "boot", "debug", "kext", "tahoe", "nvram", "acpi", "opencore", "thinkpad",
                   "bios", "efi", "driver", "kernel", "hackintosh", "nvgfx", "xegfx", "wtl", "research", "2026", "2026-12-22", "1401", "5070", "0000", "com", "bash",
-                  "intel", "apple", "wifi", "nvidia", "lenovo", "admin", "test", "jane"]
+                  "intel", "apple", "wifi", "nvidia", "lenovo", "admin", "test", "state"]
     junk_serials = ["HACKINTOSH", "INTEL", "APPLE", "WIFI", "NVIDIA", "LENOVO", "ADMIN", "TEST", "BASH", "AB12C", "ABCDEFG", "ABCDEFGH", "12345678", "2026-12-22", "LEGION"]
     junk = {"machines": {"jane/box": {"USER": {w: f"USER-{i}" for i, w in enumerate(junk_words, 1)}, "HOST": {w: f"HOST-{i}" for i, w in enumerate(junk_words, 1)},
                                       "SSID": {w: f"SSID-{i}" for i, w in enumerate(junk_words, 1)}, "SERIAL": {w: f"SERIAL-{i}" for i, w in enumerate(junk_serials, 1)},
                                       "MLB": {"ABCDEFG": "MLB-1", "ABCDEFGH": "MLB-2"}, "EMAIL": {"admin": "EMAIL-1", "test": "EMAIL-2"}}}}
     archive = ("legion github master main boot debug kext tahoe nvram acpi opencore thinkpad bios efi driver kernel hackintosh nvgfx xegfx wtl research\n"
-               "2026 2026-12-22 1401 5070 0000 com bash intel apple wifi nvidia lenovo admin test jane legion-5 15iax10 HACKINTOSH ABCDEFG ABCDEFGH AB12C 12345678\n"
+               "2026 2026-12-22 1401 5070 0000 com bash intel apple wifi nvidia lenovo admin test state legion-5 15iax10 HACKINTOSH ABCDEFG ABCDEFGH AB12C 12345678\n"
                "see github.com/watchthelight-labs/NvGfx and kexts of Tahoe, the OpenCore EFI driver, boot-args debug=0x100\n")
     if want in "set junk in a map is not searched for":
         table = junk["machines"]["jane/box"]
@@ -391,8 +391,13 @@ def main():
         bad += [] if leftovers("jdoe77\n", junk) or leftovers("C02ZK1ABCD12\n", {"machines": {"jane/box": table}}) else ["the gate passes a real value"]
         del table["USER"]["jdoe77"], table["SERIAL"]["C02ZK1ABCD12"]
         result("set", "junk in a map is not searched for, real values are", bad)
+        short = {"SSID": {"cafe": "SSID-1"}, "HOST": {"tower": "HOST-1"}, "USER": {"jane": "USER-1"}}
+        text = "joined cafe (ch 6) ok\nknown network cafe, channel 6\nssh jane@tower\nmount //jane@tower/share\njane  console\nnetwork \"cafe\" selected\n"
+        out = R.replace_known(text + "decaffeinate towers janes cafeteria\n", short)
+        result("set", "short plain names of the map are found in free text, as whole words",
+               [f"still there: {w}" for w in ("cafe", "tower", "jane") if re.search(rf"\b{w}\b", out)] + ([] if "decaffeinate towers janes cafeteria" in out else ["part of a word was replaced"]))
         for kind, value, want_ok in (("USER", "ab", False), ("USER", "2026", False), ("USER", "1.2.3.4", False), ("USER", "2026-12-22", False), ("USER", "legion", False),
-                                     ("USER", "Legion-5", False), ("HOST", "github", False), ("HOST", "admin", False), ("SSID", "cafe", False), ("SSID", "Cafe5G", True),
+                                     ("USER", "Legion-5", False), ("HOST", "github", False), ("HOST", "admin", False), ("SSID", "cafe", True), ("USER", "jane", True), ("HOST", "tower", True), ("USER", "build", False), ("SSID", "link", False), ("HOST", "state", False), ("SSID", "Cafe5G", True),
                                      ("USER", "jdoe77", True), ("HOST", "Janes-MacBook", True), ("USER", "Hackintosh", False), ("SERIAL", "ABCDEFG", False),
                                      ("SERIAL", "ABCDEFGH", False), ("SERIAL", "C02ZK1AB", True), ("SERIAL", "HACKINTOSH", False), ("MLB", "C02ZK1ABCD", True),
                                      ("MAC", "A4:5E:60:12:34:56", True), ("UUID", "5B1E7C0A-1111-4222-8333-444455556666", True), ("EMAIL", "admin", False),

@@ -49,6 +49,23 @@ PROJECT_WORDS = set("legion github master main boot debug kext kexts tahoe nvram
                     "mtkwlan mtkbt mtkwlannative wtlwireless wtlintelgfx kcabi legioncpupower legion-reboot hackintosh-feature-test wifi-guard "
                     "numpad-arrows gpu-guard watchthelight".split())
 STOP = COMMON_NAMES | PROJECT_WORDS
+# words of four and five letters that stand in the logs of at least three testers' machines: vocabulary, not somebody's name
+LOG_WORDS = set("aacp about accel added addr after agent agpm alcid alive alloc allow alone amfi apfs apply args arrow async audio "
+                "authd auto avrcp back base below blend block bool boost build built bulk busy byte bytes cache call calls card cause "
+                "char check child chip class clear clock cloud cmio code cold conn const copy core cores could count cpus crash ctrl "
+                "data dead depth diag diff dirty disk dock does done down draw drmn dylib eapol edid empty ends enter entry error ether "
+                "event exist exit extra fail fails false fast fault fence ffff file files find fired first flag flags flip flips flush "
+                "force found frame free from front full func gatt ggtt grep group guard half have head heard high holds homed hooks "
+                "hostb https idle igpu image index inet info init input into intr ioctl iokit iommu ioreg issue joins keeps kern keys "
+                "labs lake lane last later layer left lifs like lilu limit line lines link linkd list live load lock logs long look "
+                "looks loop lower mach made mask media menu metal milod minor misc mode model modes most multi names netif never none "
+                "nopn note null nvmtl omen once only open osset other over page pages panel panic part party pass path pcib pcie pcode "
+                "peer phys pipe pitch plane plist plus port post power probe proxy pull qdrop queue range read reads ready real refs "
+                "reply reset rest role runs same scan seen self send share short show side since size skip slow slpc smart space speed "
+                "spin split ssid ssids stage stall start state stats stay step steps still store sudo surf sync tail task tccd team "
+                "text than that there they third this time timed timer title tool tools total trace trans trap tree tries true type "
+                "uart ugcig ugscg uhli uhlwi ultra umci umcs using uuid value vers view vlan vmap void vram wait wake want warn well "
+                "were what when which while whole will wired with work works would write your zero".split())
 
 
 def searchable(kind: str, value: str) -> bool:
@@ -59,7 +76,7 @@ def searchable(kind: str, value: str) -> bool:
         return False
     if all(part in STOP or part.isdigit() for part in re.split(r"[^a-z0-9]+", v) if part):      # "legion-5"
         return False
-    if kind in ("USER", "HOST", "SSID") and re.fullmatch(r"[a-z]+", v) and len(v) < 6:     # one short plain word
+    if kind in ("USER", "HOST", "SSID") and v in LOG_WORDS:
         return False
     if kind in ("SERIAL", "MLB") and not (len(v) >= 8 and re.search(r"\d", v)):
         return False
