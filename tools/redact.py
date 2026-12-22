@@ -130,7 +130,9 @@ NAMES = [
     (re.compile(rf"(?m)^[^\w\n]{{0,6}}({HOSTNAME})@({HOSTNAME}) (?=[~/])"), ("USER", "HOST")),
     (re.compile(rf"(?m)^({NAME}) in (?=[~/])"), ("USER",)),
     # the machine of a UNC path
-    (re.compile(r"(?<![\w\\])\\\\([A-Za-z0-9][\w.-]*)(?=\\(?!\\))"), ("HOST",)),
+    (re.compile(r"(?<![\w\\])\\\\(?!(?i:efi)\\)([A-Za-z0-9][\w.-]*)(?=\\(?!\\))"), ("HOST",)),
+    # the service instance of an mDNS name (a name, then a service type and tcp or udp, then local)
+    (re.compile(r"(?<![\w.-])([A-Za-z0-9][\w-]{1,62})(?=\._[a-z-]+\._(?:tcp|udp)\.local\b)"), ("HOST",)),
     # windows: whoami prints host\user, Get-ComputerInfo prints CsUserName like that
     (re.compile(r"(?m)^(?:[$>#] ?|PS [^>\n]*> ?)?whoami\b[^\n]*\n[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
     (re.compile(r"(?mi)^[ \t]*(?:CsUserName|UserName|Logon ?Name)[ \t.]*:[ \t]*([\w.-]+)\\([\w.-]+)[ \t]*$"), ("HOST", "USER")),
@@ -158,7 +160,7 @@ NAMES = [
     (re.compile(r"(?m)^[ \t]*iSerial[ \t]+\d+[ \t]+(\S+)"), ("SERIAL",)),
     (re.compile(r"(?m)^[ \t]*(?:SerialNumber|IdentifyingNumber)[ \t]*\n(?:[ \t]*-+[ \t]*\n)?[ \t]*(\S+)[ \t]*$"), ("SERIAL",)),
     # a person's device and volume names: a possessive as a heading line, or as a folder under /Volumes
-    (re.compile(r"(?m)^[ \t]+([A-Z][\w-]*['\u2019]s [^:\n]{1,40}):[ \t]*$"), ("HOST",)),
+    (re.compile(r"(?m)^[ \t]+(?!(?i:apple|intel|nvidia|microsoft|lenovo|google|samsung|realtek|qualcomm|amd|broadcom|mediatek|dell|hp|asus|acer|logitech|razer)['\u2019]s )([A-Z][\w-]*['\u2019]s [^:\n]{1,40}):[ \t]*$"), ("HOST",)),
     (re.compile(r"/Volumes/([^/\n\"<>:]{0,30}?\w['\u2019]s(?: [^/\s\"<>:]+){0,3})"), ("HOST",)),
     (re.compile(r"(?:(?<=\")|(?<=; ))([^;\"\n]{1,64}?)(?=/\d{1,3}/-\d{1,3}/(?:open|wpa|wep|sae|owe|rsn))"), ("SSID",)),
     (re.compile(r"(?m)^[> ][* ] (\S.*?)(?= +\d{1,3} +-\d{1,3}  \S)"), ("SSID",)),
@@ -214,7 +216,7 @@ assert len(HINTS) == len(KEYS)
 FIELD_HINTS = HINTS
 PLIST_HINTS = [h for h, (_, _, extra, _) in zip(HINTS, KEYS) if not extra]
 # for NAMES: (the words of which one is in every match, lines to look at after a hit); None: look at everything
-NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~", " in /"), 2), (("\\\\",), 2), (("whoami",), 3),
+NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~", " in /"), 2), (("\\\\",), 2), (("._tcp.local", "._udp.local"), 2), (("whoami",), 3),
               (("username", "logon"), 2), (("darwin kernel version",), 2), (None, 2), (("id=",), 2), (("sudo",), 2),
               (("user", "logname", "login"), 2), (("user name", "username", "account name", "full name", "real name", "realname", "login name"), 2),
               (None, 2), (None, 2), (("current wi-fi network:",), 2), (None, 2), (("ssid",), 2), (("acct",), 14),

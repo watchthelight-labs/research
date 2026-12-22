@@ -115,10 +115,13 @@ HIDE = [
     # finding 18: the one-line form of OpenCore
     ("opencore setting line", "00:121 00:008 OC: Setting SSN C02ZK1ABCD12 MLB C02912345ABCDEFG1 SmUUID 1A2B3C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D ROM a45e60123456",
      ["C02ZK1ABCD12", "C02912345ABCDEFG1", "1A2B3C4D", "a45e60123456"], ["OC: Setting SSN "]),
+    ("mdns service instance", "Janes-MBP._airplay._tcp.local and Janes-MBP._companion-link._tcp.local\nplain _airplay._tcp.local", ["Janes-MBP"], ["._airplay._tcp.local", "plain _airplay._tcp.local"]),
     # finding 16: a folder name with the path's slashes written as dashes
     ("dash encoded home", "/private/tmp/claude-501/-Users-jdoe77-project/tasks/x.output\n", ["jdoe77"], ["/private/tmp/claude-501/-Users-USER-project/tasks"]),
 ]
 KEEP = [
+    ("efi and device paths with two backslashes", "\\\\EFI\\BOOT\\BOOTx64.efi\n\\\\efi\\OC\n\\\\wsl$\\Ubuntu\\home\n\\\\.\\PhysicalDrive0\n\\\\?\\C:\\x\n\\\\localhost\\c$"),
+    ("a vendor heading with a possessive", "    Apple's Bluetooth Stack:\n    Intel's Thunderbolt Controller:\n  NVIDIA's Driver:  \n"),
     ("versions after a word", "FW 1.2.3.4 build\nmacOS 15.6.1.2\nFirmware: 4.19.201.50\ndriver=1.2.3.4\nlibFoo.1.2.3.4.dylib\nOCABC: Matching 1.0.9.4 gcc\nrev 1.2.3.4 release 1.2.3.4 kext 1.2.3.4"),
     ("a version in a plist key", "<key>CFBundleShortVersionString</key><string>1.0.0.2</string>"),
     ("a number with five parts", "1.2.3.4.5\n12.34.56.78.90"),
