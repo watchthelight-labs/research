@@ -169,9 +169,11 @@ KEYS = [
 SEP = r"(?P<k>\")?(?:[ \t]*(?:\.[ \t]*)*[=:][ \t]*|\t)"
 # a value without quotes ends at the line's end, before the next field, or (except in network names) at a bracket or comma
 NEXT = r"\s*$|\s{2,}|\s+[\w.-]{1,24}=|[,;]\s*\"?[\w .-]{1,24}\"?\s*[=:]"
-VALUE = r"(?:\"(?P<q>(?:[^\"\\\n]|\\.)*)\"|<(?P<a>[^>\n]*)>|(?P<b>[^\s\"<>(\[{][^\n]*?)(?=" + NEXT
+VALUE = r"(?:\"(?P<q>(?:[^\"\\\n]|\\.)*)\"|<(?P<a>[^>\n]{0,300})>|(?P<b>[^\s\"<>(\[{][^\n]{0,300}?)(?=" + NEXT
 # an SSID behind a quoted key is quoted too: "SSID": 12 is a count
-FIELDS = [(kind, re.compile("(?m)(?:" + key + ")" + SEP + extra + VALUE + (r")(?(k)(?!)))" if kind == "SSID" else r"|[,;)}\]]| [(]))" if not brackets else r"))")))
+# a quoted SSID key needs a quoted or bracketed value ("SSID": 12 is a count): said before the value, so that the lazy value is not
+# scanned to the end of the line for every key of a long line
+FIELDS = [(kind, re.compile("(?m)(?:" + key + ")" + SEP + extra + (r"(?(k)(?=[\"<]))" if kind == "SSID" else "") + VALUE + (r")(?(k)(?!)))" if kind == "SSID" else r"|[,;)}\]]| [(]))" if not brackets else r"))")))
           for kind, key, extra, brackets in KEYS]
 PLISTS = [(kind, re.compile(rf"<key>[^<\n]*(?:{key})</key>\s*<(?:string|data)>\s*(?P<q>[^<]*?)\s*</")) for kind, key, extra, _ in KEYS if not extra]
 # the lower-case words of which at least one is in the text when the key can match (the text is lower-cased once per run)

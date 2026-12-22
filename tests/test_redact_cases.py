@@ -229,6 +229,41 @@ def slow(limit):
     return found
 
 
+KEY_WORDS = ["serial number", "SerialNumber", "IdentifyingNumber", "SSN", "MLB", "board-id", "ROM", "IOPlatformUUID", "hardware uuid", "UUID",
+             "SSID", "Network Name", "Current Network", "BSSID", "IOMACAddress", "IOEthernetAddress", "bd_addr", "Hostname", "ComputerName",
+             "LocalHostName", "Name", "Product Name", "kUSBProductString", "device_name", "user name", "RealName", "Apple ID", "provisioning_udid"]
+SEPARATORS = [": ", " = ", "=", "\t", "\" = ", "\":", " . . . : "]
+# a value of the wrong type: a number, a bracket, a quote, nothing, a placeholder
+WRONG = ["12,", "5; ", "<", '"', "", "(null) ", "0 ", "{ ", "x=1,", "-1 "]
+
+
+def key_shapes(limit):
+    """a line of 100 KB made of repeats of key + separator + wrong value, for every key and every pattern that reads keys"""
+    found, size = [], 100_000
+    regexes = [(f"FIELDS[{i}]", r) for i, (_, r) in enumerate(R.FIELDS)] + [(f"PLISTS[{i}]", r) for i, (_, r) in enumerate(R.PLISTS)]
+    regexes += [(f"NAMES[{i}]", r) for i, (r, _) in enumerate(R.NAMES)]
+    for n, word in enumerate(KEY_WORDS):
+        for j in range(6):
+            quote = ['"', "", "<key>", "'"][j % 4]
+            unit = quote + word + (quote if quote not in ("<key>", "") else "") + SEPARATORS[(n + j) % len(SEPARATORS)] + WRONG[(n + 3 * j) % len(WRONG)]
+            if quote == "<key>":
+                unit = "<key>" + word + "</key><string>" + WRONG[(n + j) % len(WRONG)]
+            line = (unit * (size // len(unit) + 1))[:size]
+            for name, regex in regexes:
+                t0 = time.time()
+                for _ in regex.finditer(line):
+                    pass
+                if time.time() - t0 > limit:
+                    found.append(f"{name} on {unit!r} repeated: {time.time() - t0:.1f} s")
+            if j % 3:
+                continue
+            t0 = time.time()
+            leftovers(redact(line, "jane/box", {})[0])
+            if time.time() - t0 > 6:
+                found.append(f"redact and gate on {unit!r} repeated: {time.time() - t0:.1f} s")
+    return sorted(set(found))
+
+
 def main():
     want, fails, n = (sys.argv[1] if len(sys.argv) > 1 else ""), [], 0
 
@@ -362,6 +397,10 @@ def main():
     if want in "pattern speed":
         bad = slow(1.5)
         result("speed", "no pattern is slow on 200,000 characters of anything", bad)
+        result("speed", "no key pattern is slow on 100 KB of key, separator and a value of the wrong type", key_shapes(1.0))
+        t0 = time.time()
+        redact('"SSID": 12,' * 9000, "jane/box", {})
+        result("speed", "a line of 100 KB of quoted SSID keys with numbers", [f"{time.time() - t0:.1f} s"] if time.time() - t0 > 1 else [])
         for what, unit in (("blank lines", "\n"), ("dots", "1."), ("hex dashes", "ab-"), ("blank lines with spaces", "\n" + " " * 100)):
             t0 = time.time()
             leftovers(redact(unit * (SIZE // len(unit)), "jane/box", {})[0])
