@@ -69,6 +69,11 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "pandariayu/thinkbook-toolbox"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "chris1111/IOAudioHDA"
     }
    ],
    "title": "Legion audio (VoodooHDA-Legion)"
@@ -451,6 +456,11 @@
      "credited": true,
      "relation": "same-problem",
      "repo": "KSLengYu/LegionECMode-kext"
+    },
+    {
+     "credited": true,
+     "relation": "same-problem",
+     "repo": "KSLengYu/LYLegionHybrid"
     }
    ],
    "title": "Legion 5 15IAX10 OpenCore EFI"
@@ -548,6 +558,11 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "ownback/Ryzentosh-WIRELESS"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-code",
+     "repo": "zzzyy678/mt7927-macos-driver-kit"
     }
    ],
    "title": "MT7925 Bluetooth (WTLWireless Bluetooth part + LegionBtFix)"
@@ -764,6 +779,11 @@
      "credited": false,
      "relation": "same-source",
      "repo": "mt76-osx/mt76-osx"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "angus666888/MacosWifi-AirLink"
     }
    ],
    "title": "MT7925 Wi-Fi driver (WTLWireless core)"
@@ -934,6 +954,11 @@
      "credited": false,
      "relation": "test-tool",
      "repo": "faarisaahmed/airdrop-re"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-code",
+     "repo": "tsuchinaka/real88"
     }
    ],
    "title": "MT7925 native Wi-Fi front end (WTLWireless Wi-Fi menu part)"
@@ -1391,6 +1416,36 @@
      "credited": true,
      "relation": "uses-our-kext",
      "repo": "JeoJay127/RapidEFI-Tool"
+    },
+    {
+     "credited": true,
+     "relation": "fork",
+     "repo": "rodgod-rr/XeGfx-intel-drivers"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "cnkzlyr/ideapad-pro-5i-tahoe"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "change-48/HONOR-MagicBook-Art-14-2025-Hackintosh"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "bangmaple/HP-PROBOOK-4-G1i-HACKINTOSH"
+    },
+    {
+     "credited": false,
+     "relation": "fork",
+     "repo": "pratygotsomerealtaste-create/xegfx-baremetal"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "blackrion/intelxe-mtl"
     }
    ],
    "title": "Intel Xe iGPU driver (XeGfx, NvGfx branch xe)"
