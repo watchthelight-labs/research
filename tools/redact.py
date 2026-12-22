@@ -16,6 +16,7 @@ import base64
 import bisect
 import binascii
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -586,10 +587,28 @@ def load_map(path, new: bool = False):
     return {"version": 1, "machines": {}}
 
 
+def atomic_write(path, text: str):
+    """The old file or the whole new one, never half of it: a temporary file beside it, then os.replace."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def save_map(path, mapping):
     if path:
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_text(json.dumps(mapping, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        atomic_write(path, json.dumps(mapping, indent=1, sort_keys=True) + "\n")
 
 
 def main():

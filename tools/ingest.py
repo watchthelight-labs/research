@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import index  # noqa: E402
-from redact import VERSION as REDACT_VERSION, add_public_users, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
+from redact import VERSION as REDACT_VERSION, add_public_users, atomic_write, decode, leftovers, load_map, redact, reserve, save_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "logs"
@@ -47,10 +47,11 @@ def load_json(p: Path, default):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
 
 
+MAP_PATH = None
+
+
 def save_json(p: Path, data):
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+    atomic_write(p, json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
 
 
 def topic_of(text: str, fallback: str = "log") -> str:
@@ -168,7 +169,9 @@ def write_entry(user, machine, date, source_slug, topic, files, meta, mapping, d
             return None
         for k, v in hits.items():
             hits_all[k] = hits_all.get(k, 0) + v
-        out[free_name(name, {**old, **out})] = text
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        taken = {k: v for k, v in old.items() if v != digest or k in out}      # the same text under the same name: a rerun, not a clash
+        out[name if old.get(name) == digest and name not in out else free_name(name, {**taken, **out})] = text
     if "issue_title" in meta:
         meta["issue_title"] = redact(meta["issue_title"], who, mapping)[0]
     meta = dict(meta, username=user, machine=machine, collected=date, topic=topic,
@@ -177,11 +180,11 @@ def write_entry(user, machine, date, source_slug, topic, files, meta, mapping, d
     if dry:
         print(f"would write {folder.relative_to(ROOT)} ({len(out)} files, replaced {hits_all or 'nothing'})")
         return folder
+    save_map(MAP_PATH, mapping)      # first: the files hold tokens that this map has to explain
     folder.mkdir(parents=True, exist_ok=True)
     for name, text in out.items():
-        with open(folder / name, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-    save_json(folder / "meta.json", meta)
+        atomic_write(folder / name, text)
+    save_json(folder / "meta.json", meta)      # last: a folder without it is not finished, and the next run does it again
     print(f"wrote {folder.relative_to(ROOT)} ({len(out)} files, replaced {hits_all or 'nothing'})")
     return folder
 
@@ -276,6 +279,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("files", nargs="*")
     a = ap.parse_args()
+    global MAP_PATH
+    MAP_PATH = a.map
     mapping = load_map(a.map, a.new_map)
     add_public_users(LOGS)
     ledger = load_json(LEDGER, {})
@@ -283,8 +288,8 @@ def main():
     rc = ingest_issue(a, mapping, ledger, machines) if a.issue else ingest_files(a, mapping, ledger, machines)
     if not a.dry_run:       # also after a refusal: what was written needs its tokens and its ledger entry
         save_map(a.map, mapping)
-        save_json(LEDGER, ledger)
         save_json(MACHINES, machines)
+        save_json(LEDGER, ledger)      # last: an entry in it says that everything for that post is done
         index.build()
     sys.exit(rc)
 

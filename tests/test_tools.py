@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import urllib.error
@@ -177,9 +178,115 @@ def test_maps(root):
     check("only the repo's own tests/ folder is skipped", "logs/jane/tests/2026-11-01-a-log/x.txt" in names and "tests/y.txt" not in names, names)
 
 
+def tree(root):
+    """every file; of the map only what it maps (its "used" counter only says how high the tokens already in the texts go,
+    and it depends on how many passes saw them)"""
+    out = {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+    for name, raw in out.items():
+        if name.endswith("map.json"):
+            out[name] = json.dumps(json.loads(raw)["machines"], sort_keys=True).encode()
+    return out
+
+
+class Stop(BaseException):
+    """what Ctrl-C raises, without stopping the test run itself"""
+
+
+class Interrupt:
+    """os.replace fails at the n-th call (n = 0: never) before it replaces anything; counts the calls"""
+
+    def __init__(self, n=0):
+        self.n, self.calls = n, 0
+
+    def __enter__(self):
+        self.real, os.replace = os.replace, self
+        return self
+
+    def __exit__(self, *exc):
+        os.replace = self.real
+        return exc[0] is Stop
+
+    def __call__(self, src, dst):
+        self.calls += 1
+        if self.calls == self.n:
+            raise Stop()
+        return self.real(src, dst)
+
+
+def rescrub_tree(root):
+    folder = root / "logs/jane/box"
+    for day, text in (("01", "host Janes-Box here\nBSSID 3c:84:6a:aa:bb:cc\n"), ("02", "Hostname: Janes-Box\n\"IOMACAddress\" = <a45e60123456>\nSSID: Doe Net\n"),
+                      ("03", "ether MAC-1\nSSID: Doe Net\nbssid=3c846aaabbcc\n"), ("04", "Hostname: Janes-Box\n\"IOMACAddress\" = <a45e60123457>\n")):
+        (folder / f"2026-11-{day}-a-log").mkdir(parents=True)
+        put(folder / f"2026-11-{day}-a-log/x.txt", text)
+        put(folder / f"2026-11-{day}-a-log/meta.json", json.dumps({"files": {}, "redaction": {"tool": "tools/redact.py v2"}}))
+
+
+def run_rescrub(root):
+    privacy_check.ROOT = root
+    path = root / "map.json"
+    mapping = privacy_check.load_map(path, True)
+    privacy_check.rescrub(mapping, path)
+
+
+def test_rescrub_interrupt(root):
+    base, ref = root / "base", root / "ref"
+    base.mkdir()
+    rescrub_tree(base)
+    shutil.copytree(base, ref)
+    with Interrupt() as counter:
+        run_rescrub(ref)
+    expected, writes = tree(ref), counter.calls
+    bad = []
+    for n in range(1, writes + 1):
+        work = root / f"work{n}"
+        shutil.copytree(base, work)
+        with Interrupt(n):
+            run_rescrub(work)
+        run_rescrub(work)
+        if tree(work) != expected:
+            bad.append((n, sorted(k for k in set(tree(work)) | set(expected) if tree(work).get(k) != expected.get(k))))
+    check(f"rescrub: an interrupted run and a normal one after it give the tree of one run ({writes} places to stop)", writes >= 6 and not bad, bad)
+    leftovers_ = [k for k in expected if k.endswith(".tmp")]
+    check("rescrub: no temporary file stays", not leftovers_, leftovers_)
+    check("rescrub: the map holds what the files need", all(b"HOST-1" in v or b"MAC-" in v for k, v in expected.items() if k.endswith("x.txt")) and b"Janes-Box" not in b"".join(v for k, v in expected.items() if k.endswith("x.txt")))
+
+
+def test_ingest_interrupt(root):
+    def post(n):
+        block = "```\n" + "\n".join(["panic(cpu 0)", f"Darwin Janes-MacBook.local 25.0.0 Darwin Kernel Version 25.0.0 # {n}", "a", "b", "c"]) + "\n```"
+        return {"html_url": f"https://github.com/o/r/issues/7#issuecomment-{n}", "user": {"login": "jane"}, "body": block, "created_at": f"2026-10-2{n}T10:00:00Z"}
+    issue = {"html_url": "https://github.com/o/r/issues/7", "user": {"login": "watchthelight"}, "body": "x", "title": "t", "created_at": "2026-10-20T09:00:00Z"}
+    posts = [post(1), post(2), post(3)]
+    ingest.gh_json = lambda path: posts if path.endswith("/comments") else issue
+
+    def run(work):
+        ingest.ROOT = index.ROOT = work
+        ingest.LOGS, ingest.LEDGER, ingest.MACHINES = work / "logs", work / "logs/ingested.json", work / "machines.json"
+        rc, _ = run_main(ingest, "--map", str(work / "map.json"), "--new-map", "--issue", "https://github.com/o/r/issues/7", "--machine", "box")
+        return rc
+    ref = root / "ref"
+    (ref / "logs").mkdir(parents=True)
+    with Interrupt() as counter:
+        run(ref)
+    expected, writes = tree(ref), counter.calls
+    bad = []
+    for n in range(1, writes + 1):
+        work = root / f"work{n}"
+        (work / "logs").mkdir(parents=True)
+        with Interrupt(n):
+            run(work)
+        run(work)
+        if tree(work) != expected:
+            bad.append((n, sorted(k for k in set(tree(work)) | set(expected) if tree(work).get(k) != expected.get(k))))
+    names = sorted(k for k in expected if k.endswith(".txt"))
+    check(f"ingest: an interrupted run and a normal one after it give the tree of one run ({writes} places to stop)", writes >= 8 and not bad, bad)
+    check("ingest: three posts, three files, no duplicate names", len(names) == 3 and not any("-2.txt" in k for k in names), names)
+
+
 def main():
     test_pages()
-    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps):
+    for test in (test_issue, test_files, test_rescrub, test_watch, test_maps, test_rescrub_interrupt, test_ingest_interrupt):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve()
             ingest.ROOT = index.ROOT = privacy_check.ROOT = watch.ROOT = root

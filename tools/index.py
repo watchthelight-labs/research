@@ -3,7 +3,11 @@
 """Regenerate INDEX.md from logs/*/*/*/meta.json, machines.json and scout/. Run: python tools/index.py"""
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from redact import atomic_write  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,8 +61,7 @@ def build():
     reports = sorted((ROOT / "scout" / "reports").glob("*.md"), reverse=True)
     if reports:
         out += ["", "## Upstream scout reports", ""] + [f"- [{p.stem}](scout/reports/{p.name})" for p in reports[:60]]
-    with open(ROOT / "INDEX.md", "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(out) + "\n")
+    atomic_write(ROOT / "INDEX.md", "\n".join(out) + "\n")
 
 
 if __name__ == "__main__":
