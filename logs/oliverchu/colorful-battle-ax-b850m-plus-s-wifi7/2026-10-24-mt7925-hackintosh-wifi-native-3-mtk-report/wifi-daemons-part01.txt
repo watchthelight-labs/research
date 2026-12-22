@@ -17062,7 +17062,7 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
     "State:/Users/USER"
 )'
 2026-10-24 04:19:30.898 Df airportd[220:6fd] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing 'State:/Users/USER'
-2026-10-24 04:19:30.898 Df airportd[220:6fd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:30.898 Df airportd[220:6fd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:30.898 Df airportd[220:6fd] [com.apple.WiFiManager:] Network List: <airport[220]> readNetworkListFromNVRAM: Data was not found for key
 2026-10-24 04:19:30.898 Df airportd[220:6fd] [com.apple.WiFiManager:] Network List: <airport[220]> readRecoveryNetworksFromNVRAM: could not read network list from NVRAM
 2026-10-24 04:19:30.898 Df airportd[220:6fd] [com.apple.WiFiManager:] Network List: <airport[220]> readNetworkListFromNVRAM: Data was not found for key
@@ -18007,12 +18007,12 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
 )'
 2026-10-24 04:19:32.234 Df airportd[220:6fa] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing 'com.apple.sharing'
 2026-10-24 04:19:32.234 Df airportd[220:6fa] [com.apple.WiFiManager:] AutoJoin: <airport[220]> airportdProcessSystemConfigurationEvent: Auto-unlock not in progress. Resuming auto-join attempt.
-2026-10-24 04:19:32.234 Df airportd[220:6fa] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:32.234 Df airportd[220:6fa] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:32.234 Df airportd[220:6dc] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=7B7BF info=(null))
 2026-10-24 04:19:32.234 Df airportd[220:b5b] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000221014s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=7B7BF err=0 reply=<redacted>
 2026-10-24 04:19:32.234 Df airportd[220:6fa] [com.apple.WiFiManager:] Info: <airport[220]> Un-Freezing AWDL address rotation, as AWDL address is NOT in use
 2026-10-24 04:19:32.234 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> -[CWXPCInterfaceContext setAutoJoinDeferral:reason:]_block_invoke: Auto-join deferral cancelled.
-2026-10-24 04:19:32.234 Df airportd[220:b5b] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:32.234 Df airportd[220:b5b] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:32.234 Df airportd[220:6dc] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=2586D info=(null))
 2026-10-24 04:19:32.235 Df airportd[220:6fa] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processed events, count[  1], @[28.184303], took 0.001010
 2026-10-24 04:19:32.235 Df airportd[220:694] [com.apple.xpc:connection] [0x7fcc17a27e70] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
@@ -18071,7 +18071,7 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
 2026-10-24 04:19:32.240 Df airportd[220:6fa] [com.apple.WiFiManager:] Info: <airport[220]> PRIORITY LOCK REMOVED [client=airportd, type=4, interface=en1, priority=7]
 2026-10-24 04:19:32.240 Df airportd[220:b5c] [com.apple.xpc:connection] [0x7fcc16630aa0] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
 2026-10-24 04:19:32.240 Df airportd[220:694] [com.apple.WiFiManager:] Info: <airport[220]> -[CWEAPOLClient eapolClientControlMode]: failed to retrieve 8021X state (2)
-2026-10-24 04:19:32.240 Df airportd[220:694] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:32.240 Df airportd[220:694] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:32.240 E  wifip2pd[324:b60] [com.apple.wifip2pd:xpc] XPCSession[BID: com.apple.airport.airportd (CBID: <Unknown>):airportd UUID-41] was invalidated
 2026-10-24 04:19:32.240 Df wifip2pd[324:b60] [com.apple.wifip2pd:xpc] XPCSession[BID: com.apple.airport.airportd (CBID: <Unknown>):airportd UUID-41] was destroyed
 2026-10-24 04:19:32.240 Df airportd[220:694] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en1, scanResultsCount=0, inProgress=1)
@@ -18295,7 +18295,7 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
 )'
 2026-10-24 04:19:32.251 Df airportd[220:1042] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing 'com.apple.sharing'
 2026-10-24 04:19:32.251 Df airportd[220:1042] [com.apple.WiFiManager:] AutoJoin: <airport[220]> airportdProcessSystemConfigurationEvent: Auto-unlock not in progress. Resuming auto-join attempt.
-2026-10-24 04:19:32.251 Df airportd[220:1042] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:32.251 Df airportd[220:1042] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:32.251 Df airportd[220:4e9] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=204E3 info=(null))
 2026-10-24 04:19:32.251 I  airportd[220:694] [com.apple.CoreAnalytics:client] Dropping "com.apple.wifi.api-usage" as it isn't used in any transform (not in the config or budgeted?)
 2026-10-24 04:19:32.251 Df airportd[220:694] [com.apple.WiFiManager:] Info: <airport[220]> GET CONFIGURATION request received from pid 479 (sharingd)
@@ -18304,7 +18304,7 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
 2026-10-24 04:19:32.252 Df airportd[220:b5a] [com.apple.WiFiManager:] AutoJoin: <airport[220]> -[CWXPCInterfaceContext setAutoJoinDeferral:reason:]_block_invoke: Auto-join deferral cancelled.
 2026-10-24 04:19:32.252 Df airportd[220:1042] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processed events, count[  1], @[28.201979], took 0.000442
 2026-10-24 04:19:32.252 Df airportd[220:b5a] [com.apple.xpc:connection] [0x7fcc17c149a0] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
-2026-10-24 04:19:32.252 Df airportd[220:4e9] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:32.252 Df airportd[220:4e9] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:32.252 Df airportd[220:1042] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=50159 info=(null))
 2026-10-24 04:19:32.252 Df airportd[220:b5a] [com.apple.xpc:connection] [0x7fcc17c149a0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
 2026-10-24 04:19:32.252 Df airportd[220:694] (IO80211) Apple80211GetWithIOCTL:13739 @[28.202795] ifname['en1'] IOCTL type 1/'APPLE80211_IOC_SSID' ssid-10 -528342013/0xe0822403
@@ -18385,7 +18385,7 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
 2026-10-24 04:19:32.257 Df airportd[220:694] [com.apple.WiFiManager:] Info: <airport[220]> -[CWEAPOLClient eapolClientControlMode]: failed to retrieve 8021X state (2)
 2026-10-24 04:19:32.258 I  airportd[220:b5d] [com.apple.CoreAnalytics:client] Dropping "com.apple.wifi.api-usage" as it isn't used in any transform (not in the config or budgeted?)
 2026-10-24 04:19:32.258 Df airportd[220:b5d] [com.apple.WiFiManager:] Info: <airport[220]> START MONITORING EVENT request (type=131) received from pid 479 (sharingd)
-2026-10-24 04:19:32.258 Df airportd[220:694] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:32.258 Df airportd[220:694] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:32.258 E  wifip2pd[324:761] [com.apple.wifip2pd:xpc] XPCSession[BID: com.apple.airport.airportd (CBID: <Unknown>):airportd UUID-44] was invalidated
 2026-10-24 04:19:32.258 Df wifip2pd[324:761] [com.apple.wifip2pd:xpc] XPCSession[BID: com.apple.airport.airportd (CBID: <Unknown>):airportd UUID-44] was destroyed
 2026-10-24 04:19:32.258 Df airportd[220:694] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en1, scanResultsCount=0, inProgress=1)
@@ -19132,7 +19132,7 @@ Invalidation reason: Connection init failed at lookup with error 3 - No such pro
 )}
 2026-10-24 04:19:33.417 Df airportd[220:b5f] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000182352s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=C0DB0 err=0 reply=<redacted>
 2026-10-24 04:19:33.417 Df airportd[220:b5e] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem wifiAgentAvailable:euid:]: -[CWXPCSubsystem wifiAgentAvailable:euid:] : Triggering hotspot scan due user login
-2026-10-24 04:19:33.417 Df airportd[220:4e9] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.417 Df airportd[220:4e9] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.417 Df WiFiAgent[478:d9c] [com.apple.xpc:connection] [0x7fbf0aa10770] activating connection: mach=true listener=true peer=false name=com.apple.wifi.WiFiAgent
 2026-10-24 04:19:33.417 Df WiFiAgent[478:d9c] [com.apple.WiFiManager:] Info: <WiFiAge[478]> -[CWWiFiAgent activate]: WiFiAgent XPCListener started.
 2026-10-24 04:19:33.417 Df airportd[220:b5e] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=925E0 info=(null))

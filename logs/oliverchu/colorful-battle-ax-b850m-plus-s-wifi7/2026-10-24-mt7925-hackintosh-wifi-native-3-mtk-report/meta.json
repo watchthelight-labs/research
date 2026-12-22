@@ -10,17 +10,17 @@
  "files": {
   "REDACTED.txt": "b82e4533733f53eaf701307da5eca8e84019dba7d6399ed7ce6960b3a07ab630",
   "airport-profile.txt": "e91869a31cd74bc5d4eafbb5bb2537866b85817b6adeae33f05e6392ee5b95a4",
-  "ioreg-MtkWlan.txt": "b40557400a66f1a2ade32deeccd674e5dde6d20bf823abc18c6561d144d097ba",
-  "ioreg-MtkWlanNative.txt": "00a408a8d7104a5a4394a6d57071cf20a3f47d80e054bd9c94ce91002b289df2",
-  "ioreg-MtkWlanNativeIf.txt": "da56f1328ab6f83f6bdaf64ce4fb4a7418e7957fec14a46cacb6f20fd1aa29d3",
+  "ioreg-MtkWlan.txt": "80a067dfaee99d555137d1e7069ee2a78869c9a12722ec53f258f620b09a32c7",
+  "ioreg-MtkWlanNative.txt": "a3ff9b7b21fd42bc2c19e853d4bb0120974ecb3d5add026380f63312b234dbe2",
+  "ioreg-MtkWlanNativeIf.txt": "e5fb6c000ae09c6cc40cfd23447e7f9cd1935e3389a945f300c95b60d04071d8",
   "kernel-log.txt": "7abdc3faeb22942616c9393d5b33b1a25265adcb5af1f54cfd1ee23b939a33fb",
   "kextstat.txt": "fc8d6e3dd053184c706bf4efc27b7e9042b775b06c3ccec023f37a1ddd18fa89",
   "network.txt": "dfd325721f6c69a1decbd206b61a1d23ff965f87ea5867c1eadc990b5acc0526",
   "pci-mediatek.txt": "fd7a8b8c90cedcee0a410e93673a880ea515d0d9ea672e7e01cbbd0cbfc214eb",
   "system.txt": "c217630351909a3098a91493d5e04ca5c3254379e2face954e51ef081084d15a",
   "wifi-daemons-part00.txt": "30c33086a7b32c322ba7e28ec6c2070bc748f5f010bb0107256224fb357e987f",
-  "wifi-daemons-part01.txt": "4b019a9112a0f4bb1644ca6b876d04e71d8a7fde6eab82428aaab98bb0b69b1d",
-  "wifi-daemons-part02.txt": "907e2eec1946cbe44a1fc46253cae1f9774c5f234a520d0a1df5f18597676fed"
+  "wifi-daemons-part01.txt": "b1a1b64c897b5de0b1bc94a17c1b407b47cd8ca96be93a33e9e6451b41244e29",
+  "wifi-daemons-part02.txt": "03a8e5940642f0d8717422e2fe5e1bf4dbc70d4a4dc0c66ab2be1bc5607afd92"
  },
  "issue_title": "Working report for the MT7925 set on a second AM5 desktop board.",
  "kexts": {

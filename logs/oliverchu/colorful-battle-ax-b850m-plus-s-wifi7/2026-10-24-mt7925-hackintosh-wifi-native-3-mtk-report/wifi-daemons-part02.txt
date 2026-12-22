@@ -23,7 +23,7 @@
 2026-10-24 04:19:33.420 Df airportd[220:4e9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Unscheduling auto-join retry (schedule=ac, index=0)
 2026-10-24 04:19:33.420 Df airportd[220:4e9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Will run request (qos=25, request=uuid=63C59, addedAt=2026-10-24 04:19:33.420 +0800, params=trigger=login, mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0
 2026-10-24 04:19:33.420 Df airportd[220:b5f] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=7B23D info=(null))
-2026-10-24 04:19:33.420 Df airportd[220:4e9] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.420 Df airportd[220:4e9] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.420 Df airportd[220:694] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000126016s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=7B23D err=0 reply=<redacted>
 2026-10-24 04:19:33.420 Df airportd[220:b5e] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=49F51 info=(null))
 2026-10-24 04:19:33.420 Df airportd[220:b5f] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET LINK DOWN STATUS] (pid=478 proc=WiFiAgent bundleID=com.apple.wifi.WiFiAgent codesignID=com.apple.wifi.WiFiAgent service=com.apple.private.corewifi.internal-xpc qos=21 intf=(null) uuid=26D3E info=(null))
@@ -47,7 +47,7 @@
 2026-10-24 04:19:33.421 Df airportd[220:b5f] [com.apple.WiFiManager:] [corewifi] END REQ [GET VIRTUAL INTF NAMES] took 0.000117230s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=0D72C err=0 reply=<redacted>
 2026-10-24 04:19:33.422 Df airportd[220:1044] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=1F64A info=(null))
 2026-10-24 04:19:33.422 Df airportd[220:1044] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000141085s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=1F64A err=0 reply=<redacted>
-2026-10-24 04:19:33.422 Df airportd[220:1043] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.422 Df airportd[220:1043] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.422 Df airportd[220:b5f] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SUPP CHANNELS] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=66DF0 info=<redacted>)
 2026-10-24 04:19:33.422 Df airportd[220:b5f] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=en1 uuid=464AF info=(null))
 2026-10-24 04:19:33.422 Df airportd[220:10c0] (IO80211) Apple80211GetWithIOCTL:13739 @[29.372909] ifname['en1'] IOCTL type 1/'APPLE80211_IOC_SSID' ssid-10 -528342013/0xe0822403
@@ -78,8 +78,8 @@
 2026-10-24 04:19:33.423 Df airportd[220:4e9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Auto-join triggered (uuid=B9159, addedAt=(null), params=trigger=auto_instant_hotspot, mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0)
 2026-10-24 04:19:33.423 Df airportd[220:4e9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Queueing block for new auto-join trigger with higher QoS (qos=25, prev=0, trigger=auto_instant_hotspot)
 2026-10-24 04:19:33.423 Df airportd[220:1043] [com.apple.WiFiManager:] Info: <airport[220]> -[CWEAPOLClient eapolClientControlMode]: failed to retrieve 8021X state (2)
-2026-10-24 04:19:33.423 Df airportd[220:1043] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
-2026-10-24 04:19:33.423 Df airportd[220:1043] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.423 Df airportd[220:1043] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
+2026-10-24 04:19:33.423 Df airportd[220:1043] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.424 Df airportd[220:1043] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en1, scanResultsCount=0, inProgress=1)
 2026-10-24 04:19:33.424 Df airportd[220:1043] (IO80211) Apple80211GetWithIOCTL:13739 @[29.374429] ifname['en1'] IOCTL type 9/'APPLE80211_IOC_BSSID' ssid-10 -528342013/0xe0822403
 2026-10-24 04:19:33.424 Df airportd[220:1043] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem queryBSSIDForInterfaceWithName:connection:error:]: Failed to query current BSSID, returned error code -528342013
@@ -378,7 +378,7 @@
 2026-10-24 04:19:33.581 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: filtered: count[  1] keys = { '(
     "State:/Network/Interface/en1/AirPort/BluetoothAudioInUse"
 )' }
-2026-10-24 04:19:33.581 Df airportd[220:10c0] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.581 Df airportd[220:10c0] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.581 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: filtered: count[  1], @[29.531346], took 0.000037
 2026-10-24 04:19:33.581 Df airportd[220:b5e] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing event, count[  1] changedKeys:'(
     "State:/Network/Interface/en1/AirPort/BluetoothAudioInUse"
@@ -611,7 +611,7 @@
 2026-10-24 04:19:33.589 Df airportd[220:b5c] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing 'State:/Network/Interface/en1/AirPort/Busy'
 2026-10-24 04:19:33.589 Df airportd[220:10c0] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=478 proc=WiFiAgent bundleID=com.apple.wifi.WiFiAgent codesignID=com.apple.wifi.WiFiAgent service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=B69D6 info=(null))
 2026-10-24 04:19:33.589 Df airportd[220:b5e] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=F852A info=(null))
-2026-10-24 04:19:33.589 Df airportd[220:10bd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.589 Df airportd[220:10bd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.589 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: count[  1] key@[  0] = 'State:/Network/Interface/en1/AirPort/SmartCCADesenseUSBPresence'
 2026-10-24 04:19:33.589 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: filtered: count[  1] keys = { '(
     "State:/Network/Interface/en1/AirPort/SmartCCADesenseUSBPresence"
@@ -674,7 +674,7 @@
 2026-10-24 04:19:33.590 Df airportd[220:b5b] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing 'State:/Network/Interface/en1/AirPort/BluetoothPagingInProgress '
 2026-10-24 04:19:33.590 Df airportd[220:b5b] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processed events, count[  1], @[29.540705], took 0.000036
 2026-10-24 04:19:33.590 Df airportd[220:6fa] [com.apple.WiFiManager:] SC: <airport[220]> DYNAMIC STORE UPDATE Successful for interface en1, tid[0xb5b]/qTid[0x6fa] @[29.536007], took 0.004771
-2026-10-24 04:19:33.590 Df airportd[220:1042] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:33.590 Df airportd[220:1042] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:33.590 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: count[  1] key@[  0] = 'State:/Network/Interface/en1/AirPort/BluetoothAudioInUse'
 2026-10-24 04:19:33.590 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: filtered: count[  1] keys = { '(
     "State:/Network/Interface/en1/AirPort/BluetoothAudioInUse"
@@ -1487,7 +1487,7 @@
 2026-10-24 04:19:38.225 Df airportd[220:1044] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000136737s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=E93EC err=-528342013 reply=(null)
 2026-10-24 04:19:38.225 Df airportd[220:6fd] [com.apple.xpc:connection] [0x7fcc16135c00] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
 2026-10-24 04:19:38.225 Df airportd[220:6dc] [com.apple.WiFiManager:] Info: <airport[220]> -[CWEAPOLClient eapolClientControlMode]: failed to retrieve 8021X state (2)
-2026-10-24 04:19:38.225 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:38.225 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:38.225 Df airportd[220:6dc] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en1, scanResultsCount=0, inProgress=1)
 2026-10-24 04:19:38.225 Df airportd[220:6dc] (IO80211) Apple80211GetWithIOCTL:13739 @[34.176240] ifname['en1'] IOCTL type 9/'APPLE80211_IOC_BSSID' ssid-10 -528342013/0xe0822403
 2026-10-24 04:19:38.225 Df airportd[220:6dc] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem queryBSSIDForInterfaceWithName:connection:error:]: Failed to query current BSSID, returned error code -528342013
@@ -2272,7 +2272,7 @@
 2026-10-24 04:19:43.453 Df airportd[220:b5d] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000123402s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=955E3 err=-528342013 reply=(null)
 2026-10-24 04:19:43.454 Df airportd[220:6dc] [com.apple.xpc:connection] [0x7fcc16228c30] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
 2026-10-24 04:19:43.454 Df airportd[220:b5c] [com.apple.WiFiManager:] Info: <airport[220]> -[CWEAPOLClient eapolClientControlMode]: failed to retrieve 8021X state (2)
-2026-10-24 04:19:43.454 Df airportd[220:b5c] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:43.454 Df airportd[220:b5c] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:43.454 Df airportd[220:b5c] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en1, scanResultsCount=0, inProgress=1)
 2026-10-24 04:19:43.454 Df airportd[220:b5c] (IO80211) Apple80211GetWithIOCTL:13739 @[39.404631] ifname['en1'] IOCTL type 9/'APPLE80211_IOC_BSSID' ssid-10 -528342013/0xe0822403
 2026-10-24 04:19:43.454 Df airportd[220:b5c] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem queryBSSIDForInterfaceWithName:connection:error:]: Failed to query current BSSID, returned error code -528342013
@@ -3070,7 +3070,7 @@
 2026-10-24 04:19:53.641 Df airportd[220:b5c] (IO80211) Apple80211GetWithIOCTL:13739 @[49.591863] ifname['en1'] IOCTL type 1/'APPLE80211_IOC_SSID' ssid-10 -528342013/0xe0822403
 2026-10-24 04:19:53.641 Df airportd[220:1043] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000126227s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=501F5 err=-528342013 reply=(null)
 2026-10-24 04:19:53.641 Df airportd[220:b5c] [com.apple.xpc:connection] [0x7fcc1791f050] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
-2026-10-24 04:19:53.641 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:53.641 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:53.641 Df airportd[220:b5e] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=56BF1 info=(null))
 2026-10-24 04:19:53.641 Df airportd[220:6fd] (IO80211) Apple80211GetWithIOCTL:13739 @[49.592260] ifname['en1'] IOCTL type 1/'APPLE80211_IOC_SSID' ssid-10 -528342013/0xe0822403
 2026-10-24 04:19:53.641 Df airportd[220:b5c] [com.apple.xpc:connection] [0x7fcc1791f050] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
@@ -3091,7 +3091,7 @@
 2026-10-24 04:19:53.642 Df wifip2pd[324:18cb] [com.apple.wifip2pd:xpc] XPCSession[BID: com.apple.airport.airportd (CBID: <Unknown>):airportd UUID-61] was destroyed
 2026-10-24 04:19:53.642 Df airportd[220:b5c] [com.apple.xpc:connection] [0x7fcc1602f410] activating connection: mach=true listener=false peer=false name=com.apple.wifip2pd
 2026-10-24 04:19:53.642 Df airportd[220:6dc] [com.apple.WiFiManager:] Info: <airport[220]> -[CWEAPOLClient eapolClientControlMode]: failed to retrieve 8021X state (2)
-2026-10-24 04:19:53.642 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:19:53.642 Df airportd[220:6dc] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:19:53.642 Df airportd[220:6dc] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en1, scanResultsCount=0, inProgress=1)
 2026-10-24 04:19:53.642 Df airportd[220:6dc] (IO80211) Apple80211GetWithIOCTL:13739 @[49.592938] ifname['en1'] IOCTL type 9/'APPLE80211_IOC_BSSID' ssid-10 -528342013/0xe0822403
 2026-10-24 04:19:53.642 Df airportd[220:6dc] [com.apple.WiFiManager:] Info: <airport[220]> -[CWXPCSubsystem queryBSSIDForInterfaceWithName:connection:error:]: Failed to query current BSSID, returned error code -528342013
@@ -4902,7 +4902,7 @@ ssid-9 04:20:00.574 E  airportd[220:10be] [com.apple.WiFiManager:] [corewifi] EN
 2026-10-24 04:20:00.579 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] END REQ [GET SUPP CHANNELS] took 0.000198503s (pid=478 proc=WiFiAgent bundleID=com.apple.wifi.WiFiAgent codesignID=com.apple.wifi.WiFiAgent service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=27228 err=0 reply=<redacted>
 2026-10-24 04:20:00.579 Df airportd[220:1944] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET AUTH TYPE] (pid=458 proc=rapportd bundleID=com.apple.rapportd codesignID=com.apple.rapportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=C8A19 info=(null))
 2026-10-24 04:20:00.579 Df airportd[220:1941] (WiFiPolicy) +[WiFiUsageLQMWindowAnalysis initialize]: <private>
-2026-10-24 04:20:00.579 Df airportd[220:18cd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:20:00.579 Df airportd[220:18cd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:20:00.579 Df airportd[220:18d1] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET CHANNEL] (pid=479 proc=sharingd bundleID=com.apple.sharingd codesignID=com.apple.sharingd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=FA6F9 info=(null))
 2026-10-24 04:20:00.579 Df airportd[220:1941] (WiFiPolicy) -[WiFiUsageLQMWindowAnalysis initWithRollingWindow:andReason:andContext:andTimestamp:onQueue:] - Won't Create Analysis (downsampling) for reason Join
 2026-10-24 04:20:00.579 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] END REQ [GET AUTH TYPE] took 0.000151064s (pid=458 proc=rapportd bundleID=com.apple.rapportd codesignID=com.apple.rapportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=C8A19 err=0 reply=<redacted>
@@ -6829,7 +6829,7 @@ ssid-9 04:20:06.153 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[2
 2026-10-24 04:20:06.153 Df airportd[220:b5c] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET CURR KNOWN NETWORK] (pid=163 proc=AirPlayXPCHelper bundleID=com.apple.AirPlayXPCHelper codesignID=com.apple.AirPlayXPCHelper service=com.apple.private.corewifi-xpc qos=21 intf=(null) uuid=442F1 info=(null))
 2026-10-24 04:20:06.153 Df airportd[220:194b] [com.apple.WiFiManager:] SC: <airport[220]> DYNAMIC STORE UPDATE Successful for interface en1, tid[0x6fd]/qTid[0x194b] @[62.098683], took 0.005198
 2026-10-24 04:20:06.153 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: count[  1] key@[  0] = 'State:/Network/Interface/en1/AirPort/BusyUI'
-2026-10-24 04:20:06.153 Df airportd[220:b5e] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:20:06.153 Df airportd[220:b5e] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:20:06.153 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: filtered: count[  1] keys = { '(
     "State:/Network/Interface/en1/AirPort/BusyUI"
 )' }
@@ -6937,7 +6937,7 @@ ssid-9 04:20:06.153 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[2
 2026-10-24 04:20:06.156 Df airportd[220:1942] [com.apple.WiFiManager:] [corewifi] END REQ [GET CAPTIVE PORTAL CREDS] took 0.004806713s (pid=478 proc=WiFiAgent bundleID=com.apple.wifi.WiFiAgent codesignID=com.apple.wifi.WiFiAgent service=com.apple.private.corewifi.user-agent-xpc qos=21 intf=(null) uuid=4BA32 err=-25300 reply=<private>
 2026-10-24 04:20:06.156 Df airportd[220:1942] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=E8013 info=(null))
 2026-10-24 04:20:06.156 Df airportd[220:1a39] [com.apple.WiFiManager:] [corewifi] END REQ [GET PHY MODE] took 0.000124693s (pid=0 proc=airportd bundleID=(null) codesignID=(null) service=com.apple.private.corewifi.internal-xpc qos=25 intf=(null) uuid=2E659 err=0 reply=<redacted>
-2026-10-24 04:20:06.156 Df airportd[220:b5e] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:20:06.156 Df airportd[220:b5e] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:20:06.156 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET CHANNEL] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=B96DE info=(null))
 2026-10-24 04:20:06.156 Df airportd[220:1a3a] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000084889s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=E8013 err=0 reply=<redacted>
 2026-10-24 04:20:06.156 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=2BC6C info=(null))
@@ -7067,7 +7067,7 @@ ssid-9 04:20:06.157 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:20:06.159 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000102682s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=89EC8 err=0 reply=<redacted>
 2026-10-24 04:20:06.159 Df airportd[220:194b] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000171141s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=09557 err=0 reply=<redacted>
 2026-10-24 04:20:06.159 Df airportd[220:194b] [com.apple.WiFiManager:] [corewifi] END REQ [GET OP MODE] took 0.000125576s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=en1 uuid=AF67E err=0 reply=<redacted>
-2026-10-24 04:20:06.159 Df airportd[220:18cf] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:20:06.159 Df airportd[220:18cf] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:20:06.159 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=6BF3F info=(null))
 2026-10-24 04:20:06.159 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET OP MODE] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=en1 uuid=5E7E8 info=(null))
 2026-10-24 04:20:06.159 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=65119 info=(null))
@@ -7661,7 +7661,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
         {length = 4, bytes = 0xc0a81fbd}
     );
     "ROUTER_IP_ADDR" = {length = 4, bytes = 0xc0a81f01};
-    "ROUTER_MAC_ADDR" = {length = 6, bytes = 0x504f3b7a007c};
+    "ROUTER_MAC_ADDR" = {length = 6, bytes = 0xMAC-11};
 })
 2026-10-24 04:20:06.756 Df wifip2pd[324:1946] [com.apple.wifip2pd:interface] Infra association ready
 2026-10-24 04:20:06.756 Df airportd[220:1a3a] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000191258s (pid=105 proc=configd bundleID=(null) codesignID=com.apple.configd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=2072D err=0 reply=<redacted>
@@ -7799,7 +7799,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:20:06.761 Df airportd[220:1a3a] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000127018s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=23BD4 err=0 reply=<redacted>
 2026-10-24 04:20:06.761 Df airportd[220:1941] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=629 proc=networkserviceproxy bundleID=com.apple.networkserviceproxy codesignID=com.apple.networkserviceproxy service=com.apple.private.corewifi-xpc qos=21 intf=(null) uuid=7B123 info=(null))
 2026-10-24 04:20:06.761 Df airportd[220:18d1] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET QUICK PROBE REQUIRED] (pid=105 proc=configd bundleID=(null) codesignID=com.apple.configd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=B29BE info=<redacted>)
-2026-10-24 04:20:06.761 Df airportd[220:1940] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:20:06.761 Df airportd[220:1940] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:20:06.761 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=F86E5 info=(null))
 2026-10-24 04:20:06.761 Df airportd[220:1a38] [com.apple.WiFiManager:] [corewifi] END REQ [GET SSID] took 0.000199644s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=E15E6 err=0 reply=<redacted>
 2026-10-24 04:20:06.761 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=94F02 info=(null))
@@ -7899,7 +7899,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:20:06.765 Df airportd[220:18cd] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET INTF NAMES] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=53161 info=(null))
 2026-10-24 04:20:06.765 Df airportd[220:1043] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000265487s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=(null) uuid=1C14A err=0 reply=<redacted>
 2026-10-24 04:20:06.765 Df airportd[220:1a3a] [com.apple.WiFiManager:] [corewifi] END REQ [GET INTF NAMES] took 0.000128771s (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=(null) uuid=53161 err=0 reply=<redacted>
-2026-10-24 04:20:06.765 Df airportd[220:18d0] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:20:06.765 Df airportd[220:18d0] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:20:06.765 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en1 uuid=086F1 info=(null))
 2026-10-24 04:20:06.765 Df airportd[220:1a3a] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET CURR KNOWN NETWORK] (pid=163 proc=AirPlayXPCHelper bundleID=com.apple.AirPlayXPCHelper codesignID=com.apple.AirPlayXPCHelper service=com.apple.private.corewifi-xpc qos=21 intf=(null) uuid=26F9E info=(null))
 2026-10-24 04:20:06.765 Df airportd[220:1945] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET SSID] (pid=220 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=25 intf=en1 uuid=7405B info=(null))
@@ -14750,7 +14750,7 @@ ssid-9 04:20:06.162 Df airportd[220:18d1] [com.apple.WiFiManager:] SC: <airport[
 2026-10-24 04:22:07.249 Df airportd[220:21e8] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing event, count[  1] changedKeys:'(
     "State:/Network/Interface/en1/AirPort/BluetoothPagingInProgress "
 )'
-2026-10-24 04:22:07.249 Df airportd[220:21e0] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: oliver
+2026-10-24 04:22:07.249 Df airportd[220:21e0] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: USER-1
 2026-10-24 04:22:07.249 Df airportd[220:21e8] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processing 'State:/Network/Interface/en1/AirPort/BluetoothPagingInProgress '
 2026-10-24 04:22:07.249 Df airportd[220:21e8] [com.apple.WiFiManager:] SC: <airport[220]> airportdProcessSystemConfigurationEvent: Processed events, count[  1], @[183.200109], took 0.000013
 2026-10-24 04:22:07.249 Df airportd[220:4a1] [com.apple.WiFiManager:] SC: <airport[220]> _SC_callback: Changed keys: count[  1] key@[  0] = 'State:/Network/Interface/en1/AirPort/WEP40'

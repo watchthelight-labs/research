@@ -1,6 +1,6 @@
-2026-10-18 00:20:03 rollback (no IPv4 lease on en9): /private/tmp/claude-501/-Users-bash-Hackintosh/UUID-343/scratchpad/guard-dry/lastgood -> /tmp/wifi-guard-dry.dk81/EFI/OC
+2026-10-18 00:20:03 rollback (no IPv4 lease on en9): /private/tmp/claude-501/-Users-USER-Hackintosh/UUID-343/scratchpad/guard-dry/lastgood -> /tmp/wifi-guard-dry.dk81/EFI/OC
 2026-10-18 00:28:23 rollback (no default route (lease IP-10)): /Volumes/OCEFI/EFI/OC/wifi-lastgood -> /Volumes/OCEFI/EFI/OC
-2026-10-18 00:35:37 ROLLBACK IMPOSSIBLE: no /private/tmp/claude-501/-Users-bash-Hackintosh/UUID-343/scratchpad/guard-dry/lastgood
+2026-10-18 00:35:37 ROLLBACK IMPOSSIBLE: no /private/tmp/claude-501/-Users-USER-Hackintosh/UUID-343/scratchpad/guard-dry/lastgood
 2026-10-18 00:35:52 rollback (no IPv4 lease on en9): /tmp/claude-501/gd-1404/lastgood -> /tmp/wifi-guard-dry.GcEY/EFI/OC
 2026-10-18 00:36:12 rollback (no IPv4 lease on en9): /tmp/claude-501/gd-1493/lastgood -> /tmp/wifi-guard-dry.fQbT/EFI/OC
 2026-10-18 00:41:58 rollback (no default route (lease IP-12)): /Volumes/OCEFI/EFI/OC/wifi-lastgood -> /Volumes/OCEFI/EFI/OC
