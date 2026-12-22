@@ -85,7 +85,7 @@ IPV4_PORT_RE = re.compile(rf"(?<![\d.])({OCTET}(?:\.{OCTET}){{3}})\.\d{{1,5}}(?=
 # IPv6 candidates; _is_ipv6 then keeps only "::" forms or the full eight groups, so clock times (12:34:56),
 # MAC-like strings and C++ names (add::face) are left alone
 IPV6_RE = re.compile(rf"(?<![\w:])((?:{HEX}{{0,4}}:){{2,7}}(?:(?:{OCTET}\.){{3}}{OCTET}|{HEX}{{0,4}})(?:%\w+)?)(?![\w:.])")
-# not "icon@2x.png" and not the user name of a git remote
+# not an image scale suffix of a file name (a 2x icon) and not the user name of a git remote
 EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])(?!git@|noreply@)[A-Za-z0-9._%+-]{1,64}@(?!\d+x\.)(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\."
                       r"(?!(?:png|jpe?g|gif|icns|svg|tiff?|pdf|plist|kext|dylib|swift|cpp|h|c|m)\b)[A-Za-z]{2,}\b")
 # a home folder; with a space in its name only when the path goes on behind it
@@ -97,11 +97,11 @@ NAME = r"[A-Za-z][\w.-]*"
 HOSTNAME = r"[A-Za-z0-9][\w.-]*"
 # (pattern, kinds of its groups)
 NAMES = [
-    # shell prompts of a pasted line: "user@host ~ % cmd", "user@host:~$ cmd", "[user@host dir]$ cmd", "host:~ user$ cmd"
+    # shell prompts of a pasted line: user, at sign, host, then a folder and a prompt sign; the same in square brackets; or host:folder user$
     (re.compile(rf"(?m)^(?:\([\w.-]+\) )?({HOSTNAME})@({HOSTNAME})(?=(?: \S+ |:\S* ?)[%$#](?: |$))"), ("USER", "HOST")),
     (re.compile(rf"(?m)^\[({HOSTNAME})@({HOSTNAME}) [^\]\n]*\][%$#]"), ("USER", "HOST")),
     (re.compile(rf"(?m)^({HOSTNAME}):[~/\w][^\s:]* ({NAME})[$#] "), ("HOST", "USER")),
-    # fish, zsh themes and powerline put the user and host before a folder: "jdoe@box ~/src> ", "╭─jdoe@box ~/src ‹main›", "jdoe in ~/src"
+    # fish, zsh themes and powerline put user and host before a folder, sometimes after a box-drawing character, or write "name in folder"
     (re.compile(rf"(?m)^[^\w\n]{{0,6}}({HOSTNAME})@({HOSTNAME}) (?=[~/])"), ("USER", "HOST")),
     (re.compile(rf"(?m)^({NAME}) in (?=[~/])"), ("USER",)),
     # the machine of a UNC path
@@ -138,12 +138,15 @@ NAMES = [
     (re.compile(r"(?:(?<=\")|(?<=; ))([^;\"\n]{1,64}?)(?=/\d{1,3}/-\d{1,3}/(?:open|wpa|wep|sae|owe|rsn))"), ("SSID",)),
     (re.compile(r"(?m)^[> ][* ] (\S.*?)(?= +\d{1,3} +-\d{1,3}  \S)"), ("SSID",)),
     (re.compile(r"\b(?:joining|associated to) (.{1,32}?)(?= \(ch \d)"), ("SSID",)),
+    # a MAC address that ioreg prints as raw bytes, and the user name airportd logs when it joins a network
+    (re.compile(r"(?i)(?<![A-Za-z])mac_?addr[^\n]{0,40}?bytes = 0x([0-9a-f]{12})\b"), ("MAC",)),
+    (re.compile(rf"(?m)\bAutoJoin: <airport\[\d+\]> user: ({NAME})\b"), ("USER",)),
 ]
 
 # key names per kind. Values are taken from ioreg ("Key" = "value" / <hex>), JSON, system_profiler ("Key: value"),
 # nvram -p (Key<tab>value), property lists (<key>Key</key><string>value</string>) and OpenCore ("OC: Setting SSN value")
 # (kind, key names, what must follow the separator, a value may hold brackets)
-POSSESSIVE = r"(?=[\"<]?[^\n\"<>]{1,40}?\w['\u2019]s\b)"       # "Jane's MacBook Pro": a person's device
+POSSESSIVE = r"(?=[\"<]?[^\n\"<>]{1,40}?\w['\u2019]s\b)"       # a person's device: a name, 's, then the model
 MIXED = r"(?=[\"<]?[\w-]*\d)(?=[\"<]?[\w-]*[A-Za-z])"           # letters and digits: a serial, not "Serial: 115200"
 VOLUME_ID = rf"(?=[\"<]?(?:{HEX}{{4}}-{HEX}{{4}}|{HEX}{{16}})(?![\w-]))"       # FAT and NTFS volume ids
 KEYS = [
@@ -186,7 +189,7 @@ NAME_HINTS = [(("@",), 2), (("@",), 2), (("$ ", "# "), 2), (("@",), 2), ((" in ~
               (None, 2), (None, 2), (("current wi-fi network:",), 2), (None, 2), (("ssid",), 2), (("acct",), 14),
               (("wifi.network.ssid.",), 2), (("bssid",), 2), (("iserial",), 2), (("serialnumber", "identifyingnumber"), 4),
               (("'s ", "\u2019s "), 2), (("/volumes/",), 2), (("/open", "/wpa", "/wep", "/sae", "/owe", "/rsn"), 2), (None, 2),
-              (("joining ", "associated to "), 2)]
+              (("joining ", "associated to "), 2), (("bytes = 0x",), 2), (("autojoin:",), 2)]
 assert len(NAME_HINTS) == len(NAMES)
 # "OC: Setting SSN x MLB y SmUUID z ROM w": one line holds all of them
 OPENCORE = re.compile(r"(?m)OC: Setting .*$")
@@ -373,8 +376,8 @@ ROLES = set("support info security sales contact help press abuse postmaster web
 
 
 def _public_email(m) -> bool:
-    """a mailbox of a role (support@vendor.example), or a message id in the address of a mailing list archive
-    (https://lore.kernel.org/<list>/2026...@example.org/)"""
+    """a mailbox of a role (support, noreply, security), or a message id in the address of a mailing list archive
+    (a lore.kernel.org link)"""
     if m.group(0).split("@")[0].lower() in ROLES:
         return True
     return m.string[max(0, m.start() - 200):m.start()].split(" ")[-1].count("://") > 0
@@ -475,7 +478,7 @@ COMMON_LABELS = re.compile(r"(?i)(?:EFI|ESP|Macintosh|Windows|Recovery|Preboot|m
 
 
 def _label(m, tok: Tokens) -> str:
-    """a volume label with a space or a possessive in it ("Jane Backup", "Jane's SSD") is a person's; "EFI" is nobody's"""
+    """a volume label with a space or a possessive in it (a first name and a word, or a name with 's) is a person's; "EFI" is nobody's"""
     value = m.group(1) if m.group(1) is not None else m.group(2)
     plain = value.replace("\\040", " ")
     if COMMON_LABELS.match(plain) or not re.search(r" |['\u2019]s\b", plain):

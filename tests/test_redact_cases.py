@@ -68,6 +68,8 @@ HIDE = [
     ("e-mail", "Contact: jane.doe@example.org.", ["jane.doe"], ["Contact: "]),
     # review 1, finding 5 and 6: keys with other separators, other spellings and other tools' output
     ("bssid in an ioreg dump", '"IO80211BSSID" ssid-5 <504f5e12007f>\n"IO80211BSSID" = <504f5e12007e>\n"BSSID" = "504f5e12007d"', ["504f5e12007"], ["IO80211BSSID"]),
+    ("router mac as raw bytes", '"ROUTER_MAC_ADDR" = {length = 6, bytes = 0x02aa00bb00cc};\n"IOMemory" = {length = 6, bytes = 0x02aa00bb00dd};', ["02aa00bb00cc"], ["02aa00bb00dd"]),
+    ("user name in an autojoin line", "airportd[220:6fd] [com.apple.WiFiManager:] AutoJoin: <airport[220]> user: jdoe77\nAutoJoin: <airport[220]> user: root", ["jdoe77"], ["user: root", "AutoJoin: <airport"]),
     ("bssid after a mangled equals sign", '"IO80211BSSID" mac-5 <504f5e12007f>', ["504f5e12007f"], ["IO80211BSSID"]),
     ("json keys with an underscore", '{"local_host_name":"janes-mbp","user_name":"Jane Doe (jdoe77)","machine_name":"MacBook Pro"}',
      ["janes-mbp", "Jane Doe", "jdoe77"], ['"machine_name":"MacBook Pro"']),
