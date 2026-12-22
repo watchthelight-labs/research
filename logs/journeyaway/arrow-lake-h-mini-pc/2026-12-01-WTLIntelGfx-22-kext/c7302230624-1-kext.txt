@@ -1,0 +1,116 @@
+=== xegfx metal test Tue Dec  1 13:31:38 CST 2026 ===
+boot-args: boot-args	debug=0x100 keepsyms=1 agdpmod=pikera -wegnoigpu voodoo-layout-id=21 msgbuf=33554432 -btleadv -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 -itlawdlanybuild
+production boot (-wegnoigpu); skip
+=== xegfx metal test Tue Dec  1 13:32:40 CST 2026 ===
+boot-args: boot-args	-v debug=0x100 keepsyms=1 agdpmod=pikera voodoo-layout-id=21 msgbuf=33554432 -btleadv -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 -itlawdlanybuild -xeintelfbnoedid
+== load XeGfx ==
+XeGfx load exit=0
+  134    0 0xffffff7f97380000 0x3ff4     0x3ff4     org.watchthelight.XeGfxAGDC (0.1.1) UUID-1 <119 7 6 3 1>
+  143    0 0xffffff7f973a9000 0x2ff4     0x2ff4     org.watchthelight.XeGfxIntelFB (0.10) UUID-2 <142 118 19 6 3 1>
+  155    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) UUID-3 <20 19 9 7 6 3 1>
+== load XeGfxAccel ==
+Accel load exit=0
+  134    0 0xffffff7f97380000 0x3ff4     0x3ff4     org.watchthelight.XeGfxAGDC (0.1.1) UUID-1 <119 7 6 3 1>
+  143    0 0xffffff7f973a9000 0x2ff4     0x2ff4     org.watchthelight.XeGfxIntelFB (0.10) UUID-2 <142 118 19 6 3 1>
+  155    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) UUID-3 <20 19 9 7 6 3 1>
+  157    0 0xffffff7f97386000 0x15ff5    0x15ff5    org.watchthelight.XeGfxAccel (0.9) UUID-4 <156 118 94 19 7 6 3 1>
+== stage 1 ==
+debug.xegfx_stage: 0 -> 1
+                        0               1               0               0
+                        0               0               0               0
+
+== stage 2 ==
+debug.xegfx_stage: 1 -> 2
+                        0               1               1               0
+                        0               0               0               0
+
+== stage 3 ==
+debug.xegfx_stage: 2 -> 3
+                        0               1               1               1
+                        0               0               0               0
+
+== stage 4 ==
+debug.xegfx_stage: 3 -> 4
+                        0               1               1               1
+                        1               0               0               0
+
+== stage 5 ==
+debug.xegfx_stage: 4 -> 5
+                        0               1               1               1
+                        1               1               0               0
+
+== stage 6 ==
+debug.xegfx_stage: 5 -> 6
+                        0               1               1               1
+                        1               1               1               0
+
+== stage 7 ==
+debug.xegfx_stage: 6 -> 7
+                        0               1               1               1
+                        1               1               1               1
+
+== metal diagnostics ==
+total 0
+crw-rw----  1 root  44  0x22800400 Dec  1 13:32 card0
+crw-rw-rw-  1 root  44  0x22800080 Dec  1 13:32 renderD128
+== metal probe ==
+Metal devices: 1
+  Intel(R) Graphics (ARL) (NVMTL over Intel(R) Graphics (ARL))  low-power=0 headless=0 removable=0
+default: Intel(R) Graphics (ARL) (NVMTL over Intel(R) Graphics (ARL))
+compute: OK (0 bad of 256)
+metal probe exit=0
+== full log ==
+xegfx: vm: vmap selftest 0
+xegfx: iGPU 8086:7d51 stolen base 0x0 size 0 MiB (unused: i915 reads GGC/LMEMBAR on this IP)
+xegfx: no IOMMU, DMA addresses are physical
+xegfx: newbus root0 state 30 driver root
+xegfx: newbus   pcib0 state 30 driver pcib
+xegfx: newbus     pci0 state 30 driver pci
+xegfx: newbus       hostb0 state 30 driver hostb pci 8086:7d06 class 060000
+xegfx: newbus       vgapci0 state 30 driver vgapci pci 8086:7d51 class 030000
+xegfx: newbus         drmn0 state 10 driver -
+xegfx: newbus       ? state 10 driver - pci 8086:7701 class 060100
+xegfx: devclass root:
+xegfx: devclass pcib:
+xegfx: devclass pci:
+xegfx: devclass hostb:
+xegfx: devclass vgapci:
+xegfx: devclass drmn:
+<6>[drm] Got Intel graphics stolen memory base 0x0, size 0x0
+drmn0: [drm] xegfx: display left alone (compat.linuxkpi.i915_xegfx_no_display)
+drmn0: [drm] Skipping GT1 (Standalone Media GT) - MEI driver not available on FreeBSD
+drmn0: [drm] xegfx: stolen allocator starts at 0x130000, after the boot framebuffer
+drmn0: successfully loaded firmware image 'i915/mtl_guc_70.bin'
+drmn0: [drm] GT0: GuC firmware i915/mtl_guc_70.bin version 70.53.0
+drmn0: [drm] GT0: GUC: submission enabled
+drmn0: [drm] GT0: GUC: SLPC enabled
+drmn0: [drm] GT0: GUC: RC enabled
+<6>[drm] Initialized i915 1.6.0 for drmn0 on minor 0
+XeGfx: ran 57 sysinit_set entries
+xegfx: newbus root0 state 30 driver root
+xegfx: newbus   pcib0 state 30 driver pcib
+xegfx: newbus     pci0 state 30 driver pci
+xegfx: newbus       hostb0 state 30 driver hostb pci 8086:7d06 class 060000
+xegfx: newbus       vgapci0 state 30 driver vgapci pci 8086:7d51 class 030000
+xegfx: newbus         drmn0 state 30 driver drmn
+xegfx: newbus           drm128 state 10 driver -
+xegfx: newbus           drm0 state 10 driver -
+xegfx: newbus       ? state 10 driver - pci 8086:7701 class 060100
+xegfx: devclass root:
+xegfx: devclass pcib:
+xegfx: devclass pci:
+xegfx: devclass hostb:
+xegfx: devclass vgapci: drmn
+xegfx: devclass drmn:
+xegfx: devclass misc:
+xegfx: devclass drm:
+xegfx: ioctl 0xc0186473 (nr 0x73) inst 18 pid 425 -> errno 22
+xegfx: ioctl 0xc0106446 (nr 0x46) inst 18 pid 425 -> errno 19
+xegfx: ioctl 0x80104e42 (nr 0x42) inst 18 pid 425 -> errno 2
+xegfx: ioctl 0xc0106446 (nr 0x46) inst 18 pid 425 -> errno 19
+xegfx: ioctl 0xc0106446 (nr 0x46) inst 18 pid 425 -> errno 19
+
+=== display-hold: staying up for the desktop test (power off manually) ===
+=== xegfx metal test Tue Dec  1 13:36:12 CST 2026 ===
+boot-args: boot-args	debug=0x100 keepsyms=1 agdpmod=pikera -wegnoigpu voodoo-layout-id=21 msgbuf=33554432 -btleadv -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 -itlawdlanybuild
+production boot (-wegnoigpu); skip

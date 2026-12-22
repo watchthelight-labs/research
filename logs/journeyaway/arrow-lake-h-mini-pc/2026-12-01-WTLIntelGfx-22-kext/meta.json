@@ -1,0 +1,23 @@
+{
+ "collected": "2026-12-01",
+ "component": "",
+ "files": {
+  "c7302230624-1-kext.txt": "40289aee02d7e321c5e32d7065a4183fe5a42617f3884c514652d94f864d0068",
+  "c7302230624-2-ioreg.txt": "fab58ca94ec402dbf014e44241769d73c87b1f53af6c819c9cac1ae01ec55578"
+ },
+ "issue_title": "Stage 4 fails on 8086:7D51 (ARL-H MoDT): stolen 0, invalid MTL GGC, forcewake timeout",
+ "kexts": {},
+ "machine": "arrow-lake-h-mini-pc",
+ "macos_build": "25G422",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {
+   "SERIAL": 1,
+   "UUID": 14
+  },
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/22#issuecomment-7302230624",
+ "username": "journeyaway"
+}

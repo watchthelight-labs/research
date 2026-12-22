@@ -1,0 +1,20 @@
+{
+ "collected": "2026-12-20",
+ "component": "",
+ "files": {
+  "issue-1-log.txt": "60aafe73c56cfbfb75ca01bd5a5ef35b36c1e12e876fde8344b303d307e99383",
+  "issue-2-log.txt": "f173e7752153e835bb72ddd63cd9d161ccc1db5b4fe9749d492721a4b5421b9a"
+ },
+ "issue_title": "Hardware report: Core Ultra 5 125H (8086:7D55) drives 2560x1600 @ 90 Hz desktop on ThinkBook 14+ 2024 (21LD), macOS 26.7.3",
+ "kexts": {},
+ "machine": "lenovo-thinkbook-14-plus-2024",
+ "macos_build": "25G342",
+ "opencore": "",
+ "project": "WTLIntelGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLIntelGfx/issues/42",
+ "username": "bayernliga123"
+}

@@ -1,0 +1,26 @@
+xegfx: vm: vmap selftest 0
+xegfx: iGPU 8086:7d55 stolen base 0x0 size 0 MiB (unused: i915 reads GGC/LMEMBAR on this IP)
+xegfx: no IOMMU, DMA addresses are physical
+<6>[drm] Got Intel graphics stolen memory base 0x0, size 0x0
+drmn0: [drm] xegfx: display left alone (compat.linuxkpi.i915_xegfx_no_display)
+drmn0: [drm] xegfx: stolen allocator starts at 0xfa0000, after the boot framebuffer
+drmn0: successfully loaded firmware image 'i915/mtl_guc_70.bin'
+drmn0: successfully loaded firmware image 'i915/mtl_guc_70.bin'
+drmn0: successfully loaded firmware image 'i915/mtl_huc_gsc.bin'
+drmn0: successfully loaded firmware image 'i915/mtl_gsc_1.bin'
+drmn0: [drm] GT0: GuC firmware i915/mtl_guc_70.bin version 70.83.0
+drmn0: [drm] GT0: GUC: submission enabled
+drmn0: [drm] GT0: GUC: SLPC enabled
+drmn0: [drm] GT0: GUC: RC enabled
+drmn0: [drm] GT1: can't init GSC proxy due to missing mei component
+drmn0: [drm] GT1: GuC firmware i915/mtl_guc_70.bin version 70.83.0
+drmn0: [drm] GT1: HuC firmware i915/mtl_huc_gsc.bin version 8.5.4
+drmn0: [drm] GT1: HuC: authenticated for clear media
+drmn0: [drm] GT1: GUC: submission enabled
+drmn0: [drm] GT1: GUC: SLPC enabled
+drmn0: [drm] GT1: GUC: RC enabled
+<6>[drm] Initialized i915 1.6.0 for drmn0 on minor 0
+drmn0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
+drmn0: [drm] *ERROR* GT1: HuC: invalid GSC reply length 36 [expected 52]
+drmn0: [drm] *ERROR* GT1: HuC: all workloads authentication failed -92
+drmn0: [drm] *ERROR* GT1: GSC proxy handler failed to init

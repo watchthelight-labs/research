@@ -1,0 +1,7 @@
+xegfx: iGPU 8086:a7a0 stolen base 0x47800000 size 128 MiB
+xegfx: display13 diag: pch_type=8 pch_id=0x5180 asls=0x3ed78018 opregion_vbt=1 vbt_sz=9216 conns=5
+xegfx:   conn DP-1 (id=241 type=10) status=1 modes=37 enc=DDI TC1/PHY TC1 port=3 hpd_pin=9 is_tc=1
+xegfx:   conn HDMI-A-1 (id=280 type=11) status=2 modes=0 enc=DDI A/PHY A port=0 hpd_pin=4 is_tc=0
+xegfx: display_enable: HW cursor 256x256 pinned at GGTT 0x00002000
+xegfx: display_enable: LIT DP-3 3440x1440@60Hz (clock=319890 kHz) pitch=13824 size=33177600 edid=256B native=1
+xegfx: display_enable: LIT HDMI-A-1 3440x1440@60Hz (clock=320770 kHz) pitch=13824 size=33177600 edid=256B native=1

@@ -1,0 +1,19 @@
+{
+ "collected": "2026-12-08",
+ "component": "",
+ "files": {
+  "issue-1-opencore.txt": "2ab8506228471cd110a2d3541a631b53f551c669ebebf43a8df3ac8a1430e3c2"
+ },
+ "issue_title": "[Works] MECHREVO 极光X 2024 (i7-14650HX) + RTX 4060 Laptop (10DE:28A0) + macOS 26.7.2",
+ "kexts": {},
+ "machine": "mechrevo-aurora-x-2024",
+ "macos_build": "25G332",
+ "opencore": "",
+ "project": "WTLNvidiaGfx",
+ "redaction": {
+  "replaced": {},
+  "tool": "tools/redact.py v2"
+ },
+ "source": "https://github.com/watchthelight-labs/WTLNvidiaGfx/issues/20",
+ "username": "shan-889"
+}
