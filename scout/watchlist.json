@@ -167,6 +167,63 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "tro1e/legion-83f5-power-tuning"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "KSLengYu/WTLLegionCpuPower",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "Zephyr-Lyu/WTLLegionCpuPower",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "acidanthera/CpuTscSync",
+     "watch": [
+      "releases",
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "upstream",
+     "repo": "apple-oss-distributions/xnu",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "upstream",
+     "repo": "intel/Intel-Linux-Processor-Microcode-Data-Files",
+     "watch": [
+      "releases"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "minisforum-docs/MS-02-Ultra",
+     "watch": [
+      "issues"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "gadicc/fault-affinity",
+     "watch": [
+      "commits"
+     ]
     }
    ],
    "title": "Arrow Lake CPU power management (LegionCpuPower)"
@@ -253,6 +310,35 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "OMGJL/latitude-5310-voodooi2c-apic-alias"
+    },
+    {
+     "credited": true,
+     "relation": "built-on",
+     "repo": "VoodooI2C/VoodooGPIO"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Ersiter/VoodooGPIO",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Ersiter/VoodooI2C",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "a67676767/lenovo-83dg-sequoia",
+     "watch": [
+      "commits"
+     ]
     }
    ],
    "title": "Arrow Lake I2C touchpad (LegionI2CArrowLake)"
@@ -301,6 +387,15 @@
      "credited": true,
      "relation": "same-problem",
      "repo": "TejasLamba2006/Legion-RGB-macOS"
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "4JX/L5P-Keyboard-RGB",
+     "watch": [
+      "releases",
+      "issues"
+     ]
     }
    ],
    "title": "ITE keyboard fix (LegionITEKbdFix)"
@@ -496,6 +591,43 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "labrouss/S0ixStandby"
+    },
+    {
+     "credited": false,
+     "relation": "upstream",
+     "repo": "acidanthera/bugtracker",
+     "watch": [
+      "issues"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "built-on",
+     "repo": "acidanthera/MacKernelSDK",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "KSLengYu/Legion-Pro-5-macOS-Dynamic-MUX"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "JonathanRamosNascimento/lenovo-legion-control",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "LenovoLegionToolkit-Team/LenovoLegionToolkit",
+     "watch": [
+      "releases"
+     ]
     }
    ],
    "title": "Legion 5 15IAX10 OpenCore EFI"
@@ -608,6 +740,46 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "Xinoxi/mt7925-a2dp-fix"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "tarikkemalyanik/BTClockFix"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "laobamac/SimpleMtkBtFw"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "FranciumOS-org/BroadTek"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "hexxyan/BlueToolFixup-FixA2DP",
+     "watch": [
+      "releases",
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Elezorn/BrcmPatchRAM",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "upstream",
+     "repo": "acidanthera/bugtracker",
+     "watch": [
+      "issues"
+     ]
     }
    ],
    "title": "MT7925 Bluetooth (WTLWireless Bluetooth part + LegionBtFix)"
@@ -712,6 +884,7 @@
     },
     {
      "credited": false,
+     "gone": "2026-12-23",
      "relation": "same-problem",
      "repo": "lincyppq/AirportMtkWlan-RZ616"
     },
@@ -844,6 +1017,38 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "VaultBSD/mediatek-mt7925"
+    },
+    {
+     "credited": true,
+     "paths": [
+      "drivers/net/wireless/mediatek/mt76/mt7925",
+      "drivers/net/wireless/mediatek/mt76/mt792x_core.c",
+      "drivers/net/wireless/mediatek/mt76/mt792x_mac.c",
+      "drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c"
+     ],
+     "relation": "upstream",
+     "repo": "torvalds/linux",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "zbowling/linux-wifi",
+     "watch": [
+      "commits",
+      "issues"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "zbowling/mt7925",
+     "watch": [
+      "commits",
+      "issues"
+     ]
     }
    ],
    "title": "MT7925 Wi-Fi driver (WTLWireless core)"
@@ -913,6 +1118,7 @@
     },
     {
      "credited": false,
+     "gone": "2026-12-23",
      "relation": "same-problem",
      "repo": "Dino-VN/SimpleMtkWlan"
     },
@@ -953,6 +1159,7 @@
     },
     {
      "credited": false,
+     "gone": "2026-12-23",
      "relation": "same-problem",
      "repo": "HungLe17/AirBridgeRTL"
     },
@@ -1139,6 +1346,7 @@
     },
     {
      "credited": false,
+     "gone": "2026-12-23",
      "relation": "studied",
      "repo": "MegaMind2566/Lenovo-IdeaPad-S540-15IWL-GTX-OSX86"
     },
@@ -1221,6 +1429,87 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "jtnqr/legion-rtd3"
+    },
+    {
+     "credited": false,
+     "relation": "upstream",
+     "repo": "nullmoth/daisy"
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "yuanjing-hash/nvidia-macos-driver",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "TheDye/nvidia-macos-driver",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "januory/nvidia-macos-driver",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "xnpty/S3-eDP-Wake-Fix",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "xnpty/NVAV1",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "HighDelay/NvStrapsReBar-MacOS",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "Game-5040/gputemp-macos",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "studied",
+     "repo": "Game-5040/nvmtl-perfpack-macos",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "paths": [
+      "tools/m27/kext/NVClean/docs",
+      "tools/m27/drivers"
+     ],
+     "relation": "same-problem",
+     "repo": "summythq/anathema",
+     "watch": [
+      "commits"
+     ]
     }
    ],
    "title": "NVIDIA RTX 50 driver (NvGfx, a NullMoth fork)"
@@ -1394,6 +1683,7 @@
     },
     {
      "credited": false,
+     "gone": "2026-12-23",
      "relation": "same-problem",
      "repo": "kumibrr/oc-tahoe-pavilionplus14-ew0000"
     },
@@ -1434,6 +1724,7 @@
     },
     {
      "credited": true,
+     "gone": "2026-12-23",
      "relation": "uses-our-kext",
      "repo": "change-48/XEGFX-MIGRATE"
     },
@@ -1566,6 +1857,56 @@
      "credited": false,
      "relation": "same-problem",
      "repo": "PureDarwin/PureDarwin"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "bayernliga123/xegfx-thinkbook14plus-mtl-125h"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "KSLengYu/WTLIntelGfx",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": true,
+     "relation": "uses-our-kext",
+     "repo": "samwu07/xegfx-thinkbook14plus-mtl",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "nullmoth/liberator"
+    },
+    {
+     "credited": false,
+     "relation": "uses-our-kext",
+     "repo": "bangmaple/xegfx-anv-patches",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": true,
+     "relation": "studied",
+     "repo": "lems-hardware/lhl-srcu-patch",
+     "watch": [
+      "commits"
+     ]
+    },
+    {
+     "credited": false,
+     "relation": "same-problem",
+     "repo": "Darkside7925/kurono",
+     "watch": [
+      "commits"
+     ]
     }
    ],
    "title": "Intel Xe iGPU driver (XeGfx, NvGfx branch xe)"
