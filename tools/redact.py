@@ -527,15 +527,41 @@ def _public_link(text: str, start: int) -> bool:
     return bool(PUBLIC_LINK.search(text[max(0, start - 260):start]))
 
 
+# Where a UUID is public: (what stands in front of it, what follows, only one that a linker made: version 3).
+# A build has its own (kernel, kext, library, boot.efi). It is needed to find the symbols for a crash, and every machine that runs the
+# build shows the same one. A type is defined by a specification or a program, and is the same everywhere too.
+PUBLIC_UUID = [(re.compile(f"(?:{front})$"), re.compile(behind), linker) for front, behind, linker in (
+    (r"(?i:kernel ?(?:cache|collection)? uuid): *", "", False),
+    (r"\)\[", r"\]", False),                                        # name(1.0)[uuid]: the backtrace of a panic
+    (r"\([\w.]+\) ", " <", False),                                  # kextstat
+    (r"<", r">\s*(?:__TEXT_EXEC\s+)?/", False),                     # the images of a crash report, a spindump, an error of dyld
+    (r"\nUUID: +", r"\r?\nPath:", True),                             # the process that a spindump is about
+    (r"\bShared Cache: +", " slid base", False),
+    (r"", r" \((?:x86_64|arm64)", False),                           # dwarfdump --uuid
+    (r"\bv[\w.]+ \(", r"\) in ", False),                            # kmutil, about a kext that it loads
+    (r"\b(?:opened|image) ", " /", True),                           # a driver's own line about a file that it loaded
+    (r"\"slice_uuid\"\s*:\s*\"", "", False),
+    (r"\[\"", r"\",\s*\d+,\s*\"[A-Z]\"\]", False),                  # the images of a crash report in JSON, short form
+    (r"\"size\"\s*:\s*\d+,\s*\"uuid\"\s*:\s*\"", "", True),         # and long form (lsblk -b --json writes the UUID of a disk like this)
+    (r"\"RecordUuid\"\s*:\s*\"", "", False),                        # the build record that boot.efi prints of itself
+    (r"<- BS\.\w+ ", "", False),                                    # a protocol that boot.efi asks the firmware for
+    (r"\bVen(?:Hw|Msg|Media)\(", "", False),                        # the type of a vendor's node in a device path
+)]
+
+
+def _in_plugin_types(text: str, start: int) -> bool:
+    """start is inside the braces of ioreg's "IOCFPlugInTypes" = {"type of a plug-in"="path of its bundle",...}"""
+    key = text.rfind("\"IOCFPlugInTypes\"", max(0, start - 600), start)
+    return key >= 0 and not re.search(r"[}\n]", text[key:start])
+
+
 def _public_uuid(m) -> bool:
-    """a build's UUID (kernel, kext, library): needed to find its symbols, and the same on every machine;
-    the name of a file in a github.com attachment link"""
-    before, after = m.string[max(0, m.start() - 40):m.start()], m.string[m.end():m.end() + 12]
-    return _public_link(m.string, m.start()) or bool(re.search(r"(?i)kernel ?(?:cache|collection)? uuid: *$", before)
-                or (before.endswith(")[") and after.startswith("]"))
-                or (re.search(r"\([\w.]+\) $", before) and after.startswith(" <"))
-                or (before.endswith("<") and after.startswith("> /"))
-                or re.match(r" \((?:x86_64|arm64)", after))
+    """a UUID that says nothing about a machine (PUBLIC_UUID), or the name of a file in a github.com attachment link"""
+    text, start = m.string, m.start()
+    before, after, linker = text[max(0, start - 80):start], text[m.end():m.end() + 40], text[start + 14:start + 15] == "3"
+    return (_public_link(text, start)
+            or any(front.search(before) and behind.match(after) and (linker or not only) for front, behind, only in PUBLIC_UUID)
+            or (after.startswith("\"=\"") and _in_plugin_types(text, start)))
 
 
 ROLES = set("support info security sales contact help press abuse postmaster webmaster noreply no-reply donotreply feedback privacy "
@@ -700,7 +726,7 @@ def replace_known(text: str, table: dict) -> str:
     starts = [a for a, _ in spans]
 
     def sub(m):
-        if UUID_RE.fullmatch(m.group(0)) and _public_link(text, m.start()):
+        if UUID_RE.fullmatch(m.group(0)) and _public_uuid(m):
             return m.group(0)
         i = bisect.bisect_right(starts, m.start()) - 1
         inside = (i >= 0 and m.start() < spans[i][1]) or (i + 1 < len(spans) and spans[i + 1][0] < m.end())
@@ -890,7 +916,7 @@ def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
     if mapping:   # no known private value may survive anywhere
         for table in mapping.get("machines", {}).values():
             regex, _tokens = known_values(table, text)
-            if regex and any(not (UUID_RE.fullmatch(m.group(0)) and _public_link(text, m.start())) for m in regex.finditer(text)):
+            if regex and any(not (UUID_RE.fullmatch(m.group(0)) and _public_uuid(m)) for m in regex.finditer(text)):
                 problems.append("a value from the private map is still present")
                 break
     return problems

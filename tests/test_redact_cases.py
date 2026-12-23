@@ -86,6 +86,7 @@ HIDE = [
      ["0D8C1E52", "521E8C0D"], ["(131072, UUID-1, 16)", "VenMedia(BE74FCF7-0B7C-49F3-9147-01F4042E6842,UUID-1)/\\System"]),
     ("network card in a device path", "Boot0002* UEFI: PXE PciRoot(0x0)/Pci(0x1f,0x6)/MAC(a45e60123456,0)/IPv4(0.0.0.0,0x0,DHCP)\nether a4:5e:60:12:34:56\nBluetooth(a45e60123457)",
      ["a45e60", "a4:5e"], ["MAC(MAC-1,0)", "ether MAC-1", "Bluetooth(MAC-2)"]),
+    ("a disk of lsblk --json", '{"name":"sda1", "size":536870912, "uuid":"0d8c1e52-117a-4e0b-9c55-6e2b1f6a7788", "mountpoint":"/"}', ["0d8c1e52"], ['"size":536870912, "uuid":"UUID-1"']),
     ("disk signature of a usb stick", "USB(0x10,0x0)/HD(1,MBR,0x40AB7D3C,0x800,0x1000000)", ["40AB7D3C"], ["HD(1,MBR,UUID-1,0x800,0x1000000)"]),
     ("disks by id", "ata-x -> 1\n/dev/disk/by-id/ata-Samsung_SSD_870_EVO_1TB_S6PUNX0R123456A-part2 -> ../../sda2\n/dev/disk/by-id/nvme-WD_PC_SN7100S_SDFPNSJ-1T00-1101_24123A800123_1 -> ../../nvme0n1\n"
      "/dev/disk/by-id/usb-SanDisk_Cruzer_Blade_4C530001140508105205-0:0 -> ../../sdb\nSerial Number: 24123A800123",
@@ -157,9 +158,21 @@ HIDE = [
     ("dash encoded home", "/private/tmp/claude-501/-Users-jdoe77-project/tasks/x.output\n", ["jdoe77"], ["/private/tmp/claude-501/-Users-USER-project/tasks"]),
 ]
 KEEP = [
+    ("images of a crash report in json", '"usedImages" : [\n  {\n    "source" : "P",\n    "arch" : "x86_64",\n    "base" : 4706373632,\n    "size" : 29126656,\n    "uuid" : "6C35F0BA-5F1D-3A44-9B0E-1F2A3B4C5D6E",\n    "path" : "\\/Library\\/GPUBundles\\/NVMTLDriver.bundle"'
+     '\n"binaryImages" : [["87453B1D-A163-31FA-B33B-0FB4BE78E6E8",18446743523956785152,"K"],["EC9908B8-1D2E-3F40-8A1B-2C3D4E5F6071",4406620160,"P"]]\n{"app_version":"600.00","slice_uuid":"D91CBD97-0A1B-3C2D-9E4F-5A6B7C8D9E0F","build_version":""}'),
+    ("images of a spindump", "    0xffffff7f958b4000 - 0xffffff7f96dd1fff  com.nullmoth.NVAccel (2.3.5)   <DFB6C7CE-1A2B-3C4D-8E5F-60718293A4B5>__TEXT_EXEC  /Library/Extensions/NVAccel.kext/Contents/MacOS/NVAccel\n"
+     "    0x7ff800000000 - 0x7ff8000fffff  com.apple.CoreText 877.20.0.1 (877.20.0.1)  <3BE7E4F6-1A2B-3C4D-8E5F-60718293A4B5>  /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"),
+    ("process and shared cache of a spindump", "Process:          WindowServer [201]\nUUID:             C3C0A271-1A2B-3C4D-8E5F-60718293A4B5\nPath:             /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n"
+     "Codesigning ID:   com.apple.WindowServer\nShared Cache:     31374756-1A2B-34E8-A34F-60718293A4B5 slid base address 0x7ff813663000, slide 0x13663000"),
+    ("files that a metal driver loaded", "WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 376 (static class, image-owned) image 5C0E21D4-1A2B-3C4D-8E5F-60718293A4B5 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver\n21:35:29.093 Df mtlprobe[2006:3250] (NVMTLDriver) NVMTL: translate: opened D7C517D1-1A2B-3C4D-8E5F-60718293A4B5 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libtranslator.dylib"),
+    ("kexts that kmutil loads", "flags [0, 1, 4, 8, 9, 14], org.watchthelight.XeGfx v0.0.38 (8F5FFF67-1A2B-3C4D-8E5F-60718293A4B5) in executable kext bundle org.watchthelight.XeGfx"),
     ("a disk without an id", "Pci(0x0,0x0)/NVMe(0x1,00-00-00-00-00-00-00-00)/HD(1,MBR,0x00000000,0x800,0x1000000)\nNVMe(0x1,AA)\neui64   : 0000000000000000\nnguid   : 00000000000000000000000000000000"),
     ("a serial number that every card of a kind has", "Capabilities: [160 v1] Device Serial Number 01-00-00-00-68-4c-e0-00"),
     ("ids that windows makes up", "USB\\VID_048D&PID_C615\\5&2A6B0A2C&0&3\nUSB\\ROOT_HUB30\\4&1A2B3C4D&0&0\nPCI\\VEN_8086&DEV_7D67&SUBSYS_3E3817AA&REV_06\\3&11583659&0&10\nSCSI\\DISK&VEN_NVME&PROD_WD_PC_SN7100S\\4&2F5B1A2C&0&000000"),
+    ("the build record of boot.efi", 'OC: LD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5931","RecordUuid":"D1DE4B66-5BF7-4B53-93C8-522B3ED40637","BuildTime":"2026-08-18T20:06:40-0700"'),
+    ("protocols that boot.efi asks for", "AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP EDB4A040-6D8A-11EC-8FAD-3E22FB93ADCF\nAAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB 59D76AE4-37E3-55A7-B460-EF13D46E6020"),
+    ("types in a device path", "OCDI: Built DMG DP: VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,5E9EB53400000000)"),
+    ("types of plug-ins", '"IOCFPlugInTypes" = {"F4545CE5-BF5B-11D6-A4BB-0003933E3E3E"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","40A57A4E-26A0-11D8-9295-000A958A2C78"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}'),
     ("dns-sd meta queries", "db._dns-sd._udp.local and lb._dns-sd._udp.local and _services._dns-sd._udp.local"),
     ("whoami in a sentence", "run whoami to see your user\nwhoami: command not found\nthen whoami\nanswers"),
     ("efi and device paths with two backslashes", "\\\\EFI\\BOOT\\BOOTx64.efi\n\\\\efi\\OC\n\\\\wsl$\\Ubuntu\\home\n\\\\.\\PhysicalDrive0\n\\\\?\\C:\\x\n\\\\localhost\\c$"),
@@ -257,7 +270,8 @@ SIZE = 200_000
 STRESS = {"blank lines": "\n", "blank lines with spaces": "\n  ", "spaces": " ", "tabs": "\t", "dots": ".", "dashes": "-", "hex digits": "0123456789abcdef",
           "a-": "a-", "0:": "0:", "1.": "1.", "ab:": "ab:", "a.b": "a.b", "quotes": '"', "angle": "<a", "keys": "SSID ", "at": "a@", "slashes": "/a",
           "words": "word ", "curl": "curl -x ", "login": "login a ", "machine": "machine a ", "authorization": "authorization: ", "token": "token=", "equals": "a=", "colon space": ": ", "paths": "/Users/a ", "versions": "1.2.3.4 ", "uuid": "0-", "scan": "a b ",
-          "disks": "by-id/ata-a_", "disk name": "a_1", "usb ids": "USB\\a&b", "eui": "eui: 00 ", "path nodes": "NVMe(0x1,00-", "nvme": "\n/dev/nvme0n1 "}
+          "disks": "by-id/ata-a_", "disk name": "a_1", "usb ids": "USB\\a&b", "eui": "eui: 00 ", "path nodes": "NVMe(0x1,00-", "nvme": "\n/dev/nvme0n1 ",
+          "plug-ins": '"IOCFPlugInTypes" = {"0-'}
 
 
 def seconds(work, limit):
