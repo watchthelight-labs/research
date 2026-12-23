@@ -6,7 +6,7 @@
   "README.md": "c1069a85b2830f43edf37e8c695de47050ec4c9f763f0ec77e0c00a05ac78edf",
   "ioreg.txt": "4439a1ab576b0c9102a46744cedddc4320f7b67895be0b83823038a9d37bd40b",
   "kernel-log.txt": "eb45e78630622c0b0269797340c3efcdc93ca40276ce6fbd28294b244729083d",
-  "kmutil.txt": "17f1e4ba8f2929826c6184d8a3638e87ae98dfeb548c63f036961940c282bb66",
+  "kmutil.txt": "4b4ff6f7bfee8efd0a1aca296078a6578cf77f4b76fa773410075f5c1053c2fb",
   "sysctl.txt": "702d0451c255697a4ea922fc68af230f14d058013cfe9838172cc4f11fe860c2",
   "xegfx-log.txt": "29d4d2b4bc8749d41b93be1be5e45ee7a7e9a5dfb5c9ec9e27194e82c7596322"
  },
@@ -19,7 +19,7 @@
   "replaced": {
    "UUID": 178
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-216",
  "username": "watchthelight"

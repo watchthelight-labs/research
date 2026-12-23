@@ -76,9 +76,9 @@
   "lsusb.txt": "83aa0ea05b8709593f674a986b3f772e146a4e41dfe54b63439f64c8373451e6",
   "modetest-i915.txt": "bb7d7f531ab763294169d4ab881f13f475792d485ebe5f417671dd51fcd9d706",
   "modetest-set.txt": "537326fcf46f63d8acc3d0085216c207da1b5707b4416e7be685c616ccb55c1b",
-  "opencore-2026-10-24-000754.txt": "4d2469d41095dc1fecb6a48ac0841a8000bbf0a93a9e1de41e0b4980d7eafe7c",
-  "opencore-2026-10-24-000825.txt": "28c16be6500e262db3019ef09e6d08b7c3395f13d54e597e63a4afe14aee87a4",
-  "opencore-2026-10-24-000907.txt": "5eab65cd9d0fbfba9edfcd4b3cdf39cc25c188d464c53e25501efb1e3b79ad1f",
+  "opencore-2026-10-24-000754.txt": "1d401d3a2bd95083d76548a48431edc48e716a859c604fc988ae807890f15a35",
+  "opencore-2026-10-24-000825.txt": "73ba23b43c1c1a3f64a1cb98e5bde803aca6316c3fcf002209d8fb3826696ac9",
+  "opencore-2026-10-24-000907.txt": "8e690d9f3870b18503a3657164f43350bb76faf2837be27faba3826e52850bbc",
   "regs-live.txt": "53469528e293e0ccb91ba86d02f62b7249dc49d38a41a8af335925eb98117c5d",
   "results.txt": "e18d0d3b96f5aeb98a9f9e1b378e6dc8360a030f679aa59c5517ca3f133c5da2",
   "steps.txt": "caddf2e8b9c533fb7a68a42ee1509774071cb2b7d55e200319bf9f2e7f612f53",
@@ -98,7 +98,7 @@
    "EMAIL": 17,
    "UUID": 435
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-274",
  "username": "watchthelight"

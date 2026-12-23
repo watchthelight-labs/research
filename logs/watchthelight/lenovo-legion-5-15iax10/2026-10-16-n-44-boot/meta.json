@@ -2,7 +2,7 @@
  "collected": "2026-10-16",
  "component": "native",
  "files": {
-  "opencore-2026-10-16-020543.txt": "497b50fe5a9c102675f370577b191d6cb14d9e90df0edb03e1334245743f8528"
+  "opencore-2026-10-16-020543.txt": "bab4a0f689a37fb5a4ebdd73e8f5b2444db16f347e10d0fee30c1586d0791804"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -13,7 +13,7 @@
   "replaced": {
    "UUID": 189
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-44",
  "username": "watchthelight"

@@ -488,8 +488,8 @@
 13:946 00:022 OC: OcLoadKernelSupport...
 13:962 00:015 OC: All green, starting boot management...
 13:976 00:014 OC: Ready for takeoff in 0 us
-13:991 00:014 OCB: Adding fs 55103A98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
-14:006 00:014 OCB: Adding fs 54DB1D98 (E:1|L:1|P:Success) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)
+13:991 00:014 OCB: Adding fs 55103A98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
+14:006 00:014 OCB: Adding fs 54DB1D98 (E:1|L:1|P:Success) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)
 14:021 00:014 OCB: Found 2 potentially bootable filesystems
 14:035 00:014 OCB: Found 2 BootOrder entries with BootNext excluded
 14:050 00:014 OCB: efi-boot-device-data - Not Found
@@ -503,36 +503,36 @@
 14:179 00:015 OCB: Adding fs 2007C5F5 for 1 custom entries and BEP (aux shown)
 14:194 00:014 OCB: Building entry from Boot0001
 14:208 00:014 OCB: Assuming DP is short-form (prefix)
-14:223 00:014 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+14:223 00:014 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 14:238 00:014 OCB: Expanded DP remainder - \EFI\Microsoft\Boot\bootmgfw.efi
 14:252 00:014 OCB: Matched fs 55103A98
-14:268 00:016 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+14:268 00:016 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 14:284 00:015 OCB: Get visibility for boot entry <null string> - Not Found
-14:299 00:015 OCB: Registering entry Windows [Windows] (T:32|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
-14:314 00:014 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
+14:299 00:015 OCB: Registering entry Windows [Windows] (T:32|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+14:314 00:014 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
 14:330 00:015 OCBP: Blessed file is missing
 14:344 00:014 OCBP: Blessed folder is missing
 14:359 00:015 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 14:375 00:015 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi was found
-14:397 00:022 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+14:397 00:022 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 14:413 00:015 OCB: Get visibility for boot entry <null string> - Not Found
 14:427 00:014 OCB: Discarding already present DP
 14:442 00:014 OCBP: APFS recovery volume handle missing - \EFI\Microsoft\Boot\
 14:456 00:014 OCB: APFS recovery is not present - Not Found
 14:471 00:015 OCB: Building entry from Boot0000
 14:487 00:015 OCB: Assuming DP is short-form (prefix)
-14:501 00:014 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+14:501 00:014 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
 14:516 00:014 OCB: Expanded DP remainder - \EFI\minecraft\shimx64.efi
 14:530 00:014 OCB: Matched fs 55103A98
-14:546 00:015 OCB: Adding entry type (T:1|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+14:546 00:015 OCB: Adding entry type (T:1|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
 14:561 00:015 OCB: Get visibility for boot entry <null string> - Not Found
-14:577 00:015 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
-14:592 00:014 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
+14:577 00:015 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+14:592 00:014 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
 14:607 00:015 OCBP: Blessed file is missing
 14:622 00:014 OCBP: Blessed folder is missing
 14:644 00:022 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 14:658 00:014 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi was found
-14:674 00:015 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+14:674 00:015 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 14:689 00:014 OCB: Get visibility for boot entry <null string> - Not Found
 14:703 00:014 OCB: Discarding already present DP
 14:718 00:014 OCBP: APFS recovery volume handle missing - \EFI\Microsoft\Boot\
@@ -540,22 +540,22 @@
 14:747 00:014 OCB: Processing blessed list
 14:766 00:018 OCPI: Partition table not supported
 14:784 00:017 OCPI: Failed to retrieve disk info
-14:798 00:014 OCB: Adding bless entry on disk - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)
+14:798 00:014 OCB: Adding bless entry on disk - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)
 14:813 00:014 OCBP: Blessed file is missing
 14:828 00:014 OCBP: Blessed folder is missing
 14:842 00:014 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 14:857 00:014 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
 14:877 00:020 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
-14:892 00:014 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
+14:892 00:014 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
 14:906 00:014 OCB: Get visibility for boot entry <null string> - Not Found
 14:921 00:014 OCB: Trying to detect Microsoft BCD
-14:935 00:014 OCB: Registering entry OPENCORE [Auto] (T:1|F:0|G:1|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
+14:935 00:014 OCB: Registering entry OPENCORE [Auto] (T:1|F:0|G:1|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
 15:011 00:075 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
 15:029 00:018 OCB: APFS recovery is not present - Not Found
-15:106 00:076 OCB: Got recovery dp PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
-15:121 00:015 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
+15:106 00:076 OCB: Got recovery dp PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
+15:121 00:015 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
 15:140 00:019 OCB: Get visibility for boot entry <null string> - Not Found
-15:156 00:015 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
+15:156 00:015 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x2,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
 15:170 00:014 OCB: Adding custom entry OpenShell (tool|B:0) -> OpenShell.efi
 15:185 00:014 OCB: Registering entry OpenShell [OpenShell:UEFIShell:Shell] (T:128|F:0|G:0|E:0|B:0) - <nil>
 15:201 00:015 BEP: Reset NVRAM entry, preserve boot 0, apple 0
@@ -577,18 +577,18 @@
 18:396 00:062 OCRAM: Extent allocation of 884317790 bytes (A) gave 180029000
 45:423 27:027 OCRAM: SHA-256 Digest is: 7314EB401F5E84087F621B3599F0AD21CA3CDCC2685EA2DA7F76806792328E20
 45:442 00:018 OCB: Found chunklist BaseSystem.chunklist for DMG BaseSystem.dmg[10]
-48:425 02:983 OCDI: Built DMG DP: VenHw(UUID-7,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(UUID-8,5E9EB53400000000)
+48:425 02:983 OCDI: Built DMG DP: VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,5E9EB53400000000)
 48:453 00:028 OCJS: Matched device path
 48:468 00:014 OCJS: Matched device path
 48:495 00:027 OCBP: BlessedFileHEX (1/4 256) - 01 04 18 00 CC 32 79 95 8E 7E 3B 43 8F 41 D3 91 EA 3C 10 F8 00 00 00 00 01 03 18 00 0A 00 00 00 00 90 02 80 01 00 00 00 00 A0 02 80 01 00 00 00 04 04 36 00 44 00 4D 00 47 00 5F 00 30 00 30 00
 48:510 00:014 OCBP: BlessedFileHEX (2/4 256) - 30 00 30 00 30 00 30 00 30 00 30 00 33 00 34 00 42 00 35 00 39 00 45 00 35 00 45 00 2E 00 64 00 6D 00 67 00 00 00 03 0A 1C 00 E8 07 4B 00 9C 0B 7E 42 B0 D4 A4 66 E6 E5 7A 62 5E 9E B5 34 00 00
 48:524 00:014 OCBP: BlessedFileHEX (3/4 256) - 00 00 04 01 2A 00 01 00 00 00 28 40 06 00 00 00 00 00 D0 BE 55 00 00 00 00 00 BF DD B9 E4 FE 5C FD 49 83 79 55 0F D5 AE 6D B5 02 02 04 04 50 00 5C 00 53 00 79 00 73 00 74 00 65 00 6D 00 5C 00
 48:540 00:015 OCBP: BlessedFileHEX (4/4 256) - 4C 00 69 00 62 00 72 00 61 00 72 00 79 00 5C 00 43 00 6F 00 72 00 65 00 53 00 65 00 72 00 76 00 69 00 63 00 65 00 73 00 5C 00 62 00 6F 00 6F 00 74 00 2E 00 65 00 66 00 69 00 00 00 7F FF 04 00
-48:554 00:014 OCBP: BlessedFileDP - VenHw(UUID-7,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(UUID-8,5E9EB53400000000)/HD(1,GPT,UUID-9,0x64028,0x55BED0)/\System\Library\CoreServices\boot.efi
+48:554 00:014 OCBP: BlessedFileDP - VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,5E9EB53400000000)/HD(1,GPT,UUID-9,0x64028,0x55BED0)/\System\Library\CoreServices\boot.efi
 48:569 00:014 OCBP: Blessed file is valid
 48:584 00:014 OCSB: Disabling secure boot for Apple images
-48:599 00:014 OCB: Perform boot OPENCORE to dp VenHw(UUID-7,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(UUID-8,5E9EB53400000000)/HD(1,GPT,UUID-9,0x64028,0x55BED0)/\System\Library\CoreServices\boot.efi (0/0)
-48:621 00:022 OCABC: EfiBootRt candidate - VenHw(UUID-7,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(UUID-8,5E9EB53400000000)/HD(1,GPT,UUID-9,0x64028,0x55BED0)/\System\Library\CoreServices\boot.efi
+48:599 00:014 OCB: Perform boot OPENCORE to dp VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,5E9EB53400000000)/HD(1,GPT,UUID-9,0x64028,0x55BED0)/\System\Library\CoreServices\boot.efi (0/0)
+48:621 00:022 OCABC: EfiBootRt candidate - VenHw(957932CC-7E8E-433B-8F41-D391EA3C10F8,00000000)/MemoryMapped(0xA,0x180029000,0x18002A000)/DMG_0000000034B59E5E.dmg/VenMsg(004B07E8-0B9C-427E-B0D4-A466E6E57A62,5E9EB53400000000)/HD(1,GPT,UUID-9,0x64028,0x55BED0)/\System\Library\CoreServices\boot.efi
 48:636 00:015 OCABC: IsEfiBootRt 0 (BP 1, Apple 0)
 49:143 00:506 OCSB: Direct booting for DMG image
 49:158 00:015 OCB: Secure boot, fixup efi ignored
@@ -614,7 +614,7 @@
 49:462 00:015 AAPL: #[EB|H:IS] 0
 49:476 00:014 AAPL: #[EB|LOG:INIT] 2026-10-14T22:16:24
 49:491 00:014 AAPL: #[EB|VERSION] <"bootbase.efi 583~900 (Official), built 2025-03-07T22:30:11-0800">
-49:506 00:014 AAPL: #[EB|BUILD] <"BUILD-INFO[400]:{"DisplayName":"bootbase.efi","DisplayVersion":"583~900","RecordUuid":"UUID-10","BuildTime":"2025-03-07T22:30:11-0800","ProjectName":"efiboot","ProductName":"bootbase.efi","SourceVersion":"583","BuildVersion":"900","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-1700.0.13.3","SdkVersion":"15.4","SdkBuild":"24E232","TargetArchitectures":"x86_64"}">
+49:506 00:014 AAPL: #[EB|BUILD] <"BUILD-INFO[400]:{"DisplayName":"bootbase.efi","DisplayVersion":"583~900","RecordUuid":"1CF82D97-2906-40AB-B92D-62776EBBED60","BuildTime":"2025-03-07T22:30:11-0800","ProjectName":"efiboot","ProductName":"bootbase.efi","SourceVersion":"583","BuildVersion":"900","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-1700.0.13.3","SdkVersion":"15.4","SdkBuild":"24E232","TargetArchitectures":"x86_64"}">
 49:520 00:014 AAPL: #[EB.CFG.DEV|!] Err(0xE) <- RT.GV booter-strict-xmlparser 7C436110-AB2A-4BBB-A880-FE41995C9F82
 49:535 00:014 AAPL: #[EB|CFG:DEV] r5 0x0 0x0
 49:549 00:014 AAPL: #[EB|H:IS] 0
@@ -654,7 +654,7 @@
 50:137 00:014 AAPL: #[EB.H.LV|!] Err(0xE) <- RT.SV- boot-image 7C436110-AB2A-4BBB-A880-FE41995C9F82
 50:151 00:014 AAPL: #[EB|H:NOT]
 50:166 00:014 AAPL: #[EB|SB:P] 0x0
-50:241 00:075 AAPL: #[EB|LIMG:DP] VenMedia(UUID-7)/MemMap(10:180029000-18002A000)/DMG_0000000034B59E5E.dmg/VenMedia(UUID-8)/HD(Part1,SigUUID-9)
+50:241 00:075 AAPL: #[EB|LIMG:DP] VenMedia(957932CC-7E8E-433B-8F41-D391EA3C10F8)/MemMap(10:180029000-18002A000)/DMG_0000000034B59E5E.dmg/VenMedia(004B07E8-0B9C-427E-B0D4-A466E6E57A62)/HD(Part1,SigUUID-9)
 50:260 00:018 AAPL: #[EB|LIMG:FP] \System\Library\CoreServices\boot.efi
 50:275 00:015 AAPL: #[EB|LIMG:OPT] 
 50:289 00:014 AAPL: #[EB.B.OBV|BM:+DMG]
@@ -677,7 +677,7 @@
 50:562 00:014 AAPL: #[EB.LD.LF|IN] 0 1 <"\\System\\Library\\CoreServices\\PlatformSupport.plist"> <"0">
 50:580 00:018 AAPL: #[EB.B.MN|BM:ROS]
 50:595 00:014 AAPL: #[EB|WL] 0 0 0x01 0x01  19 0x0E
-50:610 00:014 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP UUID-11
+50:610 00:014 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP EDB4A040-6D8A-11EC-8FAD-3E22FB93ADCF
 50:625 00:015 AAPL: #[EB.CS.CSKSD|+]
 50:647 00:022 AAPL: #[EB.G.CS|-?] Ok(0)
 50:666 00:019 AAPL: #[EB.LD.LF|IN] 0 1 <"<null string>"> <"1">

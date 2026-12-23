@@ -5,7 +5,7 @@
   "README.md": "1547f027767bac3a5d0065117a0f2b49387567a481d91e45a86cf206b31ae4cd",
   "dmesg-nvidia.txt": "0647d73d36035eefc2e9187b16c94d8f3ebae8f91f22eb23f100dd7c29e4f081",
   "drag.txt": "4cbebe35ff0c6b4d52b6af82508d3c31138670eef5c5433eaed28bbb763d366e",
-  "opencore-2026-10-18-214651.txt": "adf4387940c8a48f22259bcce3fecdb320da9886d7e3bace7e9e48fdb90e1e62",
+  "opencore-2026-10-18-214651.txt": "83418880e1de4f82671f215bea6480618c07b5b837d914bb4eb4ebe8a3b94cd7",
   "sysctl-0.txt": "da753e37d3e4ce232d70976874bed6eca6ea806c533247b5a15d441b68946f96",
   "sysctl-1.txt": "69752d03c39135cea95e94b98ab3282a772800dfc2010f70016bcb405e43963d"
  },
@@ -18,7 +18,7 @@
   "replaced": {
    "UUID": 156
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-167",
  "username": "watchthelight"

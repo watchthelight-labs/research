@@ -8,9 +8,9 @@
   "ioreg-XeGfxResident.txt": "24ee020f292a16b4a07b7ac8392d1b9925e0a34d56df90d2a274899c306ce642",
   "ioreg.txt": "fd49c9f82f64df0c0d1b89f958b405963db28febf22e31970eaeeaa229727872",
   "kernel-log.txt": "9d1571c81be42fe4e90c82cd39a1573e342c612980b39e9e0472074a285f2f55",
-  "kmutil.txt": "8e8aebb61c7f185dd81179aa1809bc38f43ada155c15e478d441dae0e12f2140",
-  "opencore-2026-10-21-130550.txt": "e5455c2ef999212654080065c8c676e1cfa401b78141d4d9659ee2a7a3d01b1e",
-  "opencore-2026-10-21-145420.txt": "d524ad087c20b615146f0432f5a546a36e6f70c5d7ada94cc8e536006d7044fc",
+  "kmutil.txt": "180570917e3ea761af5a9402bd86b0921e2b8c9c7c12d1fc8e5527818c095965",
+  "opencore-2026-10-21-130550.txt": "e54c5da20c160b63f293716db79ef449490d1b458b774b3f003f9699c1cb4ea8",
+  "opencore-2026-10-21-145420.txt": "0d3eff62bf32bcf6d4cbf14db94e1611e429283abc55f6c8c1612198dea86c08",
   "sysctl.txt": "fa2b7fcca74ed6bc492702c6055cfbf103970508cda0d308aeb23446a0b1ee6d",
   "xe-guard.log": "1599c23292d4caf49d070d43c20c0325726d4d4e1d6a374a54033f637a211588",
   "xegfx-log.txt": "588a31bde3790c9961f195c15e498f74fa588a5129b45f700a12fa8a282b4290"
@@ -24,7 +24,7 @@
   "replaced": {
    "UUID": 788
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-214",
  "username": "watchthelight"

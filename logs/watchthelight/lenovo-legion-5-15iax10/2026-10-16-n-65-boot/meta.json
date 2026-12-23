@@ -2,7 +2,7 @@
  "collected": "2026-10-16",
  "component": "native",
  "files": {
-  "panic-2026-10-16-0846-clang.panic": "94cf8482a25aed38688b70e2d713a12031c88f4a3e6381c381b54ec4d4d70a7a"
+  "panic-2026-10-16-0846-clang.panic": "1486408618a0476abe2f01966c89212d3830a371f68976a1c88e5c447032b9d3"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -13,7 +13,7 @@
   "replaced": {
    "UUID": 2
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-65",
  "username": "watchthelight"

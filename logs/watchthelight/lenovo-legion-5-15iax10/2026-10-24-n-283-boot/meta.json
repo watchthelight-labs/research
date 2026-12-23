@@ -4,12 +4,12 @@
  "files": {
   "N-283.json": "5b5a9441f37e0c5fb4ebb621a18facb45c1760f8a77f31823c91668326d4fdf9",
   "README.md": "d30a0c34da4f43211973e33c08f1f4bf4b6889434c39ff0ee77d785e6579049f",
-  "WindowServer-2026-10-24-093240.ips": "85d0d0a7d9cbe9108aef93b4dddd8ef830718ca6ee6f407ec9e6dc402948176b",
+  "WindowServer-2026-10-24-093240.ips": "4d54a2ba7169bbd10d95aee13ba4683206ca983ae8b47ea6363162d5a84c8a07",
   "ioreg.txt": "43b281653d80ea3c6aab050dae83566fe0560ee0298cdd97ac19b977cbb2310e",
-  "kernel-log.txt": "9bf0db20666bd9c52a290da257c2a45f72fd0697ee7ac94edeefafb566e2bfab",
-  "kmutil.txt": "e940b21be34c6cce9a6d779cd97d72954ad812de71f1a4e40bd33562bf5712e2",
-  "opencore-2026-10-24-132953.txt": "85f9d85938bee64737b8a3a680180a4367623e50fc2ae7932b6033f43863fbc8",
-  "post.txt": "c5d28e367f3858d24d74c81edab01670af53300a292626c565212d82415e6e1a",
+  "kernel-log.txt": "67c7b45df04e3e8e2fc2d023f945cad3f1c5a539cad4e3b8d3cc9878d11a945b",
+  "kmutil.txt": "eedbdcfe5f9e2ab079d80f16d2c359d40fc69b31666f4c9f4606d443700b4660",
+  "opencore-2026-10-24-132953.txt": "484c617d82c1c2a50d67b3e01d16a6ca002821072e345598278ea19b7ac5e12b",
+  "post.txt": "eab72159751bd6cae4802be757c48d7b40cfb449c33082a17b023c0e335fc8fa",
   "remote-log-err.txt": "eccdb4c64f275c2dd66be496b73c74a2323f89ab0c40ae69e0ca293ae810029c",
   "remote-log.txt": "075e4edb6c28b32bba7d2ed66615ba80416ffc0c9fef1ee88ac66dbd97abe065",
   "ws-xegfx-log.txt": "ee2a8671fbbe780433e2976d9593a1c9a2ecbceb31fb8e3917a53bb1c8b4004b",
@@ -26,7 +26,7 @@
    "IP": 9,
    "UUID": 371
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-283",
  "username": "watchthelight"

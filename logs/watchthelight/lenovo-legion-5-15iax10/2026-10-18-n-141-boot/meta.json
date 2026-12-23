@@ -9,7 +9,7 @@
   "guard-pending.json": "3304b208b54d7d94c84e7e0ba01853beb4555539fef2521b4939fb1615f0643d",
   "ifconfig.txt": "35bca950b82bce101fe5abe31b13877f19993012e36c7d4dc645c6a0a3073464",
   "ioc-internal-summary.txt": "dc633ec17edc50890fb901c21f3f531244f1688f462e4315354ed845e1ecfb6f",
-  "kextstat.txt": "3bfa20ae0ad8d1a98662d6a90531552b5bee68f5f989ec9e7d74540b747bf9e6",
+  "kextstat.txt": "ac39529a5df271207710e6d22e2ac28d2a729a1d0a9876d05ed32126d3356c5b",
   "netstat-rn.txt": "67df71c4f12a1e5f1b73016e1651c56f256ac1ff7cde097175edfeacbb041c9c",
   "staged-builds.txt": "5d050cb0828c558b2a1d9d907caa8d1cf531074f266e0d3d8e9271f0b738bce2",
   "wdutil-info.txt": "ce1f255bba287e306977ed62f25d8c4d6d5228ed68df557e02095bb1da8049ba",
@@ -27,7 +27,7 @@
    "SSID": 1,
    "UUID": 11
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-141",
  "username": "watchthelight"

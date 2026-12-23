@@ -20,11 +20,11 @@ Configuration:
 
 This is an unsupported configuration, likely to break in the future and leave your machine in an unknown state.
 No variant specified, falling back to release
-   56   10 0xffffff800417a000 0x31000    0x31000    as.vit9696.Lilu (1.7.2) UUID-1 <9 7 6 3 2 1>
-   62    0 0xffffff8004a9f000 0xb000     0xb000     as.acidanthera.BlueToolFixup (2.7.3) UUID-2 <56 9 7 6 3 2 1>
-   63    0 0xffffff8004b23000 0x9000     0x9000     org.watchthelight.LegionBtFix (0.2.0) UUID-3 <56 6 3 1>
-   82    1 0xffffff80048c7000 0x1b1000   0x1b1000   org.watchthelight.MtkWlan (0.12.1) UUID-4 <52 19 7 6 3 1>
-  103    0 0xffffff8004a78000 0x27000    0x27000    org.watchthelight.MtkWlanNative (0.4.13) UUID-5 <102 101 82 54 52 7 6 3 1>
+   56   10 0xffffff800417a000 0x31000    0x31000    as.vit9696.Lilu (1.7.2) C2A303B8-6D22-3163-A905-5DB8E340D285 <9 7 6 3 2 1>
+   62    0 0xffffff8004a9f000 0xb000     0xb000     as.acidanthera.BlueToolFixup (2.7.3) B22FD309-7C29-3F22-BDC7-C6BFF9027ACD <56 9 7 6 3 2 1>
+   63    0 0xffffff8004b23000 0x9000     0x9000     org.watchthelight.LegionBtFix (0.2.0) 13399228-663D-366E-B94C-990445ABADF7 <56 6 3 1>
+   82    1 0xffffff80048c7000 0x1b1000   0x1b1000   org.watchthelight.MtkWlan (0.12.1) DBB82CA7-9BD3-3361-B8A1-7FB52E54FF4E <52 19 7 6 3 1>
+  103    0 0xffffff8004a78000 0x27000    0x27000    org.watchthelight.MtkWlanNative (0.4.13) F2A1A8F0-D459-3697-AC19-B6F0D3E5C2EC <102 101 82 54 52 7 6 3 1>
 
 Hardware Port: Ethernet
 Device: en0

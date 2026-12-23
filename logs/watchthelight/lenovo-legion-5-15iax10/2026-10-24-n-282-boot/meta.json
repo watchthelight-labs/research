@@ -7,11 +7,11 @@
   "ioreg-framebuffer.txt": "a57ba9a5bd98b43882f3bf3c38c88fec8e441058dab3d5ba2e8a32060a25a998",
   "ioreg.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "kernel-log.txt": "bd37a4ba89d5036650e64ac1e4222a27e6d5d7727ade2ad956ffb2ac096033d5",
-  "kmutil.txt": "3919faecf87ff1c00907a683533357c2309be38fa515882412c44eb89dc8d8b0",
-  "opencore-2026-10-24-131506.txt": "c2c8c5f929e3aa83f87504651031660be337e39d6c16ae944991e338fe59bdb5",
-  "post.txt": "9a955bcb7c1592ca29a67a03ba23d9dbb2abf730e977cd95423ca1c8b78f5b9b",
+  "kmutil.txt": "b030da6b145989e5c603ef93a45b5e1ee54efb7820e444f3dbbeb9165e4306d8",
+  "opencore-2026-10-24-131506.txt": "bdff116651042b493a46dfa24b49282f2681cb9f2ddbe3f5e1a1e164cfb329fe",
+  "post.txt": "79c0bed8ac91c1384c79cfc158d5f508ed016592d5bc77d16b5ba377a5619413",
   "xegfx-log.txt": "aded2c52a2427531920de4f30c8cc9ddea382e6b25a6b7f10968848632aeeea2",
-  "xeintelfb-log.txt": "bee325fe76b32c9973d0f7913a5a52dc40154ae656b0c56bb5e251feb61a6c0a"
+  "xeintelfb-log.txt": "500486345695ee16d3e8b6e96fa6f9ba33a00f97e4843391bdb11ceb2084f005"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -22,7 +22,7 @@
   "replaced": {
    "UUID": 340
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-282",
  "username": "watchthelight"

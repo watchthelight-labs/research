@@ -31,7 +31,7 @@ Backtrace (CPU 18), panicked thread: 0xffffff90ae9fea68, Frame : Return Address
 0xffffffdc97e20ee0 : 0xffffff80145bd6e8 mach_kernel : _thread_call_delayed_timer + 0x1598
 0xffffffdc97e20fa0 : 0xffffff80144eb19e mach_kernel : _call_continuation + 0x2e
       Kernel Extensions in backtrace:
-         com.apple.driver.corecapture(1.0.4)[UUID-345]@0xffffff80174e4000->0xffffff8017507fff
+         com.apple.driver.corecapture(1.0.4)[B1C1608A-D88B-3FE8-8FBC-A5A8569550D6]@0xffffff80174e4000->0xffffff8017507fff
 
 Process name corresponding to current thread (0xffffff90ae9fea68): kernel_task
 Boot args: -v keepsyms=1 debug=0x100 -vi2c-force-polling revpatch=sbvmm,cpuname revcpu=1 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 -nvaccelnoheadless alcid=18 nvrmacpibl=1 nvrmphysctl=1 nvrmnvpcf=1 nv
@@ -41,7 +41,7 @@ Mac OS version:
 
 Kernel version:
 Darwin Kernel Version 25.6.0: Tue Aug 18 17:46:40 PDT 2026; root:xnu-12377.161.15.700.19~2/RELEASE_X86_64
-Kernel UUID: UUID-305
+Kernel UUID: 1291D44A-C0CD-3AC7-A9E4-CA2749B33959
 roots installed: 0
 KernelCache slide: 0x0000000014200000
 KernelCache base:  0xffffff8014400000

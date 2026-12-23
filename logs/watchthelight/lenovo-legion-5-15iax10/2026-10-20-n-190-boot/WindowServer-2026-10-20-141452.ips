@@ -1,4 +1,4 @@
-{"app_name":"WindowServer","timestamp":"2026-10-20 14:14:52.00 -0400","app_version":"600.00","slice_uuid":"UUID-196","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.7.1 (25G241)","roots_installed":0,"incident_id":"UUID-419","name":"WindowServer"}
+{"app_name":"WindowServer","timestamp":"2026-10-20 14:14:52.00 -0400","app_version":"600.00","slice_uuid":"C3C0A271-4CAF-3CE3-B8CF-40B5213B0D8B","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.7.1 (25G241)","roots_installed":0,"incident_id":"UUID-419","name":"WindowServer"}
 {
   "uptime" : 260,
   "procRole" : "Graphics",
@@ -50,7 +50,7 @@
     "arch" : "x86_64",
     "base" : 4553994240,
     "size" : 8192,
-    "uuid" : "UUID-196",
+    "uuid" : "C3C0A271-4CAF-3CE3-B8CF-40B5213B0D8B",
     "path" : "\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/WindowServer",
     "name" : "WindowServer"
   },
@@ -59,7 +59,7 @@
     "arch" : "x86_64",
     "base" : 4571934720,
     "size" : 8396800,
-    "uuid" : "UUID-200",
+    "uuid" : "0C3B5EC0-5273-33B9-93BD-DDFBC4682D68",
     "path" : "\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/CursorAsset",
     "name" : "CursorAsset"
   },
@@ -70,7 +70,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.iokit.hid.IOHIDNXEventTranslatorSessionFilter",
     "size" : 40960,
-    "uuid" : "UUID-201",
+    "uuid" : "86432F8A-14A5-371C-80B7-AD329A8EAD02",
     "path" : "\/System\/Library\/HIDPlugins\/IOHIDNXEventTranslatorSessionFilter.plugin\/Contents\/MacOS\/IOHIDNXEventTranslatorSessionFilter",
     "name" : "IOHIDNXEventTranslatorSessionFilter",
     "CFBundleVersion" : "1"
@@ -82,7 +82,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.iokit.hid.IOHIDDFREventFilter",
     "size" : 12288,
-    "uuid" : "UUID-202",
+    "uuid" : "EF6C01E6-9CD1-32ED-A7C0-0AA032F6A88A",
     "path" : "\/System\/Library\/HIDPlugins\/IOHIDDFREventFilter.plugin\/Contents\/MacOS\/IOHIDDFREventFilter",
     "name" : "IOHIDDFREventFilter",
     "CFBundleVersion" : "1"
@@ -94,7 +94,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.HIDRMSessionFilter",
     "size" : 12288,
-    "uuid" : "UUID-203",
+    "uuid" : "36040F8E-355C-3B42-872B-FC893CCD18E2",
     "path" : "\/System\/Library\/HIDPlugins\/SessionFilters\/HIDRMSessionFilter.plugin\/Contents\/MacOS\/HIDRMSessionFilter",
     "name" : "HIDRMSessionFilter",
     "CFBundleVersion" : "1"
@@ -106,7 +106,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.IOAnalytics",
     "size" : 143360,
-    "uuid" : "UUID-204",
+    "uuid" : "567599BF-66FB-3208-B5DE-952CEE44A4DA",
     "path" : "\/System\/Library\/HIDPlugins\/SessionFilters\/IOAnalytics.plugin\/Contents\/MacOS\/IOAnalytics",
     "name" : "IOAnalytics",
     "CFBundleVersion" : "1"
@@ -118,7 +118,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.IOHIDRemoteSensorSessionFilter",
     "size" : 8192,
-    "uuid" : "UUID-205",
+    "uuid" : "2839F901-9B77-39F5-A934-FD8CD7A5EC24",
     "path" : "\/System\/Library\/HIDPlugins\/SessionFilters\/IOHIDRemoteSensorSessionFilter.plugin\/Contents\/MacOS\/IOHIDRemoteSensorSessionFilter",
     "name" : "IOHIDRemoteSensorSessionFilter",
     "CFBundleVersion" : "1"
@@ -130,7 +130,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.IOHIDTelemetrySessionFilter",
     "size" : 12288,
-    "uuid" : "UUID-206",
+    "uuid" : "3A8170DF-14FA-3BD0-82BD-11150F52D9BA",
     "path" : "\/System\/Library\/HIDPlugins\/SessionFilters\/IOHIDTelemetrySessionFilter.plugin\/Contents\/MacOS\/IOHIDTelemetrySessionFilter",
     "name" : "IOHIDTelemetrySessionFilter",
     "CFBundleVersion" : "1"
@@ -142,7 +142,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.CoreRCPlugin",
     "size" : 32768,
-    "uuid" : "UUID-207",
+    "uuid" : "F0E0AAA6-12C4-3F7D-9AE0-C834D146E340",
     "path" : "\/System\/Library\/HIDPlugins\/SessionFilters\/CoreRCPlugin.plugin\/Contents\/MacOS\/CoreRCPlugin",
     "name" : "CoreRCPlugin",
     "CFBundleVersion" : "1"
@@ -154,7 +154,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.MultitouchSessionFilter",
     "size" : 36864,
-    "uuid" : "UUID-208",
+    "uuid" : "7B4D6E00-7F54-32E9-8B7C-B61B856EC628",
     "path" : "\/System\/Library\/HIDPlugins\/SessionFilters\/MultitouchSessionFilter.plugin\/Contents\/MacOS\/MultitouchSessionFilter",
     "name" : "MultitouchSessionFilter",
     "CFBundleVersion" : "1"
@@ -165,7 +165,7 @@
     "base" : 4561072128,
     "CFBundleIdentifier" : "com.apple.hid.HSTouchHIDService",
     "size" : 1077248,
-    "uuid" : "UUID-209",
+    "uuid" : "6C8EC9C9-6359-3492-8088-0BE8A82DA129",
     "path" : "\/System\/Library\/HIDPlugins\/ServicePlugins\/HSTouchHIDService.plugin\/Contents\/MacOS\/HSTouchHIDService",
     "name" : "HSTouchHIDService"
   },
@@ -176,7 +176,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.IOHIDEventServicePlugin",
     "size" : 16384,
-    "uuid" : "UUID-210",
+    "uuid" : "D86BE525-18B2-36CB-B438-01DAEF8BEEF2",
     "path" : "\/System\/Library\/HIDPlugins\/ServicePlugins\/IOHIDEventServicePlugin.plugin\/Contents\/MacOS\/IOHIDEventServicePlugin",
     "name" : "IOHIDEventServicePlugin",
     "CFBundleVersion" : "1"
@@ -188,7 +188,7 @@
     "CFBundleShortVersionString" : "2.0.0",
     "CFBundleIdentifier" : "com.apple.iokit.IOHIDLib",
     "size" : 94208,
-    "uuid" : "UUID-211",
+    "uuid" : "C826D6F0-073E-3D4C-81AA-051B86A67F90",
     "path" : "\/System\/Library\/Extensions\/IOHIDFamily.kext\/Contents\/PlugIns\/IOHIDLib.plugin\/Contents\/MacOS\/IOHIDLib",
     "name" : "IOHIDLib",
     "CFBundleVersion" : "2.0.0"
@@ -200,7 +200,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.iokit.hid.IOHIDNXEventTranslatorServiceFilter",
     "size" : 12288,
-    "uuid" : "UUID-212",
+    "uuid" : "1693F9FB-93A0-306C-A00A-86083613640D",
     "path" : "\/System\/Library\/HIDPlugins\/IOHIDNXEventTranslatorServiceFilter.plugin\/Contents\/MacOS\/IOHIDNXEventTranslatorServiceFilter",
     "name" : "IOHIDNXEventTranslatorServiceFilter",
     "CFBundleVersion" : "1"
@@ -212,7 +212,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.hid.ColourSensorFilterPlugin",
     "size" : 106496,
-    "uuid" : "UUID-213",
+    "uuid" : "464DB94A-A787-33CB-848D-F1B3933F2FC1",
     "path" : "\/System\/Library\/HIDPlugins\/ColourSensorFilterPlugin.plugin\/Contents\/MacOS\/ColourSensorFilterPlugin",
     "name" : "ColourSensorFilterPlugin",
     "CFBundleVersion" : "1"
@@ -224,7 +224,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.iokit.hid.IOHIDPointerScrollFilter",
     "size" : 45056,
-    "uuid" : "UUID-214",
+    "uuid" : "8D45E630-52F2-3335-8F5D-0397146A671C",
     "path" : "\/System\/Library\/HIDPlugins\/IOHIDPointerScrollFilter.plugin\/Contents\/MacOS\/IOHIDPointerScrollFilter",
     "name" : "IOHIDPointerScrollFilter",
     "CFBundleVersion" : "1"
@@ -236,7 +236,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.iokit.hid.IOHIDEventProcessorFilter",
     "size" : 20480,
-    "uuid" : "UUID-215",
+    "uuid" : "D258C9C7-599B-3B8D-AF9C-6521272D5D3E",
     "path" : "\/System\/Library\/HIDPlugins\/IOHIDEventProcessorFilter.plugin\/Contents\/MacOS\/IOHIDEventProcessorFilter",
     "name" : "IOHIDEventProcessorFilter",
     "CFBundleVersion" : "1"
@@ -248,7 +248,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.hid.ReportIntervalServiceFilter",
     "size" : 24576,
-    "uuid" : "UUID-216",
+    "uuid" : "1A53F7CF-453B-34B3-A31F-399FF9FF5B1D",
     "path" : "\/System\/Library\/HIDPlugins\/ServiceFilters\/ReportIntervalServiceFilter.plugin\/Contents\/MacOS\/ReportIntervalServiceFilter",
     "name" : "ReportIntervalServiceFilter",
     "CFBundleVersion" : "1"
@@ -260,7 +260,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.universalcontrol.servicefilter",
     "size" : 651264,
-    "uuid" : "UUID-217",
+    "uuid" : "3E2690EB-15CC-3258-AA9D-0EFD4F727C3E",
     "path" : "\/System\/Library\/HIDPlugins\/ServiceFilters\/UniversalControlServiceFilter.plugin\/Contents\/MacOS\/UniversalControlServiceFilter",
     "name" : "UniversalControlServiceFilter",
     "CFBundleVersion" : "174.4.1"
@@ -272,7 +272,7 @@
     "CFBundleShortVersionString" : "2.0.0",
     "CFBundleIdentifier" : "com.apple.iokit.IOHIDNXEventRouter",
     "size" : 8192,
-    "uuid" : "UUID-218",
+    "uuid" : "3EDA7311-DD8D-39D1-9212-65A7C727FFA2",
     "path" : "\/System\/Library\/Extensions\/IOHIDFamily.kext\/Contents\/PlugIns\/IOHIDNXEventRouter.plugin\/Contents\/MacOS\/IOHIDNXEventRouter",
     "name" : "IOHIDNXEventRouter",
     "CFBundleVersion" : "2.0.0"
@@ -284,7 +284,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.iokit.hid.IOHIDKeyboardFilter",
     "size" : 53248,
-    "uuid" : "UUID-220",
+    "uuid" : "108CC4A3-510A-3591-9C89-A50876970D48",
     "path" : "\/System\/Library\/HIDPlugins\/IOHIDKeyboardFilter.plugin\/Contents\/MacOS\/IOHIDKeyboardFilter",
     "name" : "IOHIDKeyboardFilter",
     "CFBundleVersion" : "1"
@@ -296,7 +296,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.KeyboardTelemetryServiceFilter",
     "size" : 24576,
-    "uuid" : "UUID-221",
+    "uuid" : "2FAC1823-E31D-306F-B6E3-851AE28EF489",
     "path" : "\/System\/Library\/HIDPlugins\/ServiceFilters\/KeyboardTelemetryServiceFilter.plugin\/Contents\/MacOS\/KeyboardTelemetryServiceFilter",
     "name" : "KeyboardTelemetryServiceFilter",
     "CFBundleVersion" : "1"
@@ -308,7 +308,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.HIDRMServiceFilter",
     "size" : 36864,
-    "uuid" : "UUID-219",
+    "uuid" : "A336823E-E496-3236-98EC-C52BF42C84C8",
     "path" : "\/System\/Library\/HIDPlugins\/ServiceFilters\/HIDRMServiceFilter.plugin\/Contents\/MacOS\/HIDRMServiceFilter",
     "name" : "HIDRMServiceFilter",
     "CFBundleVersion" : "1"
@@ -320,7 +320,7 @@
     "CFBundleShortVersionString" : "1.0",
     "CFBundleIdentifier" : "com.apple.corebrightness.KeyboardBacklightServiceFilter",
     "size" : 53248,
-    "uuid" : "UUID-222",
+    "uuid" : "8013D102-51D3-3EAA-BF27-533A51E4E966",
     "path" : "\/System\/Library\/HIDPlugins\/ServiceFilters\/KeyboardBacklightServiceFilter.plugin\/Contents\/MacOS\/KeyboardBacklightServiceFilter",
     "name" : "KeyboardBacklightServiceFilter",
     "CFBundleVersion" : "1"
@@ -332,7 +332,7 @@
     "CFBundleShortVersionString" : "487.4.4",
     "CFBundleIdentifier" : "com.apple.driver.IOAccelerator2D",
     "size" : 4096,
-    "uuid" : "UUID-223",
+    "uuid" : "69E5A202-E9B2-31FB-AD10-B54ABCB6635E",
     "path" : "\/System\/Library\/Extensions\/IOAccelerator2D.plugin\/Contents\/MacOS\/IOAccelerator2D",
     "name" : "IOAccelerator2D",
     "CFBundleVersion" : "487.4.4"
@@ -344,7 +344,7 @@
     "CFBundleShortVersionString" : "0.1",
     "CFBundleIdentifier" : "com.nullmoth.NVMTLDriver",
     "size" : 1064960,
-    "uuid" : "UUID-417",
+    "uuid" : "E51CFCD5-3D08-3CB2-AF8C-89C48FFF23B1",
     "path" : "\/Library\/GPUBundles\/NVMTLDriver.bundle\/Contents\/MacOS\/NVMTLDriver",
     "name" : "NVMTLDriver",
     "CFBundleVersion" : "0.1"
@@ -354,7 +354,7 @@
     "arch" : "x86_64",
     "base" : 13381656576,
     "size" : 16330752,
-    "uuid" : "UUID-225",
+    "uuid" : "7CD33A40-66BF-3347-BB46-A11EFC0C0D19",
     "path" : "\/Library\/GPUBundles\/*\/libvulkan_nouveau.dylib",
     "name" : "libvulkan_nouveau.dylib"
   },
@@ -363,7 +363,7 @@
     "arch" : "x86_64",
     "base" : 14109634560,
     "size" : 11894784,
-    "uuid" : "UUID-418",
+    "uuid" : "B1D96D88-A078-3A9B-8F98-E6B302A984DC",
     "path" : "\/Library\/GPUBundles\/NVMTLDriver.bundle\/Contents\/MacOS\/libnvmtl_translate.dylib",
     "name" : "libnvmtl_translate.dylib"
   },
@@ -372,7 +372,7 @@
     "arch" : "x86_64",
     "base" : 4761755648,
     "size" : 73728,
-    "uuid" : "UUID-227",
+    "uuid" : "3F9EDC7D-E081-3168-95E3-C7D5E132B87E",
     "path" : "\/System\/Library\/CoreServices\/TouchBarEvent.bundle",
     "name" : "TouchBarEvent.bundle"
   },
@@ -381,7 +381,7 @@
     "arch" : "x86_64",
     "base" : 140703179956224,
     "size" : 255440,
-    "uuid" : "UUID-228",
+    "uuid" : "5818A89C-725F-3DFD-978E-C1FC018315D3",
     "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
     "name" : "libsystem_kernel.dylib"
   },
@@ -390,7 +390,7 @@
     "arch" : "x86_64",
     "base" : 140703180214272,
     "size" : 48832,
-    "uuid" : "UUID-229",
+    "uuid" : "169A2E57-79FB-3083-B61D-48BAE3A00692",
     "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
     "name" : "libsystem_pthread.dylib"
   },
@@ -399,7 +399,7 @@
     "arch" : "x86_64",
     "base" : 140703178731520,
     "size" : 556704,
-    "uuid" : "UUID-230",
+    "uuid" : "74CB2F0F-01AB-3E9C-BD74-855BDA5C0CDE",
     "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
     "name" : "libsystem_c.dylib"
   },
@@ -410,7 +410,7 @@
     "CFBundleShortVersionString" : "1195.17.2",
     "CFBundleIdentifier" : "com.apple.QuartzCore",
     "size" : 4091859,
-    "uuid" : "UUID-231",
+    "uuid" : "2E3324AE-9637-3251-A7A2-01E19865C6A5",
     "path" : "\/System\/Library\/Frameworks\/QuartzCore.framework\/Versions\/A\/QuartzCore",
     "name" : "QuartzCore",
     "CFBundleVersion" : "1195.17.2"
@@ -422,7 +422,7 @@
     "CFBundleShortVersionString" : "1.600.0",
     "CFBundleIdentifier" : "com.apple.SkyLight",
     "size" : 5617701,
-    "uuid" : "UUID-260",
+    "uuid" : "038F2E24-7102-302E-B90F-0AA2CC349717",
     "path" : "\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/SkyLight",
     "name" : "SkyLight"
   },
@@ -431,7 +431,7 @@
     "arch" : "x86_64",
     "base" : 140703176073216,
     "size" : 706640,
-    "uuid" : "UUID-243",
+    "uuid" : "46682B15-483C-396C-8E40-B7BBA8580F73",
     "path" : "\/usr\/lib\/dyld",
     "name" : "dyld"
   },
@@ -448,7 +448,7 @@
     "CFBundleShortVersionString" : "6.9",
     "CFBundleIdentifier" : "com.apple.CoreFoundation",
     "size" : 4971013,
-    "uuid" : "UUID-232",
+    "uuid" : "9890F92F-EA67-3C8E-9375-325472896553",
     "path" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
     "name" : "CoreFoundation",
     "CFBundleVersion" : "5026.6.7.2"
@@ -460,7 +460,7 @@
     "CFBundleShortVersionString" : "2.0.2",
     "CFBundleIdentifier" : "com.apple.framework.IOKit",
     "size" : 841048,
-    "uuid" : "UUID-233",
+    "uuid" : "082C694E-3C49-32A1-8275-E33B7D79BDA1",
     "path" : "\/System\/Library\/Frameworks\/IOKit.framework\/Versions\/A\/IOKit",
     "name" : "IOKit"
   },
@@ -471,7 +471,7 @@
     "CFBundleShortVersionString" : "291.4",
     "CFBundleIdentifier" : "com.apple.CoreDisplay",
     "size" : 1216063,
-    "uuid" : "UUID-234",
+    "uuid" : "24682CF5-C129-3A3F-91C7-80A228552372",
     "path" : "\/System\/Library\/Frameworks\/CoreDisplay.framework\/Versions\/A\/CoreDisplay",
     "name" : "CoreDisplay",
     "CFBundleVersion" : "291.4"
@@ -481,7 +481,7 @@
     "arch" : "x86_64",
     "base" : 140703178424320,
     "size" : 294290,
-    "uuid" : "UUID-235",
+    "uuid" : "92776FBE-9CC6-313D-B6A1-8FFE434062EF",
     "path" : "\/usr\/lib\/system\/libdispatch.dylib",
     "name" : "libdispatch.dylib"
   }
@@ -489,7 +489,7 @@
   "sharedCache" : {
   "base" : 140703131418624,
   "size" : 30064771072,
-  "uuid" : "UUID-236"
+  "uuid" : "31374756-89B4-34E8-A34F-56C5D57216A1"
 },
   "vmSummary" : "ReadOnly portion of Libraries: Total=786.8M resident=0K(0%) swapped_out_or_unallocated=786.8M(100%)\nWritable regions: Total=3.6G written=0K(0%) resident=0K(0%) swapped_out=0K(0%) unallocated=3.6G(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nCG backing stores                 15.6M        3 \nCG framebuffers                  903.0M        8 \nCG framebuffers (reserved)       582.1M        7         reserved VM address space (unallocated)\nCoreAnimation                     15.9M        4 \nCoreGraphics                        20K        4 \nKernel Alloc Once                    8K        1 \nMALLOC                             2.1G      107 \nMALLOC guard page                   48K       12 \nMach message                        12K        1 \nSTACK GUARD                       56.1M       16 \nStack                             16.1M       16 \nVM_ALLOCATE                       15.6M       35 \nVM_ALLOCATE (reserved)              24K        5         reserved VM address space (unallocated)\n__CGSERVER                           4K        1 \n__CTF                               824        1 \n__DATA                            17.5M      503 \n__DATA_CONST                      68.9M      548 \n__DATA_DIRTY                      2884K      437 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       161.6M       31 \n__OBJC_RO                         65.2M        1 \n__OBJC_RW                         2598K        3 \n__SLSERVER                           4K        1 \n__TEXT                           625.2M      561 \n__TPRO_CONST                         16        2 \nmapped file                       34.4M        4 \nshared memory                      904K       20 \n===========                     =======  ======= \nTOTAL                              4.6G     2334 \nTOTAL, minus reserved VM space     4.1G     2334 \n",
   "legacyInfo" : {

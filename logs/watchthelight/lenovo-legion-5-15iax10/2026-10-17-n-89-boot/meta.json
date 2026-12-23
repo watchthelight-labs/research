@@ -2,7 +2,7 @@
  "collected": "2026-10-17",
  "component": "native",
  "files": {
-  "opencore-2026-10-17-023833.txt": "870476ee91adac7b42eca5e02ab123ebe6f01532ecdacce3a4e99231c145c932",
+  "opencore-2026-10-17-023833.txt": "394bf38b5daabbdb5746f63ac6c7ead3c0dfed455b0a3a9f8b00fa2a7ab6be62",
   "tahoe-nvgfx.log": "73622fe3efd5829de3db243a4d0fe1606f315c71ccf543d6f6506881150451a5"
  },
  "kexts": {},
@@ -14,7 +14,7 @@
   "replaced": {
    "UUID": 273
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-89",
  "username": "watchthelight"

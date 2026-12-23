@@ -5,10 +5,10 @@
   "README.md": "e7a367c23b3f4faa760d061681e224fdc4156a4fc31abdba90e24e7a5d92067a",
   "ioreg.txt": "6202545f26154bb0abf477cfcbdb1658c4e59f3176b3ed7a198ee42379506d8d",
   "kernel-log.txt": "8bd64ef4446682447108a9969fe305f6ff4394acb6c2a0de148f9a398fa32cdb",
-  "kmutil.txt": "0545060f86d1432d157ef2149516da5320287074ba69b2c6aa4402eee48d2f5d",
-  "opencore-2026-10-24-151532.txt": "d5eab120e04dbb81f840b352d0d45064c0a7b58408302ca6c1c54e3aa6b3c3be",
-  "panic-string.txt": "64313b087b71aa286386ce7627439f69110ad3c232b488b2471d69932308d5a3",
-  "post.txt": "973f17aedb93c2e47a1841e1b22c9128d315325e4caebc83c2c4aa6f94e8badd",
+  "kmutil.txt": "a3c0bc5fcd4d19c68bc95e2fb1cee23636c956a0ac3b6dfad8e81479df827d73",
+  "opencore-2026-10-24-151532.txt": "5ca4de4da07a83f5379398bd438ddfaa544ecd0d4581218d3500fcc3e50aaf69",
+  "panic-string.txt": "5f1793c9bf0cd0d0ebaaa2ef0bef2bf58b9725e3943b7ec12d4cf23590f24ce7",
+  "post.txt": "f27a216f2ae4289e1e963543e5dcc525936bbdf1120d8528382be663a37eff63",
   "remote-log-err.txt": "b5f8860208316a02a92837320681399922c9d2e1f7d8ede5788669493f2a1252",
   "remote-log.txt": "f94ea77c493324e4812c8cd1680d83466266c52c75cc3dadaecb2c58bdf9a3eb",
   "result.json": "f1787dc1153202b2db84c1c5c755bb7eeb8f0560c73adeb8589dca909ad1f921",
@@ -26,7 +26,7 @@
    "IP": 7,
    "UUID": 326
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-287",
  "username": "watchthelight"

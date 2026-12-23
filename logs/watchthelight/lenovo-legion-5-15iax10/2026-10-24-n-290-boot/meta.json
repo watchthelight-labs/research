@@ -6,9 +6,9 @@
   "geekbench-translate-fail.txt": "f508c83003b699d06ee58a892d3eb2c079dd6c7a386511d47d2ebde939163f00",
   "ioreg.txt": "5d0aa87ecdd38112ae6aa3f5c016f2461b8c684beaa2d30469c6f85713d334a5",
   "kernel-log.txt": "9f56fca152030dba9e8ee76dee4fc8967ab667507b5878f0f9ab819d55b6b9a6",
-  "kmutil.txt": "005835391985c62fab6e3760bb87ca831ce5e8b08e2c41cc6da37279980c802c",
-  "opencore-2026-10-24-160706.txt": "7d238d94fa83e2bcdd630fe3f9836c51fdadfc1d321632621d6dad36e315c84a",
-  "post.txt": "0a0f4c713f387cf84c18b7919fcabca62ba244cb92bc8407f1203336684fa681",
+  "kmutil.txt": "18535790717ab8b259f856faf2543a3ce4d56aaca3c3c99eb40309548d42e552",
+  "opencore-2026-10-24-160706.txt": "49373e1fb4520d0f0c4177515c40ad10eaac1ada8a32b117318c244bee44aed0",
+  "post.txt": "91c3899288babc038185900499d93a165e43d6015db01de6dcd9c9450975eba0",
   "remote-log-err.txt": "e3ae309cfd05ab147ba911154d1ff053db0161bf820d6bf87dc46be580c053b0",
   "remote-log.txt": "4d71f10507cb18e846a8fb05be7f91ec76ae3f6aefed4835dfef21e4b8870a15",
   "result.json": "d844583e30e4dfbc67d05a6ef602ab98a89a320db05622f95225ba0ae94b5d97",
@@ -27,7 +27,7 @@
    "IP": 7,
    "UUID": 308
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-290",
  "username": "watchthelight"

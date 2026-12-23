@@ -5,11 +5,11 @@ production boot (-wegnoigpu); skip
 boot-args: boot-args	-v debug=0x100 keepsyms=1 agdpmod=pikera voodoo-layout-id=21 msgbuf=33554432 -btleadv -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 -itlawdlanybuild
 == load XeGfx ==
 XeGfx load exit=0
-  163    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) UUID-3 <20 19 9 7 6 3 1>
+  163    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) B9220881-EF10-3A81-ABFF-CE95DA6A6113 <20 19 9 7 6 3 1>
 == load XeGfxAccel ==
 Accel load exit=0
-  163    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) UUID-3 <20 19 9 7 6 3 1>
-  165    0 0xffffff7f97380000 0x15ff5    0x15ff5    org.watchthelight.XeGfxAccel (0.9) UUID-4 <157 114 89 19 7 6 3 1>
+  163    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) B9220881-EF10-3A81-ABFF-CE95DA6A6113 <20 19 9 7 6 3 1>
+  165    0 0xffffff7f97380000 0x15ff5    0x15ff5    org.watchthelight.XeGfxAccel (0.9) 7A64AE27-9E48-38EC-BA7D-645CFEB7294A <157 114 89 19 7 6 3 1>
 == stage 1 ==
 debug.xegfx_stage: 0 -> 1
                         0               1               0               0
@@ -107,11 +107,11 @@ production boot (-wegnoigpu); skip
 boot-args: boot-args	-v debug=0x100 keepsyms=1 agdpmod=pikera voodoo-layout-id=21 msgbuf=33554432 -btleadv -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 -itlawdlanybuild
 == load XeGfx ==
 XeGfx load exit=0
-  164    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) UUID-3 <20 19 9 7 6 3 1>
+  164    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) B9220881-EF10-3A81-ABFF-CE95DA6A6113 <20 19 9 7 6 3 1>
 == load XeGfxAccel ==
 Accel load exit=0
-  164    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) UUID-3 <20 19 9 7 6 3 1>
-  165    0 0xffffff7f97380000 0x15ff5    0x15ff5    org.watchthelight.XeGfxAccel (0.9) UUID-4 <155 115 81 19 7 6 3 1>
+  164    0 0xffffff7f96dc5000 0x31851e   0x31851e   org.watchthelight.XeGfx (0.0.48) B9220881-EF10-3A81-ABFF-CE95DA6A6113 <20 19 9 7 6 3 1>
+  165    0 0xffffff7f97380000 0x15ff5    0x15ff5    org.watchthelight.XeGfxAccel (0.9) 7A64AE27-9E48-38EC-BA7D-645CFEB7294A <155 115 81 19 7 6 3 1>
 == stage 1 ==
 debug.xegfx_stage: 0 -> 1
                         0               1               0               0

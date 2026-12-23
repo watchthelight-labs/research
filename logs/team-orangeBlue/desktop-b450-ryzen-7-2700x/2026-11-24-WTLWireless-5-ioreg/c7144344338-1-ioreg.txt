@@ -1,7 +1,7 @@
 ~ % kmutil showloaded | grep -i -E 'mtk|itlwm|bluetool'
 No variant specified, falling back to release
-   57    0 0                  0xa000     0xa000     as.acidanthera.BlueToolFixup (2.6.8) UUID-1 <52 9 7 6 3 2 1>
-  105    0 0                  0x79000    0x79000    org.watchthelight.MtkBt (0.2.4) UUID-2 <24 7 6 3>
+   57    0 0                  0xa000     0xa000     as.acidanthera.BlueToolFixup (2.6.8) F79E90EC-E91C-3D93-83D1-C0C5C9206285 <52 9 7 6 3 2 1>
+  105    0 0                  0x79000    0x79000    org.watchthelight.MtkBt (0.2.4) BFE44C2D-61FE-3173-B252-9085598D01D7 <24 7 6 3>
  ~ % ioreg -r -c MtkWlan -l -w0 | head -60 
  ~ % log show --last boot --predicate 'eventMessage CONTAINS "MtkWlan"' | tail -80
 Timestamp                       Thread     Type        Activity             PID    TTL 

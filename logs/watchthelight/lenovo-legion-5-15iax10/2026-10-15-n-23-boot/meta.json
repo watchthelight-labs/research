@@ -3,12 +3,12 @@
  "component": "native",
  "files": {
   "00-info.txt": "38e5a2b7bf57dd125a5bdbfcd76b2cfe296846495b56dead672fb8b6ce3a2811",
-  "classcount-head.txt": "5564a6ed5fbd38c38402f77351b4cab42b6e369aef56734af38085bc4b76eea2",
+  "classcount-head.txt": "ed7efdf5e914f5ff26155e8d6592db7bcd73092e077aff2d024b4c75fca63bc5",
   "ioreg-ec.txt": "72e213c7268f631272fd4cccb0e163883b5471b968beedbdb0b92f0803b58e95",
-  "ioreg-ite-hs05.txt": "65a2d8de0b8bab302cf5a0c9e1da6eb961732b4c1184df05ab5c536a0e5af468",
-  "ioreg-rtc.txt": "005b6ffaa5b143ce02307d78c269056f1077027524607eb997dcad821023348c",
-  "kexts.txt": "82afaabf191da282c4ffcf227736ca08aa176549f4b257da684e66a2077549c8",
-  "opencore-2026-10-15-113209.txt": "2a9c21ef25adfb7fb0b413988989c97a31b2bafd9d71c4d5b328312af80fbfcb",
+  "ioreg-ite-hs05.txt": "cfed8c9b383b5c27849188a62b9135afa182bd15d0fdf3232d65388df3b398cd",
+  "ioreg-rtc.txt": "1c699156d4320ca329d796e91cf2a1f945ea5148d085566a662ef8cf79b1f096",
+  "kexts.txt": "667b88266aa2009651258885b207fac19d9a411309e299a9e20975ce4f5e3250",
+  "opencore-2026-10-15-113209.txt": "2ad718a9ab158beb9302eb8ab39341a1bd563030f5c74e7b2f18f5a16cd8da75",
   "usbdev-t1.txt": "c0280197e5355de4612c629be42c022f4f2bcea94e898c7cbe8a3e889242f99f",
   "usbdev-t2.txt": "c0280197e5355de4612c629be42c022f4f2bcea94e898c7cbe8a3e889242f99f",
   "windows-usb-ports.txt": "cd611ef18cee2c30087527a7dffa50ae62814a49c48568f5cfe0e4983b9b3f59"
@@ -25,7 +25,7 @@
    "SERIAL": 3,
    "UUID": 197
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-23",
  "username": "watchthelight"

@@ -4,7 +4,7 @@
  "files": {
   "README.md": "a22ad9d35fd617dfa792a40e3c7ac3bfe41691b790b62d03f6db3846c0306759",
   "boot-state.txt": "335906782ad14c4448942a9480e8916737eaa616a393f9f9c473a33927d92edb",
-  "opencore-2026-11-26-173848.txt": "c71f8094bae279942a8eb2ab20915fa86d08e10989f212783b2643ac9d4d2981"
+  "opencore-2026-11-26-173848.txt": "33f9534a53d47fba810a5c0a07a2c42a0227506a0ba7f49b0984f1bcb3e7233b"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -16,7 +16,7 @@
    "IP": 1,
    "UUID": 134
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-380",
  "username": "watchthelight"

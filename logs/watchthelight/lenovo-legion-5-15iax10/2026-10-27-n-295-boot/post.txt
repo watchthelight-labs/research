@@ -217,7 +217,7 @@ debug rc=0
 2026-10-27 16:10:50.308 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: library index: stored cost=33732 retained=33732 entries=1 weak=0
 2026-10-27 16:10:50.308 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: newLibraryWithSource: Apple's _MTLLibrary (3904 B container) -> ours
 2026-10-27 16:10:50.308 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: lazy air: 1 texts decoded on first use across 1 disk-indexed libraries holding 1 names (0 failed)
-2026-10-27 16:10:50.338 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: translate: opened UUID-590 /Users/USER/src/NvGfx-build/debug-xe/plugin/libnvmtl_translate.dylib (cache tag sha256-669fc3c511ae044a9b6439d7caeb0112e5d1d807be6e2811b62df8637a23e3de-u2)
+2026-10-27 16:10:50.338 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: translate: opened D7C517D1-6D1D-3DCD-8CDE-C95F8351AB69 /Users/USER/src/NvGfx-build/debug-xe/plugin/libnvmtl_translate.dylib (cache tag sha256-669fc3c511ae044a9b6439d7caeb0112e5d1d807be6e2811b62df8637a23e3de-u2)
 2026-10-27 16:10:50.338 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: translate: in-process AIR->SPIR-V library loaded
 2026-10-27 16:10:50.339 Df mtlprobe[1983:3217] (NVMTLDriver) NVMTL: spvcache: 0.0 MiB in 4 files (0 unreadable), under the 2048 MiB cap - nothing trimmed
 2026-10-27 16:10:50.351 Df mtlprobe[1983:3215] (NVMTLDriver) NVMTL: library: fill (kernel) -> 1184 bytes of SPIR-V (translated)

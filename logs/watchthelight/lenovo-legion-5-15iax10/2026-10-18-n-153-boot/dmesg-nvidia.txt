@@ -493,7 +493,7 @@ so_gencnt: 5996 so_state: 0x0102 process: Spotify Helper:845 bytes in/out: 0/0 p
 [  216.634753]: NVRM-fb: cursor apply 5000: ok 1 rc 0 at 1904,414 visible 1
 [  216.634769]: NVRM-fb: cursor apply 5000: ok 1 rc 0 at 1904,414 visible 1
 [  216.972755]: NVRM-xnu: post #100000 caller chain (nv_post_event at 0xffffff7fb37ef210, isr-thread 1)
-[  216.972777]:          com.nullmoth.NVRM(2.3.6)[UUID-351]@0xffffff7f96dde000->0xffffff7f97b5efff
+[  216.972777]:          com.nullmoth.NVRM(2.3.6)[49375050-07A2-3144-BD9B-5F7C061F3FD2]@0xffffff7f96dde000->0xffffff7f97b5efff
 [  217.635161]: NVAccel: newResource -> <ptr>
 [  217.635165]: NVAccel: newResource -> <ptr>
 [  217.635170]: NVAccel: newSysMemory -> <ptr>

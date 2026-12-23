@@ -4751,7 +4751,7 @@ gpu 0xed3b      fb0:0 0x10000064b     /NVRM/NVRMDisplay/NVRMFramebuffer
 2026-10-19 21:06:57.130 Df kernel[0:13e5] (NVAccel) NVAccel: newUserClient(0x4e560000) -> IOAccelNVRMBridge on the ACCELERATOR (rm type 0)
 2026-10-19 21:06:57.131 Df kernel[0:8d3] NVRM-xnu: post #1000 caller chain (nv_post_event at 0xffffff7fa9bef080, isr-thread 1)
 Backtrace 0xffffff7f96e7e252 0xffffff7f96e7e328 0xffffff7f9709b575 0xffffff7f96f7af15 0xffffff7f96fa5b8f 0xffffff7f96fa2573 0xffffff7f96fa226e
-2026-10-19 21:06:57.131 Df kernel[0:8d3]          com.nullmoth.NVRM(0.1)[UUID-365]@0xffffff7f96dde000->0xffffff7f97b5efff
+2026-10-19 21:06:57.131 Df kernel[0:8d3]          com.nullmoth.NVRM(0.1)[0BCD1A43-59F5-3D4C-9BA3-A3BE510552DE]@0xffffff7f96dde000->0xffffff7f97b5efff
 2026-10-19 21:06:57.134 Df kernel[0:130c] (NVAccel) NVAccel: newUserClient(0x4e560000) -> IOAccelNVRMBridge on the ACCELERATOR (rm type 0)
 2026-10-19 21:06:57.134 Df kernel[0:130c] (NVAccel) NVAccel: newUserClient(0x4e560000) -> IOAccelNVRMBridge on the ACCELERATOR (rm type 0)
 2026-10-19 21:06:57.135 Df kernel[0:41d] (NVAccel) NVAccel: newResource -> <private>
@@ -11275,7 +11275,7 @@ gpu 0xed3b      fb0:0 0x10000064b     /NVRM/NVRMDisplay/NVRMFramebuffer
 2026-10-19 21:07:32.119 Df kernel[0:222] (NVRM) NVKMS-rm: DUP_OBJECT src client 0xc1d0000d obj 0x1000c -> status 0x0
 2026-10-19 21:07:32.233 Df kernel[0:8d3] NVRM-xnu: post #100000 caller chain (nv_post_event at 0xffffff7fa9bef080, isr-thread 1)
 Backtrace 0xffffff7f96e7e252 0xffffff7f96e7e328 0xffffff7f9709b575 0xffffff7f96f7af15 0xffffff7f96fa5b8f 0xffffff7f96fa2573 0xffffff7f96fa226e
-2026-10-19 21:07:32.233 Df kernel[0:8d3]          com.nullmoth.NVRM(0.1)[UUID-365]@0xffffff7f96dde000->0xffffff7f97b5efff
+2026-10-19 21:07:32.233 Df kernel[0:8d3]          com.nullmoth.NVRM(0.1)[0BCD1A43-59F5-3D4C-9BA3-A3BE510552DE]@0xffffff7f96dde000->0xffffff7f97b5efff
 2026-10-19 21:07:32.350 Df kernel[0:222] (NVRM) NVKMS-rm: DUP_OBJECT src client 0xc1d0000d obj 0x10029 -> status 0x0
 2026-10-19 21:07:32.350 Df kernel[0:222] (NVRM) NVKMS-rm: DUP_OBJECT src client 0xc1d0000d obj 0x1000c -> status 0x0
 2026-10-19 21:07:32.466 Df kernel[0:222] (NVRM) NVKMS-rm: DUP_OBJECT src client 0xc1d0000d obj 0x10009 -> status 0x0

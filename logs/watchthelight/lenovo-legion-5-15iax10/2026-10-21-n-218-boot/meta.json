@@ -2,11 +2,11 @@
  "collected": "2026-10-21",
  "component": "native",
  "files": {
-  "Kernel-2026-10-21-114820.panic": "505606dd7121496d3a9f605aa16aaad00c26a6b94b166bc7465f22f7d2e3e5a1",
+  "Kernel-2026-10-21-114820.panic": "4aa20d3b71da9dba82781e13400eccd6e6e141e45afba22202603e128ca4ea73",
   "README.md": "346b3dadbbbf2d472657b0327c90cda05d1d1d313650bb2969ede15fae744920",
   "ioreg.txt": "6926ff28215b7d237bbb32218f4b6ad826f8ecfae5726d600c48f07600578a4d",
   "kernel-log.txt": "dcb0f47ed5af6f0b06ce56db410d31989d71f17f4d9dbc66e88bcd625a23315f",
-  "kmutil.txt": "b662628fb7b6941102362c647ca46490213dd8f317b43cf3a437d1cbd54ec511",
+  "kmutil.txt": "4380161d27bae33f04ba9b59cc4871d0599d6fc1ef368baeac02e0d787e067f1",
   "sysctl.txt": "8b7f17bce0f6093d25d7d282bf53f10536cb131cf257cc394581c272fa641cad"
  },
  "kexts": {},
@@ -18,7 +18,7 @@
   "replaced": {
    "UUID": 183
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-218",
  "username": "watchthelight"

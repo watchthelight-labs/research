@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote_to_bytes
 
-VERSION = "3"
+VERSION = "3.1"
 
 # Map values that are also published defaults, so they appear in every user's logs: MtkWlan's shipped
 # MtkAutoOpenSsids list (Info.plist, README). They stay tokens in our own logs but do not block anyone else's.
@@ -284,6 +284,52 @@ OPENCORE_PAIR = re.compile(r"\b(?:HW_)?(SSN|MLB|ROM|SmUUID)\s+(\S+)")
 OPENCORE_KIND = {"SSN": "SERIAL", "MLB": "MLB", "ROM": "ROM", "SmUUID": "UUID"}
 SSID_LIST = re.compile(r"(?<=Ssids)\"?\s*=\s*\((?:\"[^\"\n]*\"|[^)\"\n])*\)")
 
+
+def _disk_id(v: str):
+    """An EUI-64, NGUID or WWN (16 or 32 hex digits, however they are grouped) the way Windows prints it as the serial number of
+    an NVMe disk, 001B_448B_12A9_773C.: one stored form, so one disk has one token in every spelling. None when it has hardly
+    any digits: a disk without an id has zeros there, and cheap parts share one like 01-00-00-00-68-4c-e0-00."""
+    h = re.sub(r"[ _.:-]", "", v).upper()
+    if len(h) not in (16, 32) or sum(b != "00" for b in re.findall("..", h)) < 5:
+        return None
+    return "_".join(re.findall("....", h)) + "."
+
+
+def _guid(v: str):
+    """a GUID from its 16 bytes as they lie in memory"""
+    b = bytes.fromhex(v)
+    h = (b[3::-1] + b[5:3:-1] + b[7:5:-1] + b[8:]).hex().upper()
+    return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
+
+
+# Hardware that a text names without a key in front: the UEFI device paths in OpenCore's log, /dev/disk/by-id, smartctl, nvme-cli,
+# lspci, and the instance ids of Windows. (pattern, kind of its group, what turns the group into the stored form, words to look for)
+DISK = rf"{HEX}(?:[ _-]?{HEX}){{15}}(?:(?:[ _-]?{HEX}){{16}})?"
+DEVICES = [
+    # the firmware prints the bytes of an EUI-64 last one first
+    (re.compile(rf"\bNVMe\(0x{HEX}{{1,8}},((?:{HEX}{{2}}-){{7}}{HEX}{{2}})(?=\))"), "SERIAL", lambda v: _disk_id("".join(reversed(v.split("-")))), ("nvme(",)),
+    # Apple's boot.efi wants an NVMe disk as an SAS node: 4 bytes of namespace, 8 of EUI-64, 4 that mean nothing
+    (re.compile(rf"\bSasEx\((0x{HEX}{{2}}000000{HEX}{{8}},0x{HEX}{{16}})(?=,)"), "SERIAL", lambda v: _disk_id(v[10:18] + v[21:29]), ("sasex(",)),
+    (re.compile(rf"\b(?:SAS|SasEx|Fibre|FibreEx)\((0x{HEX}{{16}})(?=,)"), "SERIAL", lambda v: _disk_id(v[2:]), ("sas(", "sasex(", "fibre")),
+    (re.compile(r"\b(?i:UsbWwid)\((?:0x[0-9A-Fa-f]+,){3}\"([^\"\n]{4,64})(?=\")"), "SERIAL", str, ("usbwwid(",)),
+    # an APFS volume: the type of the node, then the volume's UUID as raw bytes
+    (re.compile(rf"\bVenMedia\([\w-]{{6,40}},({HEX}{{32}})(?=\))"), "UUID", _guid, ("venmedia(",)),
+    (re.compile(rf"\bHD\(\d+,MBR,(0x{HEX}{{8}})(?=,)"), "UUID", lambda v: f"{v[2:6]}-{v[6:]}" if v[2:].strip("0") else None, (",mbr,",)),
+    (re.compile(rf"\b(?:MAC|Bluetooth|BluetoothLE)\(({HEX}{{12}})(?=[,)])"), "MAC", str, ("mac(", "bluetooth(", "bluetoothle(")),
+    (re.compile(rf"(?i)\b(?:DEV|BLUETOOTHDEVICE)_({HEX}{{12}})(?!\w)"), "MAC", str, ("dev_", "bluetoothdevice_")),
+    (re.compile(rf"(?i)\b(?:eui|naa|nguid)\.({HEX}{{16}}(?:{HEX}{{16}})?)(?!\w)"), "SERIAL", _disk_id, ("eui.", "naa.", "nguid.")),
+    (re.compile(rf"\bwwn-(0x{HEX}{{16}}(?:{HEX}{{16}})?)(?!\w)"), "SERIAL", lambda v: _disk_id(v[2:]), ("wwn-0x",)),
+    (re.compile(rf"(?i)(?<![A-Za-z])(?:EUI-?64|NGUID|WWN Device Id|WWN|WWID|UniqueId)\b[\"']?[ \t]*[:=][ \t]*[\"']?(?:0x)?({DISK})(?!\w)"), "SERIAL", _disk_id,
+     ("eui", "nguid", "wwn", "wwid", "uniqueid")),
+    (re.compile(rf"(?i)\bDevice Serial Number[ \t]+((?:{HEX}{{2}}-){{7}}{HEX}{{2}})(?![\w-])"), "SERIAL", _disk_id, ("device serial number",)),
+    # the serial is the last part of the name, before the namespace, the unit and the partition
+    (re.compile(r"\bby-id/(?:ata|nvme|usb|scsi|mmc|virtio)-[\w.:+-]*_(?:0x)?([0-9A-Za-z]{6,40})(?=(?:_\d{1,2})?(?:-\d+:\d+)?(?:-part\d+)?(?![\w.:-]))"), "SERIAL", str, ("by-id/",)),
+    (re.compile(r"(?m)^/dev/nvme\d+n\d+[ \t]+(?:/dev/ng\d+n\d+[ \t]+)?([0-9A-Z]{8,20})(?=[ \t]+\S)"), "SERIAL", str, ("/dev/nvme",)),
+    (re.compile(r"(?m)^[ \t]*sn[ \t]+:[ \t]+([\w-]{6,40})(?=[ \t]*$)"), "SERIAL", str, ("sn ", "sn\t")),
+    # Windows makes ids with an ampersand in them up; one without is the serial number that the device reports
+    (re.compile(r"(?i)\bUSB(?:STOR)?[\\#]{1,2}[^\s\\#\"&]+&[^\s\\#\"]+[\\#]{1,2}([0-9A-Z]{8,64})(?=(?:&\d+)?(?![\w&]))"), "SERIAL", str, ("usb\\", "usb#", "usbstor")),
+]
+
 # a few things are never published, token or not
 WORDS = r"pass(?:phrase|word|wd)|psk|pmk|client[_-]secret|secret[_-]?key|api[_-]?key|(?:access|auth)[_-]?token"
 # a setting's value ("lock screen password = Never, FileVault off") is no password
@@ -465,6 +511,13 @@ def _swap(tok: Tokens, m, groups):
     return text
 
 
+def _device(tok: Tokens, m, kind: str, stored):
+    """a match of DEVICES with its group replaced by the token of the stored form; as it was when there is no id in it"""
+    value = stored(m.group(1))
+    token = tok.get(kind, value) if value else None
+    return m.group(0)[:m.start(1) - m.start()] + token + m.group(0)[m.end(1) - m.start():] if token else m.group(0)
+
+
 # a link on github.com or on a host of githubusercontent.com; the host is part of it, so another site's path that names them is no link
 PUBLIC_LINK = re.compile(r"(?i)https?://(?:[\w-]+\.)*(?:github\.com/user-attachments/(?:assets/|files/\d+/)|githubusercontent\.com/[^\s\"'<>()]{0,200}?)$")
 
@@ -474,15 +527,41 @@ def _public_link(text: str, start: int) -> bool:
     return bool(PUBLIC_LINK.search(text[max(0, start - 260):start]))
 
 
+# Where a UUID is public: (what stands in front of it, what follows, only one that a linker made: version 3).
+# A build has its own (kernel, kext, library, boot.efi). It is needed to find the symbols for a crash, and every machine that runs the
+# build shows the same one. A type is defined by a specification or a program, and is the same everywhere too.
+PUBLIC_UUID = [(re.compile(f"(?:{front})$"), re.compile(behind), linker) for front, behind, linker in (
+    (r"(?i:kernel ?(?:cache|collection)? uuid): *", "", False),
+    (r"\)\[", r"\]", False),                                        # name(1.0)[uuid]: the backtrace of a panic
+    (r"\([\w.]+\) ", " <", False),                                  # kextstat
+    (r"<", r">\s*(?:__TEXT_EXEC\s+)?/", False),                     # the images of a crash report, a spindump, an error of dyld
+    (r"\nUUID: +", r"\r?\nPath:", True),                             # the process that a spindump is about
+    (r"\bShared Cache: +", " slid base", False),
+    (r"", r" \((?:x86_64|arm64)", False),                           # dwarfdump --uuid
+    (r"\bv[\w.]+ \(", r"\) in ", False),                            # kmutil, about a kext that it loads
+    (r"\b(?:opened|image) ", " /", True),                           # a driver's own line about a file that it loaded
+    (r"\"slice_uuid\"\s*:\s*\"", "", False),
+    (r"\[\"", r"\",\s*\d+,\s*\"[A-Z]\"\]", False),                  # the images of a crash report in JSON, short form
+    (r"\"size\"\s*:\s*\d+,\s*\"uuid\"\s*:\s*\"", "", True),         # and long form (lsblk -b --json writes the UUID of a disk like this)
+    (r"\"RecordUuid\"\s*:\s*\"", "", False),                        # the build record that boot.efi prints of itself
+    (r"<- BS\.\w+ ", "", False),                                    # a protocol that boot.efi asks the firmware for
+    (r"\bVen(?:Hw|Msg|Media)\(", "", False),                        # the type of a vendor's node in a device path
+)]
+
+
+def _in_plugin_types(text: str, start: int) -> bool:
+    """start is inside the braces of ioreg's "IOCFPlugInTypes" = {"type of a plug-in"="path of its bundle",...}"""
+    key = text.rfind("\"IOCFPlugInTypes\"", max(0, start - 600), start)
+    return key >= 0 and not re.search(r"[}\n]", text[key:start])
+
+
 def _public_uuid(m) -> bool:
-    """a build's UUID (kernel, kext, library): needed to find its symbols, and the same on every machine;
-    the name of a file in a github.com attachment link"""
-    before, after = m.string[max(0, m.start() - 40):m.start()], m.string[m.end():m.end() + 12]
-    return _public_link(m.string, m.start()) or bool(re.search(r"(?i)kernel ?(?:cache|collection)? uuid: *$", before)
-                or (before.endswith(")[") and after.startswith("]"))
-                or (re.search(r"\([\w.]+\) $", before) and after.startswith(" <"))
-                or (before.endswith("<") and after.startswith("> /"))
-                or re.match(r" \((?:x86_64|arm64)", after))
+    """a UUID that says nothing about a machine (PUBLIC_UUID), or the name of a file in a github.com attachment link"""
+    text, start = m.string, m.start()
+    before, after, linker = text[max(0, start - 80):start], text[m.end():m.end() + 40], text[start + 14:start + 15] == "3"
+    return (_public_link(text, start)
+            or any(front.search(before) and behind.match(after) and (linker or not only) for front, behind, only in PUBLIC_UUID)
+            or (after.startswith("\"=\"") and _in_plugin_types(text, start)))
 
 
 ROLES = set("support info security sales contact help press abuse postmaster webmaster noreply no-reply donotreply feedback privacy "
@@ -601,6 +680,9 @@ def _label(m, tok: Tokens) -> str:
     return m.group(0).replace(value, token) if token else m.group(0)
 
 
+DISK_ID = re.compile(r"[0-9a-f]{4}(?:_[0-9a-f]{4}){3}(?:(?:_[0-9a-f]{4}){4})?\.")      # what _disk_id makes, in lower case
+
+
 def _spellings(kind: str, value: str):
     """how a known value can be written, lower case"""
     v = value.lower()
@@ -610,6 +692,9 @@ def _spellings(kind: str, value: str):
         return [v, v.replace("-", "")]
     if kind == "SSID":
         return [v, v.encode().hex()]
+    if kind == "SERIAL" and DISK_ID.fullmatch(v):
+        b = re.findall("..", re.sub(r"[_.]", "", v))
+        return [v, v[:-1], "".join(b), "-".join(b), "-".join(reversed(b)), ":".join(b)]
     return [v]
 
 
@@ -641,7 +726,7 @@ def replace_known(text: str, table: dict) -> str:
     starts = [a for a, _ in spans]
 
     def sub(m):
-        if UUID_RE.fullmatch(m.group(0)) and _public_link(text, m.start()):
+        if UUID_RE.fullmatch(m.group(0)) and _public_uuid(m):
             return m.group(0)
         i = bisect.bisect_right(starts, m.start()) - 1
         inside = (i >= 0 and m.start() < spans[i][1]) or (i + 1 < len(spans) and spans[i + 1][0] < m.end())
@@ -793,6 +878,8 @@ def redact(text: str, machine: str, mapping: dict):
     text = _apply(DASH_HOME_RE, lambda m: m.group(1) + ("USER" if tok.get("USER", m.group(2)) or True else ""), text, ("-users-", "-home-"))
     for (regex, kinds), (hint, after) in zip(NAMES, NAME_HINTS):
         text = _apply(regex, lambda m, k=kinds: _swap(tok, m, list(enumerate(k, 1))), text, hint, after)
+    for regex, kind, stored, hint in DEVICES:
+        text = _apply(regex, lambda m, k=kind, f=stored: _device(tok, m, k, f), text, hint)
     text = shape(UUID_RE, "UUID", skip=_public_uuid, hints=(NEEDS_UUID,))
     text = shape(UDID_RE, "UUID", hints=(NEEDS_UDID,))
     text = shape(MAC_RE, "MAC", hints=(NEEDS_MAC,))
@@ -829,7 +916,7 @@ def leftovers(text: str, mapping: dict = None, machine: str = "-/-"):
     if mapping:   # no known private value may survive anywhere
         for table in mapping.get("machines", {}).values():
             regex, _tokens = known_values(table, text)
-            if regex and any(not (UUID_RE.fullmatch(m.group(0)) and _public_link(text, m.start())) for m in regex.finditer(text)):
+            if regex and any(not (UUID_RE.fullmatch(m.group(0)) and _public_uuid(m)) for m in regex.finditer(text)):
                 problems.append("a value from the private map is still present")
                 break
     return problems

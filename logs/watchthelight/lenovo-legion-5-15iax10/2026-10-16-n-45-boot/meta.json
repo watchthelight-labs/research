@@ -12,10 +12,10 @@
   "i2cprobe.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
   "ifconfig.txt": "093e5499cb9091653ed88c66cc2b1725d6332d1b1d47fdba2fcbb725dfdde93e",
   "installed-os-state.txt": "3155242ff6e5501fc9f1db9ea2184d2192afe20143c94e5419f550fe5db10ded",
-  "kexts.txt": "d13048f37f06e63b80a107d0b5d70b0eff3e974f1d08ddd8d04352bcb9d8df72",
+  "kexts.txt": "eee45dccd6e84c6dffa629e0e4624e37b92f84b850830e46232240b164044960",
   "mtkwlan-after.txt": "3068d87f661c27ef7bc81ccf9d1b59cb6b2aa45eca46050c271cc476f6fd42b4",
   "mtkwlan.txt": "717cfa54d526663cfd33806585e4bc947a35cfbce0a08ebe20789628041b1587",
-  "opencore-2026-10-16-020739.txt": "7b57ca71e74c8dbb4b2c10575ceb3482860fd0342dfb177969f252a444cd12e9",
+  "opencore-2026-10-16-020739.txt": "d4973d3fa53489842339c22ed7ae2fb6083ea874906d8e8b642af3b1184df8db",
   "ping-down.txt": "0117048fbe4d7d5e318f417043a4bf90475abdc10bcfc9493d57cf44e1a25492",
   "ping-idle.txt": "4c466e96edfc2a26671261a2ce31d79a8cfe49267486ae143f1dc0c0660801c4",
   "ping-up.txt": "f853211cf9672b7e2da25d16a461736d0124ccc6efd50684f96e8fbd06a923cd",
@@ -36,7 +36,7 @@
    "IP": 85,
    "UUID": 197
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-45",
  "username": "watchthelight"

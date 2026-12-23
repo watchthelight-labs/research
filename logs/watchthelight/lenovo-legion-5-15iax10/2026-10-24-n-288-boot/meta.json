@@ -5,10 +5,10 @@
   "README.md": "8187c3b1ffdfeb9ee81de8a7f4e1a31d54c270290ea7bc1270540f927df64279",
   "ioreg.txt": "1ddfe1e20748b6a1664bd8847f6b2aedb925a1768c318828d070abe48506433d",
   "kernel-log.txt": "1b8cad1e46654eb98fbb9d0cde1320f9323688a9da54985c350d35d1ca617d04",
-  "kmutil.txt": "5171d2f51e4696c988eec9f367dac65b1e363cca5eddc7ec2c6b10ed71009e51",
-  "opencore-2026-10-24-153450.txt": "fda9876a8047e192fefde523409f2e7bb85749b2c4e9fd61281a535151d7eeb8",
+  "kmutil.txt": "ee2322d1b512a59b93566177b8a3c4bba36292596d3aa3fea8d5a6b6c89e5703",
+  "opencore-2026-10-24-153450.txt": "817e40a985ff8d5f25b382ec608732f58ef6488917dcd85d12dd5d1ad211cf5e",
   "panic-string.txt": "5d67cde87ab7693a148d8552eb5b6ab6d291293cec285e6fc4742941d690fcb7",
-  "post.txt": "dd1a58b472378dd2539484643446fb5466c921be171da5ddcc841bb19e95e5cc",
+  "post.txt": "180b3baef67649d49d6d66da8cf02a89d389178f77fd5a905d2f57065063710e",
   "remote-log-err.txt": "9ab110e63798c42d929c4987552aa4f5e80e7bc185e920381a495890dbdf6329",
   "remote-log.txt": "1f5aa2eb71a88f0e518930ca17ab0cca2d3ef8f0b726a68b91e3af41e9c98592",
   "result.json": "115b654c55666dc20f3ace7fe61d1a7b02aa24587523d31ebb5c2fb84521ea51",
@@ -26,7 +26,7 @@
    "IP": 1,
    "UUID": 319
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-288",
  "username": "watchthelight"

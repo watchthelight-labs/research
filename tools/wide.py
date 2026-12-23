@@ -49,11 +49,23 @@ PATTERNS = {
     "coordinates": (re.compile(r"(?<![\d.])(-?\d{1,3}\.\d{4,}\s*[,;]\s*-?\d{1,3}\.\d{4,})(?![\d.])"), 1),
     "latitude or longitude": (re.compile(r"(?i)\b(?:lat|lon|lng|latitude|longitude)\w*[\"']?\s*[:=]\s*(-?\d{1,3}\.\d{3,})"), 1),
     "phone number": (re.compile(r"(?<![\w.:/-])(\+\d{1,3}[ .-]?(?:\(\d{1,4}\)[ .-]?)?\d{2,4}[ .-]\d{3,4}[ .-]?\d{2,4}|\(\d{3}\) ?\d{3}-\d{4}|\d{3}-\d{3}-\d{4})(?![\w.:/-])"), 1),
+    # hardware that a text names without a key: a node of a UEFI device path, the names that disk tools use, Windows' USB instances
+    "id in a device path": (re.compile(
+        rf"\b[A-Z][A-Za-z]{{1,12}}\((?:[^()\n]{{0,80}},)?(\"[^\"\s]{{6,}}\"|0x{H}{{12,}}|{H}{{12,}}|{H}{{2}}(?:[-:]{H}{{2}}){{5,}})(?=[,)])"), 1),
+    "signature of a disk": (re.compile(rf"\bMBR,(0x{H}{{5,8}})\b"), 1),
+    "world wide id": (re.compile(rf"(?i)(?<![a-z])(?:eui|naa|nguid|wwn|wwid)[a-z0-9]{{0,4}}[\"'.\-_: =\t]{{1,12}}(?:0x)?({H}{{12,}}|{H}{{2,4}}(?:[-:_ ]{H}{{2,4}}){{3,}})"), 1),
+    "disk by its id": (re.compile(r"by-id/([\w.:+-]{12,})"), 1),
+    "instance of a usb device": (re.compile(r"(?i)(?:VID_[0-9A-F]{4}&PID_[0-9A-F]{4}|&PROD_)[\w&.-]*[\\#]{1,2}(?!.&)([\w&.-]{8,})"), 1),
     "long base64 in data": (re.compile(r"<data>\s*([A-Za-z0-9+/]{4}[A-Za-z0-9+/=\s]{20,}?)\s*</data>"), 1),
 }
 
 
-def _skip(name: str, value: str, key: str = "") -> bool:
+# a UUID of version 3 is made from the contents of a file, by a linker: a build has it, not a machine. Unless the key says otherwise
+LINKED = re.compile(rf"{H}{{8}}-{H}{{4}}-3{H}{{3}}-[89ABab]{H}{{3}}-{H}{{12}}(?![\w-])")
+MACHINE_KEY = re.compile(r"(?i)(?:hardware|platform|system|machine|device|disk|volume|partition|container|group|media|boot)[\"' _-]*$")
+
+
+def _skip(name: str, value: str, key: str = "", front: str = "") -> bool:
     if name == "coordinates":      # colour matrices and chromaticities, not places: a number that is 0 or 1, or both below 1
         nums = [float(x) for x in re.findall(r"-?\d+\.\d+", value)]
         return any(n in (0.0, 1.0, -1.0) for n in nums) or all(abs(n) < 1 for n in nums)
@@ -70,8 +82,15 @@ def _skip(name: str, value: str, key: str = "") -> bool:
             return True
         if re.search(r"(?i)uuid|guid", key) and len(v) < 8:       # a number a log counts its sessions with, not an id
             return True
+        if LINKED.match(v) and not MACHINE_KEY.search(front):
+            return True
         return (low.strip(".-_") in WORDS or ZEROISH.match(v) is not None or not re.search(r"[A-Za-z0-9]", v)
                 or re.fullmatch(r"[\d.,:+/-]+|0x[0-9a-f]+", low) is not None)
+    if name in ("id in a device path", "world wide id", "signature of a disk"):      # nothing but zeros and a few digits is no id
+        pairs = re.findall("..", re.sub(r"^0x|[^0-9A-Fa-f]", "", v)) if not v.startswith('"') else []
+        return TOKENISH.match(v.strip('"')) is not None or (bool(pairs) and sum(p != "00" for p in pairs) < min(5, len(pairs) // 2 + 1))
+    if name == "disk by its id":
+        return re.search(r"(?:SERIAL|UUID)-\d+", v) is not None
     if name == "address near a name":
         return bool(ZEROISH.match(re.sub(r"[:.-]", "", v)))
     if name == "user at host":
@@ -111,7 +130,7 @@ def scan(name: str, text: str):
     for pat, (regex, group) in PATTERNS.items():
         for m in regex.finditer(text):
             value = m.group(group)
-            if _skip(pat, value, m.group(0)[:m.start(group) - m.start()]):
+            if _skip(pat, value, m.group(0)[:m.start(group) - m.start()], text[max(0, m.start() - 24):m.start()]):
                 continue
             line = bisect.bisect_right(starts, m.start(group)) - 1
             ls = text.rfind("\n", 0, m.start(group)) + 1

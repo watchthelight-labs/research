@@ -23,11 +23,12 @@ Everything is redacted before it lands (see below). Start with [INDEX.md](INDEX.
 Before a log is written here, `tools/redact.py` replaces anything that identifies a machine, a person or a network:
 
 - Apple serials, MLB, ROM, system and hardware UUIDs, other UUIDs
+- serial numbers, EUI-64 and WWN of disks, volume UUIDs, USB serial numbers, also where a UEFI device path holds them
 - MAC addresses and BSSIDs, Wi-Fi network names, IPv4 and IPv6 addresses
 - e-mail addresses, host names, and user names in home folders, shell prompts and the output of `id`, `sudo` and `ls -l`
 - tokens, keys and passwords (a log that has one is refused, not redacted)
 
-Each value becomes a token that stays the same for that machine (`SERIAL-1`, `MAC-2`, `SSID-1`), so you can still follow one device or one network through a log, and across that machine's logs. The table that maps tokens back to values is private and never committed here. Public constants that only look like identifiers (EFI variable GUIDs, GPT partition types, `255.255.255.0`) are left as they are.
+Each value becomes a token that stays the same for that machine (`SERIAL-1`, `MAC-2`, `SSID-1`), so you can still follow one device or one network through a log, and across that machine's logs. The table that maps tokens back to values is private and never committed here. Public constants that only look like identifiers (EFI variable GUIDs, GPT partition types, `255.255.255.0`) are left as they are. So are the UUIDs of kexts, kernels and libraries: a crash log can't be read without them, and they are the same on every machine that runs the build.
 
 A file that still looks identifying after redaction is not written at all, and `tools/privacy_check.py` runs on every push.
 

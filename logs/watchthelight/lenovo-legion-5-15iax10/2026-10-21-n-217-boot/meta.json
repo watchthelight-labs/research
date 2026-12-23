@@ -2,12 +2,12 @@
  "collected": "2026-10-21",
  "component": "native",
  "files": {
-  "Kernel-2026-10-21-113531.panic": "e236ec2084f3670a2c7f2fa32ae78cee8ccd46f4fddfa85b9f34bb10a4605737",
+  "Kernel-2026-10-21-113531.panic": "1f96868f2b9e59347bffdbb00cbfc7ac183fdec71ffe65e181f2f7f445df4aab",
   "N-217a.json": "079d6ee1f86d02cc50007317a45d60816b224d3e216de95205697fafa2789e74",
   "README.md": "e445a950048e59bbf3fbf10ab78419493d2c6708ec099e05dede0ca3146951b0",
   "ioreg.txt": "f13c72d67a49ee9dd5c945a05ec84e90ab7499fc9fa27e1ce37b54f0c9dec282",
   "kernel-log.txt": "01b403146e6263fe63b5ef8bbc6c7421e1b0168d741917d18e80fdad979b04fa",
-  "kmutil.txt": "b24e025e51fbbe68290e03349bcd0b14bbad6002eeb320892b03e8c996d1c773",
+  "kmutil.txt": "be33f1dfe327f696eaef44743730715b2a0981dd1f375195fd44026952f77191",
   "xegfx-log.txt": "d4ad5b52b8102745c21eb9cf5f594936cf366fc11a9108d886a49b8315c8fee1"
  },
  "kexts": {},
@@ -19,7 +19,7 @@
   "replaced": {
    "UUID": 182
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-217",
  "username": "watchthelight"

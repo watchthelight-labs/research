@@ -5,9 +5,9 @@
   "README.md": "677835cb5e39447b9a4c9777adfa8c64675e9fcea9fa979f08666e1f23cf2792",
   "ioreg.txt": "17904fc058f7356743622ecf795d07f577b8e60d0e43243e71726e1649b610fa",
   "kernel-log.txt": "994bb5311c5bf38b92843079126cda04a01bb0f0ca9ef4f6894a618410422bd1",
-  "kmutil.txt": "72cf31f8b12e6b53f948e04cede98d829568eb419324f576f183e9f09f0ecfd1",
+  "kmutil.txt": "886985ef1d43c7d3fc13c24a49c1b37941b62c2bc0826ed9268a6eae76f84a86",
   "last-log-0607.txt": "75f7b8ea484b44b61b752de00e5584066455e82657b91b48a4cc6a9743ffbd76",
-  "post.txt": "0fbc6a32412c035c5110ce294ad44c3d345de567f24e82ea6379cfa78ad2ce98",
+  "post.txt": "4e9a4b42c64389cc162dd91cf22fb17b4b7f6865f19e71391ef00a8269aae6ab",
   "remote-log-err.txt": "fd121c3bc46939a1271bfa749957434ad8f69d03b152d4c465e68cde736c1254",
   "remote-log.txt": "4ba762d426dbf808740a7cff0a5822221518c047fa42e5bb4e2088b716aed572",
   "result.json": "79bdc487cb5951f3b9188a0c8d4854b40454e1d0a6639072ddfe029805bd994d",
@@ -28,7 +28,7 @@
    "IP": 3,
    "UUID": 183
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-277",
  "username": "watchthelight"

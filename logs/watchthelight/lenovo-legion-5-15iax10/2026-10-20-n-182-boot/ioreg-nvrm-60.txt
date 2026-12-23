@@ -39,7 +39,7 @@
   |   |   "NVRMTiming" = <0100354bf034a72e000a0000500a0000700a0000a00a000040060000860600008e060000d0060000888402000000000001000000>
   |   |   "IOFBDependentIndex" = 0
   |   |   "IOProbeScore" = 1000
-  |   |   "IOCFPlugInTypes" = {"UUID-189"="IOAccelerator2D.plugin"}
+  |   |   "IOCFPlugInTypes" = {"ACCF0000-0000-0000-0000-000A2789904E"="IOAccelerator2D.plugin"}
   |   |   "IOAccelTypes" = "IOService:/AppleACPIPlatformExpert/PC00/AppleACPIPCI/RP01@6/IOPP/GFX0@0/NVAccel"
   |   |   "IOMatchCategory" = "IODefaultMatchCategory"
   |   |   "IOFBDependentID" = 5644789673621454849

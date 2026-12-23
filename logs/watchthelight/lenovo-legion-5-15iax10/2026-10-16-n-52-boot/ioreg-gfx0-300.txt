@@ -80,7 +80,7 @@
     |   "IOAccelRevision" = 2
     |   "NVAccelHeadless" = Yes
     |   "MetalPluginClassName" = "NVMTLDevice"
-    |   "IOCFPlugInTypes" = {"UUID-189"="IOAccelerator2D.plugin"}
+    |   "IOCFPlugInTypes" = {"ACCF0000-0000-0000-0000-000A2789904E"="IOAccelerator2D.plugin"}
     |   "CFBundleIdentifierKernel" = "com.nullmoth.NVAccel"
     |   "IOPCIPrimaryMatch" = "0x000010de&0x0000ffff"
     |   "InternalStatisticsAccm" = {}

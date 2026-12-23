@@ -3,7 +3,7 @@
  "component": "native",
  "files": {
   "ioreg-mtknative.txt": "0219bad830f57273392520e292897b8776a913f37e9bb843fa20e05f06a478b5",
-  "opencore-2026-10-17-165353.txt": "229a5ad9ba39b6829932f0dcf90f60954470d700d9ca04e7a4824cb2004b446d",
+  "opencore-2026-10-17-165353.txt": "3d889c15c4f58cb847cfe51df60c15b1821d446ae76b282aa23489361771cce2",
   "wifi-summary.md": "1a085ef19748fc868e28324df3e93530d69ad32faceef04621ba283bcb1f526b"
  },
  "kexts": {},
@@ -16,7 +16,7 @@
    "IP": 1,
    "UUID": 273
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-95",
  "username": "watchthelight"

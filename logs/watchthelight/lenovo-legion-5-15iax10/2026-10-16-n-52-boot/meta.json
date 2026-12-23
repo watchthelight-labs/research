@@ -5,9 +5,9 @@
   "00-info.txt": "0d5283e35eeb07cdb7e3978d82e23b70e96c9f520003eaffc780c7c184030dc9",
   "dmesg-nv.txt": "eacb54fa1f81591f50601469992bb2066c70f8bb1b050bae984b18a4bccd94bb",
   "ioreg-gfx0-20.txt": "9ad506f50004b398aff67d49db0e2a7548cc46575dad934a50621e6eabfcfb58",
-  "ioreg-gfx0-300.txt": "952d4f94e3e3be833a746a276720e7f7a4b63f4cdc4f44ef5ff563e6f9f0282c",
+  "ioreg-gfx0-300.txt": "ace3369f2a5478cedb77eaa0b8065566ce4141adcfe4881334d74ee1ab53d86d",
   "ioreg-nvrm-300.txt": "d589518c59b0f0f096d8ab6a12ca59f93dc41f9e56200432439f42e5b0ce8a2f",
-  "opencore-2026-10-16-043901.txt": "ecf31287c630c285b52e2b0c244979fb84e2b9426454a5dd03d53eced777658e"
+  "opencore-2026-10-16-043901.txt": "398b50f56d8197d9af3c339930e6bb40221f4d1d03cf599f929e0470a486710d"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -18,7 +18,7 @@
   "replaced": {
    "UUID": 191
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-52",
  "username": "watchthelight"

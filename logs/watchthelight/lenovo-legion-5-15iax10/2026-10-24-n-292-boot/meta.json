@@ -3,12 +3,12 @@
  "component": "native",
  "files": {
   "README.md": "1c68fa26d506e75179ebeae836bf9cf6c965b73bff9985867bbc3cde85d8ba3d",
-  "opencore-2026-10-24-183745.txt": "066ad1d13434196ed74cebb8229461b0cfef163b65e96d8a56b5f5db8acfcfa6",
-  "opencore-2026-10-24-220911.txt": "b76045b6d5838768efdfa870a1d9c0740d662d13b163d63a5c850b756f1b819b",
-  "opencore-2026-10-25-024158.txt": "61235022d649190c375c5b687163b26eb822c471a09036471128147524752054",
-  "opencore-2026-10-25-024240.txt": "0a80ab8c81ab885464a9b4b02431a837cc96ef320452b987f320f376bda4ed04",
-  "opencore-2026-10-25-024312.txt": "3eb4c1dadfa7b38a61e2708ea5e3175059030655cb703722159924931a5c83c5",
-  "opencore-2026-10-25-024338.txt": "6b5b8b967a6dce8917b09d121937db20c36542a818c11e98b4c75ded81e25a42"
+  "opencore-2026-10-24-183745.txt": "adf2a4223ac98970fc14e7e2cb4778b3e20c7543bbd7c9bd4dbcfb58b259bdad",
+  "opencore-2026-10-24-220911.txt": "03f0a6005824a97ffb6454f2ac101ec30840093dcc5299bc331a7417395e7668",
+  "opencore-2026-10-25-024158.txt": "b9292a837f844c3084abbb7d28eca44fcbce78876a0a46383a7d9c910a2769b9",
+  "opencore-2026-10-25-024240.txt": "80cf69c283887409aa9570f1284db39ce1ebecba2879f54df8140f2895af320c",
+  "opencore-2026-10-25-024312.txt": "afc16c24e7ea635558eacfa04c987957971df3bce60355b52dcdeb360576d18e",
+  "opencore-2026-10-25-024338.txt": "98ecf5b68c11da3db491bb99532b535facab1bd229f677e7278039d0116b442a"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -19,7 +19,7 @@
   "replaced": {
    "UUID": 760
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-292",
  "username": "watchthelight"

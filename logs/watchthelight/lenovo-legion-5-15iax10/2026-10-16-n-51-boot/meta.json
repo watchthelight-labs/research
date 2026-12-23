@@ -5,10 +5,10 @@
   "00-info.txt": "3e8d5635176043649038f8660d6f6860fdb4b47262d1897bcea7e3ba61cc1b1f",
   "dmesg-nv-300.txt": "e2be1d57ecc766dbcb4b75058ded2bc10efd6b4ee88772e7c0996dcbf0cd0065",
   "dmesg-nv-60.txt": "0ac2bce6c124d54483c5735f17ada53fcff305cd79b1e7919e3fa2b87fcf2242",
-  "ioreg-gfx0-300.txt": "83c95529c9ecf3f15f7587e5255452d973c30907cf3c65bbce26a98de9a4c675",
+  "ioreg-gfx0-300.txt": "2891f55b172bdc6d460d4e3fa3e81951903d455b67d881e5c16ca162e678b444",
   "ioreg-iofb-300.txt": "99757ec8b9275bfa470fb77de13bde4e9b6c99b8b0504aa6cf11dd320c777f11",
   "ioreg-nvrm-300.txt": "180db172dac62cd5a2037d12a32c991c215a56c305be36e15dc5ec371721dad4",
-  "opencore-2026-10-16-042357.txt": "724f63dcc09131d2f70be1d2e79ff5994978ee150754c30c216dacd57ce92582",
+  "opencore-2026-10-16-042357.txt": "5a9a45eaf14e3baa6d57f1df95df4fa3bbe7f2b17f583642efb10d1ad45c4f9d",
   "sysctl-nv-300.txt": "dd18ccfd0d4216924b70f046961e1c34ed265bae79f02f6494b21e24834b45a2"
  },
  "kexts": {},
@@ -20,7 +20,7 @@
   "replaced": {
    "UUID": 191
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-51",
  "username": "watchthelight"
