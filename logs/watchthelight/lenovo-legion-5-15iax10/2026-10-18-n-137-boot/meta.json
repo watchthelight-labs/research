@@ -8,7 +8,7 @@
   "ifconfig.txt": "96bf9cc9ec446a4f2f5596042f081f835de7787a7035ae6eba1f2801bed39f2f",
   "ioreg-mtkwlan-props.txt": "1ad62346a1ee191f7a88bd1f5adac0df7274b0a7ad01e4554002d9e3576bf988",
   "ioreg-mtkwlannative-props.txt": "a17759191a07f55512d51b0e50f5631c239cb11eeb350219bc3368bd213341c5",
-  "kextstat.txt": "7fac32d17f5d4731b4085e42e9701d0d74a441c4e694ccce89e6b069086e5ceb",
+  "kextstat.txt": "f87a8188c43e7667147824c1738019d64afdd4741cb469cc61e071205dc9555e",
   "netstat-rn.txt": "9a211507c81c76e63543a5a2c556b9870286e068f819a88d17317d2de25d5bbf",
   "next-build.txt": "bf0e5747ce66dc00917a0b4cad04ad9244e711f2bfc272f1ef4e425d3bc654ec",
   "pcap-summary.txt": "6d90a8b1880991d19cf4c98bdc6504bf558f122a0a1fe40c1d52a332f8a977f7"
@@ -24,7 +24,7 @@
    "MAC": 1736,
    "UUID": 9
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-137",
  "username": "watchthelight"

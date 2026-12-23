@@ -17,7 +17,7 @@
   |   "IOUserClientClass" = "IOHIDEventServiceUserClient"
   |   "HIDServiceSupport" = Yes
   |   "IONameMatch" = ("PNP0C0C","power-button","PNP0C0E","sleep-button")
-  |   "IOCFPlugInTypes" = {"UUID-17"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","UUID-15"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}
+  |   "IOCFPlugInTypes" = {"7DDEECA8-A7B4-11DA-8A0E-0014519758EF"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","FA12FA38-6F1A-11D4-BA0C-0005028F18D5"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}
   |   "CountryCode" = 0
   |   "VendorID" = 0
   |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleACPIButtons"

@@ -429,9 +429,9 @@ so_gencnt: 5425 so_state: 0x0102 process: cloudd:578 bytes in/out: 0/0 pkts in/o
 [  187.536065]: NVRM-xnu: post #100000 caller chain (nv_post_event at 0xffffff7fa9bef080, isr-thread 1)
 Backtrace 0xffffff7f96e7e252 0xffffff7f96e7e328 0xffffff7f9709b575 0xffffff7f96f7af15 0xffffff7f96fa5b8f 0xffffff7f96fa2573 0xffffff7f96fa226e
 [  187.536076]:       Kernel Extensions in backtrace:
-[  187.536078]:          com.nullmoth.NVRM(0.1)[UUID-365]@0xffffff7f96dde000->0xffffff7f97b5efff
-[  187.536081]:             dependency: com.apple.iokit.IOACPIFamily(1.4)[UUID-366]@0xffffff800249d000->0xffffff800249efff
-[  187.536084]:             dependency: com.apple.iokit.IOPCIFamily(2.9)[UUID-367]@0xffffff80029e5000->0xffffff8002a38fff
+[  187.536078]:          com.nullmoth.NVRM(0.1)[0BCD1A43-59F5-3D4C-9BA3-A3BE510552DE]@0xffffff7f96dde000->0xffffff7f97b5efff
+[  187.536081]:             dependency: com.apple.iokit.IOACPIFamily(1.4)[84EBB8FA-30FD-38A1-97EB-E0B6FB45608F]@0xffffff800249d000->0xffffff800249efff
+[  187.536084]:             dependency: com.apple.iokit.IOPCIFamily(2.9)[0D91F1AF-7411-3A0F-9A7E-72D59A2DA75F]@0xffffff80029e5000->0xffffff8002a38fff
 [  187.597493]: tcp_connection_summary (tcp_usrclosed:3259)[<IPv4-redacted>:49181<-><IPv4-redacted>:443] interface: en1 (skipped: 0)
 so_gencnt: 3110 t_state: LAST_ACK process: mobileassetd:251 Duration: 31.410 sec Conn_Time: 0.153 sec bytes in/out: 25036/13067 pkts in/out: 24/17 pkt rxmit: 1 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 6 delayed ACKs sent: 0
 rtt: 220.875 ms rttvar: 138.125 ms base rtt: 30 ms so_error: 0 svc/tc: 0 flow: 0x8f661dfftcp_connection_summary [<IPv4-redacted>:49181<-><IPv4-redacted>:443] interface: en1 (skipped: 0)

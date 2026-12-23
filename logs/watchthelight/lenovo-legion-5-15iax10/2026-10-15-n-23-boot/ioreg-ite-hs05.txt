@@ -36,7 +36,7 @@
     | |   |   |   |   "sessionID" = 31907243831
     | |   |   |   |   "USB Address" = 6
     | |   |   |   |   "non-removable" = "yes"
-    | |   |   |   |   "IOCFPlugInTypes" = {"UUID-13"="IOUSBHostFamily.kext/Contents/PlugIns/IOUSBLib.bundle"}
+    | |   |   |   |   "IOCFPlugInTypes" = {"9DC7B780-9EC0-11D4-A54F-000A27052861"="IOUSBHostFamily.kext/Contents/PlugIns/IOUSBLib.bundle"}
     | |   |   |   |   "IOClassNameOverride" = "IOUSBDevice"
     | |   |   |   |   "USBPortType" = 2
     | |   |   |   |   "bDeviceProtocol" = 0
@@ -65,7 +65,7 @@
     | |   |   |   | |   "locationID" = 339738624
     | |   |   |   | |   "bInterfaceClass" = 3
     | |   |   |   | |   "bInterfaceSubClass" = 1
-    | |   |   |   | |   "IOCFPlugInTypes" = {"UUID-14"="IOUSBHostFamily.kext/Contents/PlugIns/IOUSBLib.bundle"}
+    | |   |   |   | |   "IOCFPlugInTypes" = {"2D9786C6-9EF3-11D4-AD51-000A27052861"="IOUSBHostFamily.kext/Contents/PlugIns/IOUSBLib.bundle"}
     | |   |   |   | |   "UsbExclusiveOwner" = "AppleUserUSBHostHIDDevice"
     | |   |   |   | |   "USBPortType" = 2
     | |   |   |   | |   "bConfigurationValue" = 1
@@ -113,7 +113,7 @@
     | |   |   |   |   |   "IOMatchedPersonality" = {"IOClass"="AppleUserHIDDevice","CFBundleIdentifier"="com.apple.AppleUserHIDDrivers","IOProviderClass"="IOUSBHostInterface","IOUserServerCDHash"="f836cbf40fc98b0fb8c7509a6627b5402244e27c","IOProbeScore"=1,"bInterfaceSubClass"=1,"IOUserServerName"="com.apple.driverkit.AppleUserHIDDrivers","HIDDefaultBehavior"="","bInterfaceProtocol"=1,"kOSBundleDextUniqueIdentifier"=<b796d15d9354eae826f370c78da5a69a0107352f2c064353231d0efec890df26>,"CFBundleIdentifierKernel"="com.apple.iokit.IOHIDFamily","IOUserServerOneProcess"=Yes,"bInterfaceClass"=3,"IOUserClass"="AppleUserUSBHostHIDDevice"}
     | |   |   |   |   |   "CFBundleIdentifier" = "com.apple.AppleUserHIDDrivers"
     | |   |   |   |   |   "MaxOutputReportSize" = 2
-    | |   |   |   |   |   "IOCFPlugInTypes" = {"UUID-15"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","UUID-16"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","UUID-17"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}
+    | |   |   |   |   |   "IOCFPlugInTypes" = {"FA12FA38-6F1A-11D4-BA0C-0005028F18D5"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","40A57A4E-26A0-11D8-9295-000A958A2C78"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","7DDEECA8-A7B4-11DA-8A0E-0014519758EF"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}
     | |   |   |   |   |   "IOProviderClass" = "IOUSBHostInterface"
     | |   |   |   |   |   "IOUserClass" = "AppleUserUSBHostHIDDevice"
     | |   |   |   |   |   "LocationID" = 339738624
@@ -193,7 +193,7 @@
     | |   |   |   |       |   "HIDEventServiceProperties" = {"UnifiedKeyMapping"=No,"HIDDefaultParameters"=Yes,"HIDClickSpace"=(0,0),"HIDMouseAcceleration"=45056,"HIDTrackpadAcceleration"=45056,"HIDTrackpadScrollAcceleration"=20480,"HIDF12EjectDelay"=250,"HIDInitialKeyRepeat"=500000000,"HIDStickyKeysDisabled"=0,"LogLevel"=6,"HIDPointerButtonMode"=2,"EjectDelay"=0,"MouseKeysStopsTrackpad"=0,"BatchInterval"=1,"MTGestureConfiguration"={"Version"=1,"Behaviors"=({"BehaviorID"=5})},"HIDMouseScrollAcceleration"=20480,"HIDMouseKeysOptionToggles"=0,"HIDKeyRepeat"=83333333,"HIDCapsLockStateCache"=No,"HIDFKeyMode"=0,"HIDScrollZoomModifierMask"=262144,"HIDSubinterfaceID"=3,"HIDCapsLockLEDOn"=No,"HIDStickyKeysShiftToggles"=0,"HIDClickTime"=500000000,"HIDScrollAcceleration"=20480,"HIDStickyKeysOn"=0,"HIDSlowKeysDelay"=0,"HIDMouseKeysOn"=0,"HIDPointerAcceleration"=45056,"DeviceOpenedByEventSystem"=Yes}
     | |   |   |   |       |   "CFBundleIdentifier" = "com.apple.AppleUserHIDDrivers"
     | |   |   |   |       |   "HIDKeyboardKeysDefined" = Yes
-    | |   |   |   |       |   "IOCFPlugInTypes" = {"UUID-17"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","UUID-15"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}
+    | |   |   |   |       |   "IOCFPlugInTypes" = {"7DDEECA8-A7B4-11DA-8A0E-0014519758EF"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin","FA12FA38-6F1A-11D4-BA0C-0005028F18D5"="IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin"}
     | |   |   |   |       |   "HIDAccelCurves" = ({"HIDAccelGainLinear"=65536,"HIDAccelIndex"=0,"HIDAccelTangentSpeedLinear"=524288},{"HIDAccelGainLinear"=60293,"HIDAccelTangentSpeedLinear"=537395,"HIDAccelGainCubic"=5243,"HIDAccelGainParabolic"=26214,"HIDAccelTangentSpeedParabolicRoot"=1245184,"HIDAccelIndex"=8192},{"HIDAccelGainLinear"=60948,"HIDAccelTangentSpeedLinear"=543949,"HIDAccelGainCubic"=6554,"HIDAccelGainParabolic"=36045,"HIDAccelTangentSpeedParabolicRoot"=1179648,"HIDAccelIndex"=32768},{"HIDAccelGainLinear"=61604,"HIDAccelTangentSpeedLinear"=550502,"HIDAccelGainCubic"=7864,"HIDAccelGainParabolic"=46531,"HIDAccelTangentSpeedParabolicRoot"=1114112,"HIDAccelIndex"=45056},{"HIDAccelGainLinear"=62259,"HIDAccelTangentSpeedLinear"=557056,"HIDAccelGainCubic"=9830,"HIDAccelGainParabolic"=57672,"HIDAccelTangentSpeedParabolicRoot"=1048576,"HIDAccelIndex"=57344},{"HIDAccelGainLinear"=62915,"HIDAccelTangentSpeedLinear"=563610,"HIDAccelGainCubic"=11796,"HIDAccelGainParabolic"=69468,"HIDAccelTangentSpeedParabolicRoot"=983040,"HIDAccelIndex"=65536},{"HIDAccelGainLinear"=63570,"HIDAccelTangentSpeedLinear"=570163,"HIDAccelGainCubic"=14418,"HIDAccelGainParabolic"=81920,"HIDAccelTangentSpeedParabolicRoot"=917504,"HIDAccelIndex"=98304},{"HIDAccelGainLinear"=64225,"HIDAccelTangentSpeedLinear"=576717,"HIDAccelGainCubic"=17695,"HIDAccelGainParabolic"=95027,"HIDAccelTangentSpeedParabolicRoot"=851968,"HIDAccelIndex"=131072},{"HIDAccelGainLinear"=64881,"HIDAccelTangentSpeedLinear"=583270,"HIDAccelGainCubic"=21627,"HIDAccelGainParabolic"=108790,"HIDAccelTangentSpeedParabolicRoot"=786432,"HIDAccelIndex"=163840},{"HIDAccelGainLinear"=65536,"HIDAccelTangentSpeedLinear"=589824,"HIDAccelGainCubic"=26214,"HIDAccelGainParabolic"=123208,"HIDAccelTangentSpeedParabolicRoot"=786432,"HIDAccelIndex"=196608})
     | |   |   |   |       |   "IOUserClass" = "AppleUserHIDEventDriver"
     | |   |   |   |       |   "IOProviderClass" = "IOHIDInterface"
@@ -235,7 +235,7 @@
     | |   |   |   | |   "locationID" = 339738624
     | |   |   |   | |   "bInterfaceClass" = 3
     | |   |   |   | |   "bInterfaceSubClass" = 0
-    | |   |   |   | |   "IOCFPlugInTypes" = {"UUID-14"="IOUSBHostFamily.kext/Contents/PlugIns/IOUSBLib.bundle"}
+    | |   |   |   | |   "IOCFPlugInTypes" = {"2D9786C6-9EF3-11D4-AD51-000A27052861"="IOUSBHostFamily.kext/Contents/PlugIns/IOUSBLib.bundle"}
     | |   |   |   | |   "USBPortType" = 2
     | |   |   |   | |   "bConfigurationValue" = 1
     | |   |   |   | |   "bInterfaceNumber" = 1

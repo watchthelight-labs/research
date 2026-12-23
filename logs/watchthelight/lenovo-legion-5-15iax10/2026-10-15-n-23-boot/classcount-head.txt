@@ -1,5 +1,5 @@
 dyld[487]: Library not loaded: /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
-  Referenced from: <UUID-12> /usr/sbin/ioclasscount
+  Referenced from: <D3A3C58B-A913-36A4-A9E7-A6BD25D9F6CD> /usr/sbin/ioclasscount
   Reason: tried: '/System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata' (no such file, no dyld cache)
 == IOUSBHostHIDDevice
 == IOHIDEventDriver

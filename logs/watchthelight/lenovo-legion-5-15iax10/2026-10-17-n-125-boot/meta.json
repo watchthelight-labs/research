@@ -2,8 +2,8 @@
  "collected": "2026-10-17",
  "component": "native",
  "files": {
-  "WindowServer-2026-10-17-203905.ips": "64bdff44a7858bb4f6b83e36ed6a0ae64b8f37d369b0a5dcfa540cd6d65247a1",
-  "WindowServer-2026-10-17-204139.ips": "38cdb1574439dd941a26b6898a53b1f231c601c63f145ac8c61556bf21722b8a",
+  "WindowServer-2026-10-17-203905.ips": "31beb527b20c6eb64cf42b57f8a118c53019f796e1f1a76f22660c833daad277",
+  "WindowServer-2026-10-17-204139.ips": "aabe115b995f0b54b071b95f9ac102662117ab6846509bcb03a753ed23d4f34d",
   "badge-trace.out": "8dd73d028e672d8b5dc7c4b9947235a3360a5dcaacf834a73737b0e972ae6366",
   "check.txt": "988f1dd5142044d6cf502ee715e3c4aa078b7b6b01a349177e804fe69fc77c81"
  },
@@ -16,7 +16,7 @@
   "replaced": {
    "UUID": 86
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-125",
  "username": "watchthelight"

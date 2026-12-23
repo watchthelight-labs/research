@@ -2,13 +2,13 @@
  "collected": "2026-10-15",
  "component": "native",
  "files": {
-  "00-clock.txt": "42c18dce65f41e8ffa0f9db60054d865c115a90546e9d20c51a61e2fdb666d2a",
+  "00-clock.txt": "4c24ecbe0356daf17dec2dfee6d7af52cd58de139d76a62a52c34f83fd8e6894",
   "bootargs.txt": "3db2ce604a7d784d3a3967258d0a769193f79be1883523038c575a853bc19738",
   "dmesg-head.txt": "7c63afebae5eee35c2fb17bce13309fd7222caf37e41df82e7de08796ea244a4",
   "ioreg-legionhello.txt": "3b56ef2592e9fa3550b0ab17b94c63125dc347ed6183926fd9cebd45d1523456",
-  "kexts.txt": "01f6f1fab69d660b08f16da953fca9164e08c5d32c3f119a1c0bcdfbaca9443f",
+  "kexts.txt": "0cd09dae420ab7bd937eed81a7c5270b03c8cff41e93d2e6cfb9bbd5809e02f5",
   "msgbuf.txt": "9994c3a27cf9645d25f96166273bf9ce614ea7015163435ee4adc057825c6cfc",
-  "opencore-2026-10-15-132925.txt": "e78905d93a794ff20ed911c158678fe6043d29a92be28ad6d10b5183a9e69ae7"
+  "opencore-2026-10-15-132925.txt": "0060c901a11afce4ee157db46950e434c09ec24e98b5ba0f91e480e0bbb6c761"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",

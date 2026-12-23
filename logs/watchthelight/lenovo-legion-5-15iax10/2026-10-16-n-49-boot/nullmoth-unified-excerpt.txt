@@ -26,21 +26,21 @@
 03:52:00.361 ReportCrash/ReportCrash: ASI found [CoreDisplay] (sensitive) ' | CoreDisplay: | Thu Oct 15 20:52:00 2026: IOFramebufferOpen failed: service 0xc203 (IOService:/AppleACPIPlatformExpert/PC00/AppleACPIPCI/IGPU@2/IONDRVFramebuffer) error 0xe00002c7 | Thu Oct 15 20:52:00 2026: IOFramebufferOpen: Failed to open framebuffer server for service 0xc203 and type 0x0Thu Oct 15 20:52:00 2026: IOFramebufferOpen: Failed to open service 0xc203 
 03:52:01.619 ReportCrash/ReportCrash: ASI found [libsystem_c.dylib] (sensitive) 'Assertion failed: (false - Driver Error: FB: 0 of 1 opened, succeeded 0 times, failed 1 times; WS: 1st PID 156, is not on installer | Can't get value for key 'AppleIntelFramebuffer' | Can't get value for key 'AMDFramebuffer' | Can't get value for key 'AppleParavirtFramebuffer' | IOFramebufferUserClient = 0 | No property 'FB_Triage', or property isn't a string | LER:I
 03:52:02.166 kernel/IOGraphicsFamily: IGPU-0x3b2-A: newUserClient failed: 0 0xFFFFFFFFE00002BE 0x100000561 IONDRVFramebuffer | 
-03:53:03.091 WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 376 (static class, image-owned) image UUID-188 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-10-15T20:53:03-0700
+03:53:03.091 WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 376 (static class, image-owned) image EAC74AC7-B68E-3CD1-810E-A08F4F2DC348 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-10-15T20:53:03-0700
 03:53:03.092 WindowServer/NVMTLDriver: NVMTL: NVMTLForward: forwarding net installed on 30 classes (was: log-then-abort on 20)
 03:53:03.092 WindowServer/NVMTLDriver: NVMTL: conf: 5 knob(s) read from /Library/GPUBundles/nvmtl/nvrm610.conf, 0 inherited conf knob(s) forgotten first (the environment still wins)
 03:53:03.093 WindowServer/NVMTLDriver: NVMTL: -[NVMTLDevice initWithAcceleratorPort:61471] in WindowServer
 03:53:03.095 WindowServer/NVMTLDriver: NVMTL:   GPU vendor 10de (NVIDIA, NVK)
 03:53:03.095 WindowServer/NVMTLDriver: NVMTL:   headless GPU: no device for WindowServer (it composites on the GPU that owns the display)
 03:53:03.095 WindowServer/NVMTLDriver: NVMTL:   not allow-listed: no device for WindowServer
-03:53:13.260 WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 381 (static class, image-owned) image UUID-188 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-10-15T20:53:13-0700
+03:53:13.260 WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 381 (static class, image-owned) image EAC74AC7-B68E-3CD1-810E-A08F4F2DC348 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-10-15T20:53:13-0700
 03:53:13.260 WindowServer/NVMTLDriver: NVMTL: NVMTLForward: forwarding net installed on 30 classes (was: log-then-abort on 20)
 03:53:13.261 WindowServer/NVMTLDriver: NVMTL: conf: 5 knob(s) read from /Library/GPUBundles/nvmtl/nvrm610.conf, 0 inherited conf knob(s) forgotten first (the environment still wins)
 03:53:13.261 WindowServer/NVMTLDriver: NVMTL: -[NVMTLDevice initWithAcceleratorPort:45087] in WindowServer
 03:53:13.261 WindowServer/NVMTLDriver: NVMTL:   GPU vendor 10de (NVIDIA, NVK)
 03:53:13.261 WindowServer/NVMTLDriver: NVMTL:   headless GPU: no device for WindowServer (it composites on the GPU that owns the display)
 03:53:13.262 WindowServer/NVMTLDriver: NVMTL:   not allow-listed: no device for WindowServer
-03:53:23.438 WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 383 (static class, image-owned) image UUID-188 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-10-15T20:53:23-0700
+03:53:23.438 WindowServer/NVMTLDriver: NVMTL: NVMTLDevice +load in pid 383 (static class, image-owned) image EAC74AC7-B68E-3CD1-810E-A08F4F2DC348 /Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver at 2026-10-15T20:53:23-0700
 03:53:23.439 WindowServer/NVMTLDriver: NVMTL: NVMTLForward: forwarding net installed on 30 classes (was: log-then-abort on 20)
 03:53:23.439 WindowServer/NVMTLDriver: NVMTL: conf: 5 knob(s) read from /Library/GPUBundles/nvmtl/nvrm610.conf, 0 inherited conf knob(s) forgotten first (the environment still wins)
 03:53:23.439 WindowServer/NVMTLDriver: NVMTL: -[NVMTLDevice initWithAcceleratorPort:45599] in WindowServer

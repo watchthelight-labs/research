@@ -1,8 +1,8 @@
 Process:          WindowServer [201]
-UUID:             UUID-196
+UUID:             C3C0A271-4CAF-3CE3-B8CF-40B5213B0D8B
 Path:             /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
 Codesigning ID:   com.apple.WindowServer
-Shared Cache:     UUID-236 slid base address 0x7ff813663000, slide 0x13663000 (System Primary)
+Shared Cache:     31374756-89B4-34E8-A34F-56C5D57216A1 slid base address 0x7ff813663000, slide 0x13663000 (System Primary)
 Architecture:     x86_64
 Parent:           launchd [1]
 UID:              88
@@ -5317,43 +5317,43 @@ Note:             4 idle work queue threads omitted
                  *600  ??? (kernel + 317904) [0xffffff80003359d0]
 
   Binary Images:
-           0x1038d2000 -        0x1038d6fff  WindowServer (922.13.4.1)                         <UUID-196>             /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
-           0x10fc4c000 -        0x10fea1fff  com.nullmoth.NVMTLDriver 0.1 (0.1)                <UUID-241>             /Users/USER/src/NvGfx-build/pkg/2.3.5-nvgfx.5/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver
-           0x3114f0000 -        0x3125e2fff  libvulkan_nouveau.dylib (0)                       <UUID-225>             /Library/GPUBundles/nvmtl/libvulkan_nouveau.dylib
-        0x7ff816085000 -     0x7ff8160c938b  libobjc.A.dylib (951.7)                           <UUID-238>             /usr/lib/libobjc.A.dylib
-        0x7ff8160f9000 -     0x7ff8161a584f  dyld (1387)                                       <UUID-243>             /usr/lib/dyld
-        0x7ff8161aa000 -     0x7ff8161fd041  libxpc.dylib (3102.160.5)                         <UUID-245>             /usr/lib/system/libxpc.dylib
-        0x7ff8161fe000 -     0x7ff81621d749  libsystem_trace.dylib (1861.160.4)                <UUID-246>             /usr/lib/system/libsystem_trace.dylib
-        0x7ff8162e5000 -     0x7ff816336dcf  libsystem_malloc.dylib (812.160.5)                <UUID-248>             /usr/lib/system/libsystem_malloc.dylib
-        0x7ff816337000 -     0x7ff81637ed91  libdispatch.dylib (1542.160.2)                    <UUID-235>             /usr/lib/system/libdispatch.dylib
-        0x7ff81637f000 -     0x7ff816381d43  libsystem_featureflags.dylib (103)                <UUID-325>             /usr/lib/system/libsystem_featureflags.dylib
-        0x7ff816382000 -     0x7ff816409e9f  libsystem_c.dylib (1752.160.4)                    <UUID-230>             /usr/lib/system/libsystem_c.dylib
-        0x7ff81640a000 -     0x7ff816494b63  libc++.1.dylib (2100.43)                          <UUID-249>             /usr/lib/libc++.1.dylib
-        0x7ff816495000 -     0x7ff8164ac5f7  libc++abi.dylib (2100.43)                         <UUID-326>             /usr/lib/libc++abi.dylib
-        0x7ff8164ad000 -     0x7ff8164eb5cf  libsystem_kernel.dylib (12377.161.15.700.19)      <UUID-228>             /usr/lib/system/libsystem_kernel.dylib
-        0x7ff8164ec000 -     0x7ff8164f7ebf  libsystem_pthread.dylib (539.100.4)               <UUID-229>             /usr/lib/system/libsystem_pthread.dylib
-        0x7ff8164f8000 -     0x7ff816501ebf  libsystem_platform.dylib (375.120.2)              <UUID-250>             /usr/lib/system/libsystem_platform.dylib
-        0x7ff816531000 -     0x7ff8169eea04  com.apple.CoreFoundation 6.9 (5026.6.7.2)         <UUID-232>             /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
-        0x7ff8177c1000 -     0x7ff8187fff62  com.apple.Foundation 6.9 (5026.6.7.2)             <UUID-252>             /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
-        0x7ff8189aa000 -     0x7ff818ad2e3e  com.apple.CoreDisplay 291.4 (291.4)               <UUID-234>             /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
-        0x7ff81a2b4000 -     0x7ff81a381557  com.apple.framework.IOKit 2.0.2 (100231.120.3)    <UUID-233>             /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
-        0x7ff81c82b000 -     0x7ff81c84ca83  com.apple.TCC 1.0 (1)                             <UUID-318>             /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
-        0x7ff81c84d000 -     0x7ff81cda8824  com.apple.SkyLight 1.600.0 (922.13.4.1)           <UUID-260>             /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
-        0x7ff81cda9000 -     0x7ff81d6c3c71  com.apple.CoreGraphics 2.0 (1965.6.3.1)           <UUID-261>             /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
-        0x7ff8206ed000 -     0x7ff820ad3fd2  com.apple.QuartzCore 1195.17.2 (1195.17.2)        <UUID-231>             /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
-        0x7ff822aa8000 -     0x7ff822ac23e6  com.apple.IOSurface 393.5.8 (393.5.8)             <UUID-270>             /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
-        0x7ff822ac3000 -     0x7ff822acbe07  com.apple.IOAccelerator 487.4.4 (487.4.4)         <UUID-327>             /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
-        0x7ff822acc000 -     0x7ff822db7159  com.apple.Metal 373.7 (373.7)                     <UUID-271>             /System/Library/Frameworks/Metal.framework/Versions/A/Metal
-        0x7ff826429000 -     0x7ff826496a97  libsystem_m.dylib (3312.100.1)                    <UUID-328>             /usr/lib/system/libsystem_m.dylib
-        0x7ff828fdd000 -     0x7ff828ff8cd7  com.apple.IOPresentment 67 (67)                   <UUID-329>             /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
-   *0xffffff7f959ca000 - 0xffffff7f959f8fff  com.apple.iokit.IOGraphicsFamily (600)            <UUID-330>__TEXT_EXEC  /System/Library/Extensions/IOGraphicsFamily.kext/IOGraphicsFamily
-   *0xffffff7f96dbd000 - 0xffffff7f96dd1fff  com.nullmoth.NVAccel (2.3.5)                      <UUID-302>__TEXT_EXEC  /Library/Extensions/NVAccel.kext/Contents/MacOS/NVAccel
-   *0xffffff7f96dde000 - 0xffffff7f97b5ffff  com.nullmoth.NVRM (0.1)                           <UUID-303>__TEXT_EXEC  /Library/Extensions/NVRM.kext/Contents/MacOS/NVRM
-   *0xffffff7f97cd5000 - 0xffffff7f97cf6fff  com.nullmoth.NVRMFB (2.3.5)                       <UUID-304>__TEXT_EXEC  /Library/Extensions/NVRMFB.kext/Contents/MacOS/NVRMFB
-   *0xffffff80002e8000 - 0xffffff8000ce4fff  kernel (25.6.0)                                   <UUID-305>__TEXT_EXEC  /System/Library/Kernels/kernel
-   *0xffffff8001b6e000 - 0xffffff8001baafff  com.apple.driver.AppleMobileFileIntegrity (1.0.5) <UUID-307>__TEXT_EXEC  /System/Library/Extensions/AppleMobileFileIntegrity.kext/Contents/MacOS/AppleMobileFileIntegrity
-   *0xffffff8002b80000 - 0xffffff8002bacfff  com.apple.iokit.IOSurface (393.5.8)               <UUID-309>__TEXT_EXEC  /System/Library/Extensions/IOSurface.kext/Contents/MacOS/IOSurface
-   *0xffffff8003020000 - 0xffffff800308afff  com.apple.security.sandbox (300.0)                <UUID-311>__TEXT_EXEC  /System/Library/Extensions/Sandbox.kext/Contents/MacOS/Sandbox
-   *0xffffff80033e2000 - 0xffffff80033e8fff  com.apple.kec.pthread (1)                         <UUID-314>__TEXT_EXEC  /System/Library/Extensions/pthread.kext/Contents/MacOS/pthread
+           0x1038d2000 -        0x1038d6fff  WindowServer (922.13.4.1)                         <C3C0A271-4CAF-3CE3-B8CF-40B5213B0D8B>             /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+           0x10fc4c000 -        0x10fea1fff  com.nullmoth.NVMTLDriver 0.1 (0.1)                <FB3EBDF8-9F23-3DC5-AF21-B983EE5DB661>             /Users/USER/src/NvGfx-build/pkg/2.3.5-nvgfx.5/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver
+           0x3114f0000 -        0x3125e2fff  libvulkan_nouveau.dylib (0)                       <7CD33A40-66BF-3347-BB46-A11EFC0C0D19>             /Library/GPUBundles/nvmtl/libvulkan_nouveau.dylib
+        0x7ff816085000 -     0x7ff8160c938b  libobjc.A.dylib (951.7)                           <16FC36E8-C44E-3524-8DD6-5E3851D49F89>             /usr/lib/libobjc.A.dylib
+        0x7ff8160f9000 -     0x7ff8161a584f  dyld (1387)                                       <46682B15-483C-396C-8E40-B7BBA8580F73>             /usr/lib/dyld
+        0x7ff8161aa000 -     0x7ff8161fd041  libxpc.dylib (3102.160.5)                         <C365FB78-A04B-37D5-A696-CE5CA41C5E2A>             /usr/lib/system/libxpc.dylib
+        0x7ff8161fe000 -     0x7ff81621d749  libsystem_trace.dylib (1861.160.4)                <018B83C2-8629-37CF-8E44-9C1DE12089BF>             /usr/lib/system/libsystem_trace.dylib
+        0x7ff8162e5000 -     0x7ff816336dcf  libsystem_malloc.dylib (812.160.5)                <2C224DE4-39BD-320D-9CBC-FAA03F76B970>             /usr/lib/system/libsystem_malloc.dylib
+        0x7ff816337000 -     0x7ff81637ed91  libdispatch.dylib (1542.160.2)                    <92776FBE-9CC6-313D-B6A1-8FFE434062EF>             /usr/lib/system/libdispatch.dylib
+        0x7ff81637f000 -     0x7ff816381d43  libsystem_featureflags.dylib (103)                <44AAC947-8584-3951-B893-EA833C433E72>             /usr/lib/system/libsystem_featureflags.dylib
+        0x7ff816382000 -     0x7ff816409e9f  libsystem_c.dylib (1752.160.4)                    <74CB2F0F-01AB-3E9C-BD74-855BDA5C0CDE>             /usr/lib/system/libsystem_c.dylib
+        0x7ff81640a000 -     0x7ff816494b63  libc++.1.dylib (2100.43)                          <1D67FE3B-8700-394A-9C22-CA111009C185>             /usr/lib/libc++.1.dylib
+        0x7ff816495000 -     0x7ff8164ac5f7  libc++abi.dylib (2100.43)                         <53D7FC1A-CF38-3F40-9C54-B63291E1675C>             /usr/lib/libc++abi.dylib
+        0x7ff8164ad000 -     0x7ff8164eb5cf  libsystem_kernel.dylib (12377.161.15.700.19)      <5818A89C-725F-3DFD-978E-C1FC018315D3>             /usr/lib/system/libsystem_kernel.dylib
+        0x7ff8164ec000 -     0x7ff8164f7ebf  libsystem_pthread.dylib (539.100.4)               <169A2E57-79FB-3083-B61D-48BAE3A00692>             /usr/lib/system/libsystem_pthread.dylib
+        0x7ff8164f8000 -     0x7ff816501ebf  libsystem_platform.dylib (375.120.2)              <0C56AA69-5B51-367B-8A2C-16B95CC46A5E>             /usr/lib/system/libsystem_platform.dylib
+        0x7ff816531000 -     0x7ff8169eea04  com.apple.CoreFoundation 6.9 (5026.6.7.2)         <9890F92F-EA67-3C8E-9375-325472896553>             /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+        0x7ff8177c1000 -     0x7ff8187fff62  com.apple.Foundation 6.9 (5026.6.7.2)             <7E3D8A67-EF75-3180-8644-691BE9FE3A9F>             /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+        0x7ff8189aa000 -     0x7ff818ad2e3e  com.apple.CoreDisplay 291.4 (291.4)               <24682CF5-C129-3A3F-91C7-80A228552372>             /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+        0x7ff81a2b4000 -     0x7ff81a381557  com.apple.framework.IOKit 2.0.2 (100231.120.3)    <082C694E-3C49-32A1-8275-E33B7D79BDA1>             /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+        0x7ff81c82b000 -     0x7ff81c84ca83  com.apple.TCC 1.0 (1)                             <7A7CB454-0D8E-3FDA-931F-513B3DAB08DA>             /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+        0x7ff81c84d000 -     0x7ff81cda8824  com.apple.SkyLight 1.600.0 (922.13.4.1)           <038F2E24-7102-302E-B90F-0AA2CC349717>             /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+        0x7ff81cda9000 -     0x7ff81d6c3c71  com.apple.CoreGraphics 2.0 (1965.6.3.1)           <0BF22AA7-800F-36E1-8A02-BB93151FD829>             /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+        0x7ff8206ed000 -     0x7ff820ad3fd2  com.apple.QuartzCore 1195.17.2 (1195.17.2)        <2E3324AE-9637-3251-A7A2-01E19865C6A5>             /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+        0x7ff822aa8000 -     0x7ff822ac23e6  com.apple.IOSurface 393.5.8 (393.5.8)             <1DE68BB8-91DF-31AA-91C9-549A357E4516>             /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+        0x7ff822ac3000 -     0x7ff822acbe07  com.apple.IOAccelerator 487.4.4 (487.4.4)         <198A776A-FE03-35EE-8E53-7B9F14CAABAA>             /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+        0x7ff822acc000 -     0x7ff822db7159  com.apple.Metal 373.7 (373.7)                     <1EFC99EB-0C56-3592-8090-C533B987E870>             /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+        0x7ff826429000 -     0x7ff826496a97  libsystem_m.dylib (3312.100.1)                    <4ADA4AF9-ED05-3B07-8CCC-BC31121C27A4>             /usr/lib/system/libsystem_m.dylib
+        0x7ff828fdd000 -     0x7ff828ff8cd7  com.apple.IOPresentment 67 (67)                   <BFFF0E62-6950-3550-9DED-4DAEC8EE9148>             /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+   *0xffffff7f959ca000 - 0xffffff7f959f8fff  com.apple.iokit.IOGraphicsFamily (600)            <74AA6483-8AB4-3A94-8143-5E306C16D7DA>__TEXT_EXEC  /System/Library/Extensions/IOGraphicsFamily.kext/IOGraphicsFamily
+   *0xffffff7f96dbd000 - 0xffffff7f96dd1fff  com.nullmoth.NVAccel (2.3.5)                      <DFB6C7CE-732A-3531-9101-041806FC2423>__TEXT_EXEC  /Library/Extensions/NVAccel.kext/Contents/MacOS/NVAccel
+   *0xffffff7f96dde000 - 0xffffff7f97b5ffff  com.nullmoth.NVRM (0.1)                           <A5F4BC1B-29FA-3F9B-89A9-85F6654FCFB5>__TEXT_EXEC  /Library/Extensions/NVRM.kext/Contents/MacOS/NVRM
+   *0xffffff7f97cd5000 - 0xffffff7f97cf6fff  com.nullmoth.NVRMFB (2.3.5)                       <B29A998B-A122-3D54-BC45-1335BB6D51D5>__TEXT_EXEC  /Library/Extensions/NVRMFB.kext/Contents/MacOS/NVRMFB
+   *0xffffff80002e8000 - 0xffffff8000ce4fff  kernel (25.6.0)                                   <1291D44A-C0CD-3AC7-A9E4-CA2749B33959>__TEXT_EXEC  /System/Library/Kernels/kernel
+   *0xffffff8001b6e000 - 0xffffff8001baafff  com.apple.driver.AppleMobileFileIntegrity (1.0.5) <40346830-00EF-3293-98B1-AE32CC6C5AD0>__TEXT_EXEC  /System/Library/Extensions/AppleMobileFileIntegrity.kext/Contents/MacOS/AppleMobileFileIntegrity
+   *0xffffff8002b80000 - 0xffffff8002bacfff  com.apple.iokit.IOSurface (393.5.8)               <8E1FFEDA-8C53-336F-B59B-776024E3B66D>__TEXT_EXEC  /System/Library/Extensions/IOSurface.kext/Contents/MacOS/IOSurface
+   *0xffffff8003020000 - 0xffffff800308afff  com.apple.security.sandbox (300.0)                <B1758144-A0DD-3D1D-A974-9F15549847CC>__TEXT_EXEC  /System/Library/Extensions/Sandbox.kext/Contents/MacOS/Sandbox
+   *0xffffff80033e2000 - 0xffffff80033e8fff  com.apple.kec.pthread (1)                         <1258975D-4FA3-38DA-9BBA-DEEB3D2C3EA5>__TEXT_EXEC  /System/Library/Extensions/pthread.kext/Contents/MacOS/pthread
 
 

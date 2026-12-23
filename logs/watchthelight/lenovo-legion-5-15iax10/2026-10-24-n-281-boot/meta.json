@@ -5,8 +5,8 @@
   "README.md": "fac4ddd4195ed30c5861332407a285bbd9c5a45fd602318ff887a3cffa51b8ac",
   "ioreg.txt": "2c9da45d6c1411d7be07cd5a682491d3483cea5307015416dddb029da127467e",
   "kernel-log.txt": "05470dd18684081123ab8de19a48a3bae82488f7bb209c14eacef875407b8d24",
-  "kmutil.txt": "ec218d455b571e1eaec7dec88f5c8be563f93cb99f7080e2f088c07acbee2fe9",
-  "post.txt": "bf1f5cc0534abe727fdb3182b5676cdca4480af0a5969288e0566183a41da4a3",
+  "kmutil.txt": "c89653b5ca01a0943d8a1fe4f56e6b548501f7fada5b206c4df4724f3b544d06",
+  "post.txt": "d54a265ada003ac57e03e00ebf1e01b97ad970c76971cbdeab692ab1bd8e401c",
   "result.json": "e0b7c52308d0ce2796fcb3e6572e7374e8299454925acd3220586916e1ff81b0",
   "xegfx-log.txt": "453e14d53299b1bc37778673678f937049e8374c5d47be09df4f3dcef9a7c382"
  },
@@ -19,7 +19,7 @@
   "replaced": {
    "UUID": 182
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-281",
  "username": "watchthelight"

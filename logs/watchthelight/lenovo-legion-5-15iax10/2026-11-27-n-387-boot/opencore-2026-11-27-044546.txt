@@ -707,7 +707,7 @@
 04:406 00:002 AAPL: #[EB|H:IS] 0
 04:409 00:002 AAPL: #[EB|LOG:INIT] 2026-11-27T04:45:50
 04:411 00:002 AAPL: #[EB|VERSION] <"boot.efi 583~5997 (Official), built 2026-10-06T20:49:43-0700">
-04:414 00:002 AAPL: #[EB|BUILD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5997","RecordUuid":"UUID-616","BuildTime":"2026-10-06T20:49:43-0700","ProjectName":"efiboot","ProductName":"boot.efi","SourceVersion":"583","BuildVersion":"5997","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-2100.0.123.2","SdkVersion":"26.7","SdkBuild":"25G402","TargetArchitectures":"x86_64"}">
+04:414 00:002 AAPL: #[EB|BUILD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5997","RecordUuid":"B375FCB5-59D3-413C-B41C-77D689120D83","BuildTime":"2026-10-06T20:49:43-0700","ProjectName":"efiboot","ProductName":"boot.efi","SourceVersion":"583","BuildVersion":"5997","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-2100.0.123.2","SdkVersion":"26.7","SdkBuild":"25G402","TargetArchitectures":"x86_64"}">
 04:417 00:002 AAPL: #[EB.CFG.DEV|!] Err(0xE) <- RT.GV booter-strict-xmlparser 7C436110-AB2A-4BBB-A880-FE41995C9F82
 04:420 00:002 AAPL: #[EB|CFG:DEV] r5 0x0 0x0
 04:423 00:002 AAPL: #[EB|H:IS] 0
@@ -769,7 +769,7 @@
 04:588 00:003 AAPL: #[EB|P:CPR] N
 04:591 00:002 AAPL: #[EB|P:MPI] N
 04:593 00:002 AAPL: #[EB|P:BPI] N
-04:596 00:002 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP UUID-11
+04:596 00:002 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP EDB4A040-6D8A-11EC-8FAD-3E22FB93ADCF
 04:599 00:002 AAPL: #[EB|KMR] 508669952
 04:602 00:002 AAPL: #[EB.CS.CSKSD|+]
 04:605 00:002 AAPL: #[EB.CS.CSKSD|!] Err(0xE) <- RT.GV boot-info-payload 8D63D4FE-BD3C-4AAD-881D-86FD974BC1DF
@@ -777,7 +777,7 @@
 04:610 00:002 AAPL: #[EB.CS.LFC|+]
 04:613 00:002 AAPL: #[EB.LD.LF|IN] 0 1 <"System\\Library\\Caches\\com.apple.corestorage\\EncryptedRoot.plist.wipekey"> <"0">
 04:619 00:005 AAPL: #[EB.FS.AGSVH|PU] UUID-193
-04:622 00:002 AAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB UUID-175
+04:622 00:002 AAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB 59D76AE4-37E3-55A7-B460-EF13D46E6020
 04:624 00:002 AAPL: #[EB.G.CS|-?] Ok(0)
 04:630 00:005 AAPL: #[EB.LD.LF|IN] 0 1 <"<null string>"> <"1">
 04:634 00:003 AAPL: #[EB.B.SBS|SZ] 723512

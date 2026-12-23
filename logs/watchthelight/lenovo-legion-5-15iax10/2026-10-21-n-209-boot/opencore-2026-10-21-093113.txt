@@ -671,7 +671,7 @@
 01:534 00:001 AAPL: #[EB|H:IS] 0
 01:536 00:001 AAPL: #[EB|LOG:INIT] 2026-10-21T09:31:14
 01:538 00:001 AAPL: #[EB|VERSION] <"boot.efi 583~5931 (Official), built 2026-08-18T20:06:40-0700">
-01:540 00:002 AAPL: #[EB|BUILD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5931","RecordUuid":"UUID-195","BuildTime":"2026-08-18T20:06:40-0700","ProjectName":"efiboot","ProductName":"boot.efi","SourceVersion":"583","BuildVersion":"5931","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-2100.0.123.2","SdkVersion":"26.7","SdkBuild":"25G221","TargetArchitectures":"x86_64"}">
+01:540 00:002 AAPL: #[EB|BUILD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5931","RecordUuid":"D1DE4B66-5BF7-4B53-93C8-522B3ED40637","BuildTime":"2026-08-18T20:06:40-0700","ProjectName":"efiboot","ProductName":"boot.efi","SourceVersion":"583","BuildVersion":"5931","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-2100.0.123.2","SdkVersion":"26.7","SdkBuild":"25G221","TargetArchitectures":"x86_64"}">
 01:542 00:001 AAPL: #[EB.CFG.DEV|!] Err(0xE) <- RT.GV booter-strict-xmlparser 7C436110-AB2A-4BBB-A880-FE41995C9F82
 01:544 00:001 AAPL: #[EB|CFG:DEV] r5 0x0 0x0
 01:546 00:001 AAPL: #[EB|H:IS] 0
@@ -730,14 +730,14 @@
 01:665 00:001 AAPL: #[EB|OPT:BM] 0xa0183
 01:667 00:001 AAPL: #[EB.OPT.LXF|F] <"\\UUID-193\\System\\Library\\CoreServices\\PlatformSupport.plist">
 01:669 00:001 AAPL: #[EB.LD.LF|IN] 0 1 <"\\UUID-193\\System\\Library\\CoreServices\\PlatformSupport.plist"> <"0">
-01:671 00:001 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP UUID-11
+01:671 00:001 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP EDB4A040-6D8A-11EC-8FAD-3E22FB93ADCF
 01:672 00:001 AAPL: #[EB.CS.CSKSD|+]
 01:674 00:001 AAPL: #[EB.CS.CSKSD|!] Err(0xE) <- RT.GV boot-info-payload 8D63D4FE-BD3C-4AAD-881D-86FD974BC1DF
 01:676 00:001 AAPL: #[EB|WL] 0 0 0x01 0x01   6 0x0E
 01:678 00:001 AAPL: #[EB.CS.LFC|+]
 01:680 00:001 AAPL: #[EB.LD.LF|IN] 0 1 <"System\\Library\\Caches\\com.apple.corestorage\\EncryptedRoot.plist.wipekey"> <"0">
 01:684 00:004 AAPL: #[EB.FS.AGSVH|PU] UUID-193
-01:686 00:001 AAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB UUID-175
+01:686 00:001 AAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB 59D76AE4-37E3-55A7-B460-EF13D46E6020
 01:688 00:001 AAPL: #[EB.G.CS|-?] Ok(0)
 01:690 00:001 AAPL: #[EB.LD.LF|IN] 0 1 <"<null string>"> <"1">
 01:692 00:002 AAPL: #[EB.B.SBS|SZ] 723512
@@ -1260,7 +1260,7 @@
 44:031 00:001 AAPL: #[EB|H:IS] 0
 44:033 00:001 AAPL: #[EB|LOG:INIT] 2026-10-21T09:31:57
 44:035 00:001 AAPL: #[EB|VERSION] <"boot.efi 583~5931 (Official), built 2026-08-18T20:06:40-0700">
-44:037 00:001 AAPL: #[EB|BUILD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5931","RecordUuid":"UUID-195","BuildTime":"2026-08-18T20:06:40-0700","ProjectName":"efiboot","ProductName":"boot.efi","SourceVersion":"583","BuildVersion":"5931","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-2100.0.123.2","SdkVersion":"26.7","SdkBuild":"25G221","TargetArchitectures":"x86_64"}">
+44:037 00:001 AAPL: #[EB|BUILD] <"BUILD-INFO[395]:{"DisplayName":"boot.efi","DisplayVersion":"583~5931","RecordUuid":"D1DE4B66-5BF7-4B53-93C8-522B3ED40637","BuildTime":"2026-08-18T20:06:40-0700","ProjectName":"efiboot","ProductName":"boot.efi","SourceVersion":"583","BuildVersion":"5931","BuildConfiguration":"Release","BuildType":"Official","Compiler":"clang-2100.0.123.2","SdkVersion":"26.7","SdkBuild":"25G221","TargetArchitectures":"x86_64"}">
 44:039 00:001 AAPL: #[EB.CFG.DEV|!] Err(0xE) <- RT.GV booter-strict-xmlparser 7C436110-AB2A-4BBB-A880-FE41995C9F82
 44:040 00:001 AAPL: #[EB|CFG:DEV] r5 0x0 0x0
 44:042 00:001 AAPL: #[EB|H:IS] 0
@@ -1319,14 +1319,14 @@
 44:141 00:001 AAPL: #[EB|OPT:BM] 0xa0183
 44:143 00:001 AAPL: #[EB.OPT.LXF|F] <"\\UUID-193\\System\\Library\\CoreServices\\PlatformSupport.plist">
 44:144 00:001 AAPL: #[EB.LD.LF|IN] 0 1 <"\\UUID-193\\System\\Library\\CoreServices\\PlatformSupport.plist"> <"0">
-44:146 00:001 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP UUID-11
+44:146 00:001 AAPL: #[EB.OPT.RKS|!] Err(0xE) <- BS.LocP EDB4A040-6D8A-11EC-8FAD-3E22FB93ADCF
 44:148 00:001 AAPL: #[EB.CS.CSKSD|+]
 44:150 00:001 AAPL: #[EB.CS.CSKSD|!] Err(0xE) <- RT.GV boot-info-payload 8D63D4FE-BD3C-4AAD-881D-86FD974BC1DF
 44:152 00:001 AAPL: #[EB|WL] 0 0 0x01 0x01   6 0x0E
 44:154 00:002 AAPL: #[EB.CS.LFC|+]
 44:156 00:001 AAPL: #[EB.LD.LF|IN] 0 1 <"System\\Library\\Caches\\com.apple.corestorage\\EncryptedRoot.plist.wipekey"> <"0">
 44:160 00:003 AAPL: #[EB.FS.AGSVH|PU] UUID-193
-44:162 00:001 AAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB UUID-175
+44:162 00:001 AAPL: #[EB.FS.AGSVH|!] Err(0xE) <- BS.LocHB 59D76AE4-37E3-55A7-B460-EF13D46E6020
 44:164 00:001 AAPL: #[EB.G.CS|-?] Ok(0)
 44:166 00:001 AAPL: #[EB.LD.LF|IN] 0 1 <"<null string>"> <"1">
 44:168 00:002 AAPL: #[EB.B.SBS|SZ] 723512

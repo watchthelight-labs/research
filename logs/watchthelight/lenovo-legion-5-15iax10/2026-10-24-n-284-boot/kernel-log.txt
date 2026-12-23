@@ -7,8 +7,8 @@ Timestamp               Ty Process[PID:TID]
 2026-10-24 09:54:57.408 Df kernel[0:285d] (XeGfxAccel) NMXAccel: Intel accelerator over XeGfx: watching for NMIntelFB (head 4); register with sysctl debug.nvaccelfb=1
 2026-10-24 09:54:57.408 Df kernel[0:285d] (XeGfxAccel) NMXAccel: Intel accelerator over XeGfx: watching for NMIntelFB (head 4); register with sysctl debug.nvaccelfb=1
 2026-10-24 09:55:45.510 Df kernel[0:2f98] (IOPCIFamily) [PCIe:0 134904643527 ns] [childPublished()] child XeGfxDeviceControl(0x100000951) published
-2026-10-24 09:55:47.591 Df kernel[0:305e]          org.watchthelight.XeGfxAccel(0.1)[UUID-592]@0xffffff7f983b7000->0xffffff7f983cafff
-2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[UUID-592]@0xffffff7f983b7000->0xffffff7f983cafff
-2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[UUID-592]@0xffffff7f983b7000->0xffffff7f983cafff
-2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[UUID-592]@0xffffff7f983b7000->0xffffff7f983cafff
-2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[UUID-592]@0xffffff7f983b7000->0xffffff7f983cafff
+2026-10-24 09:55:47.591 Df kernel[0:305e]          org.watchthelight.XeGfxAccel(0.1)[EE89C3CB-A2FC-354B-8183-F71EDD718F40]@0xffffff7f983b7000->0xffffff7f983cafff
+2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[EE89C3CB-A2FC-354B-8183-F71EDD718F40]@0xffffff7f983b7000->0xffffff7f983cafff
+2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[EE89C3CB-A2FC-354B-8183-F71EDD718F40]@0xffffff7f983b7000->0xffffff7f983cafff
+2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[EE89C3CB-A2FC-354B-8183-F71EDD718F40]@0xffffff7f983b7000->0xffffff7f983cafff
+2026-10-24 09:55:47.593 Df kernel[0:3062]          org.watchthelight.XeGfxAccel(0.1)[EE89C3CB-A2FC-354B-8183-F71EDD718F40]@0xffffff7f983b7000->0xffffff7f983cafff
