@@ -24,5 +24,6 @@ jobs:
       - run: python3 tests/test_redact.py
       - run: python3 tests/test_redact_cases.py
       - run: python3 tests/test_tools.py
+      - run: python3 tests/test_links.py
       - run: python3 tools/privacy_check.py
       - run: python3 tools/privacy_check.py --wide
