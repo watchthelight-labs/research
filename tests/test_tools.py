@@ -213,6 +213,8 @@ def test_wide(root):
         ("ssid as hex digits", "known network (wifi.ssid.446f65204e6574)", ("network name in hex", "446f65204e6574")),
         ("ssid as raw bytes", "SSID = {length = 7, bytes = 0x446f65204e6574}", ("network name in hex", "446f65204e6574")),
         ("serial key", 'Serial Number: ZX81QRT7', ("value behind a key", "ZX81QRT7")),
+        ("a machine's uuid, whatever its version", "Hardware UUID: 6C35F0BA-5F1D-3A44-9B0E-1F2A3B4C5D6E", ("value behind a key", "6C35F0BA-5F1D-3A44-9B0E-1F2A3B4C5D6E")),
+        ("a disk's uuid", '"size":536870912, "uuid":"0d8c1e52-117a-4e0b-9c55-6e2b1f6a7788"', ("value behind a key", "0d8c1e52-117a-4e0b-9c55-6e2b1f6a7788")),
         ("ssid key", '"ssid_name": "DoeNet"', ("value behind a key", "DoeNet")),
         ("owner key", "owner = jdoe77", ("value behind a key", "jdoe77")),
         ("e-mail", "write to jdoe77@mail.example.net now", ("e-mail", "jdoe77@mail.example.net")),
@@ -234,6 +236,8 @@ def test_wide(root):
     quiet_text = ("SSID: SSID-3\nHostname: HOST-1\nuser: USER-1\nFW 1.2.3.4\nCFBundleShortVersionString = 1.2.3\nmac = 00:00:00:00:00:00\n"
                   "/Users/Shared/x\nUSER-1@HOST-1 ~ % ls\nmail support@example.org and git@host.example\nconsole user=related-watch\n"
                   "color 0.000000, 1.000000 and 0.640000, 0.330000\n"
+                  "  \"size\" : 8192,\n  \"uuid\" : \"6C35F0BA-5F1D-3A44-9B0E-1F2A3B4C5D6E\",\nKernel UUID: 87453B1D-A163-31FA-B33B-0FB4BE78E6E8\\nroots installed: 0\n"
+                  "raise ValueError(\"over 5 MB\")\n"
                   "NVMe(0x1,SERIAL-1)/HD(2,GPT,UUID-3,0x800,0x64000) NVMe(0x1,00-00-00-00-00-00-00-00) SasEx(SERIAL-1,0x0,0x0,NoTopology,0,0,0,0x0)\n"
                   "VenMedia(BE74FCF7-0B7C-49F3-9147-01F4042E6842,UUID-4) HD(1,MBR,UUID-5,0x800) MAC(MAC-1,0x1) eui.SERIAL-1 USB\\VID_1234&PID_5678\\5&2F3D4E5&0&1\n"
                   "- uses: actions/checkout@" + "0123456789" * 4 + "  # v4.4.0\n")
