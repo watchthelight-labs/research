@@ -400,8 +400,8 @@
 07:146 00:013 OC: OcLoadKernelSupport...
 07:159 00:012 OC: All green, starting boot management...
 07:172 00:013 OC: Ready for takeoff in 0 us
-07:185 00:013 OCB: Adding fs 55103A98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
-07:198 00:012 OCB: Adding fs 54CF3818 (E:1|L:1|P:Success) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)
+07:185 00:013 OCB: Adding fs 55103A98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
+07:198 00:012 OCB: Adding fs 54CF3818 (E:1|L:1|P:Success) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)
 07:211 00:013 OCB: Found 2 potentially bootable filesystems
 07:231 00:019 OCB: Found 3 BootOrder entries with BootNext excluded
 07:243 00:012 OCB: efi-boot-device-data - Not Found
@@ -416,54 +416,54 @@
 07:361 00:012 OCB: Adding fs 2007C5F5 for 1 custom entries and BEP (aux shown)
 07:373 00:012 OCB: Building entry from Boot0003
 07:390 00:016 OCB: Assuming DP is short-form (prefix)
-07:404 00:013 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+07:404 00:013 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 07:417 00:012 OCB: Expanded DP remainder - \EFI\Microsoft\Boot\bootmgfw.efi
 07:429 00:012 OCB: Matched fs 55103A98
-07:552 00:122 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+07:552 00:122 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 07:573 00:021 OCB: Get visibility for boot entry <null string> - Not Found
-07:590 00:016 OCB: Registering entry Windows [Windows] (T:32|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
-07:603 00:013 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
+07:590 00:016 OCB: Registering entry Windows [Windows] (T:32|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+07:603 00:013 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
 07:617 00:013 OCBP: Blessed file is missing
 07:630 00:013 OCBP: Blessed folder is missing
 07:644 00:013 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 07:665 00:021 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi was found
-07:679 00:014 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+07:679 00:014 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 07:693 00:013 OCB: Get visibility for boot entry <null string> - Not Found
 07:706 00:013 OCB: Discarding already present DP
 07:719 00:013 OCBP: APFS recovery volume handle missing - \EFI\Microsoft\Boot\
 07:733 00:013 OCB: APFS recovery is not present - Not Found
 07:746 00:013 OCB: Building entry from Boot0002
 07:760 00:013 OCB: Assuming DP is short-form (prefix)
-07:774 00:014 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+07:774 00:014 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
 07:891 00:117 OCB: Expanded DP remainder - \EFI\minecraft\shimx64.efi
 07:930 00:038 OCB: Matched fs 55103A98
-07:999 00:068 OCB: Adding entry type (T:1|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+07:999 00:068 OCB: Adding entry type (T:1|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
 08:013 00:013 OCB: Get visibility for boot entry <null string> - Not Found
-08:027 00:014 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
-08:041 00:013 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
+08:027 00:014 OCB: Registering entry NO NAME [Auto] (T:1|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+08:041 00:013 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
 08:054 00:013 OCBP: Blessed file is missing
 08:068 00:013 OCBP: Blessed folder is missing
 08:087 00:019 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 08:101 00:013 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi was found
-08:114 00:013 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+08:114 00:013 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 08:129 00:014 OCB: Get visibility for boot entry <null string> - Not Found
 08:142 00:013 OCB: Discarding already present DP
 08:156 00:013 OCBP: APFS recovery volume handle missing - \EFI\Microsoft\Boot\
 08:169 00:013 OCB: APFS recovery is not present - Not Found
 08:182 00:013 OCB: Building entry from Boot0000
 08:196 00:013 OCB: Assuming DP is short-form (prefix)
-08:209 00:013 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+08:209 00:013 OCB: Expanded DP - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
 08:230 00:020 OCB: Expanded DP remainder - \EFI\minecraft\shimx64.efi
 08:243 00:013 OCB: Matched fs 55103A98
-08:257 00:014 OCB: Adding entry type (T:1|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
+08:257 00:014 OCB: Adding entry type (T:1|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\minecraft\shimx64.efi
 08:270 00:013 OCB: Get visibility for boot entry <null string> - Not Found
 08:283 00:012 OCB: Discarding already present DP
-08:297 00:013 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
+08:297 00:013 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
 08:311 00:014 OCBP: Blessed file is missing
 08:325 00:013 OCBP: Blessed folder is missing
 08:338 00:013 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 08:351 00:013 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi was found
-08:364 00:013 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+08:364 00:013 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 08:384 00:019 OCB: Get visibility for boot entry <null string> - Not Found
 08:397 00:013 OCB: Discarding already present DP
 08:410 00:013 OCBP: APFS recovery volume handle missing - \EFI\Microsoft\Boot\
@@ -471,22 +471,22 @@
 08:437 00:013 OCB: Processing blessed list
 08:454 00:016 OCPI: Partition table not supported
 08:469 00:015 OCPI: Failed to retrieve disk info
-08:482 00:012 OCB: Adding bless entry on disk - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)
+08:482 00:012 OCB: Adding bless entry on disk - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)
 08:495 00:012 OCBP: Blessed file is missing
 08:508 00:012 OCBP: Blessed folder is missing
 08:522 00:013 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 08:535 00:012 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
 08:547 00:012 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
-08:568 00:020 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
+08:568 00:020 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
 08:581 00:012 OCB: Get visibility for boot entry <null string> - Not Found
 08:594 00:012 OCB: Trying to detect Microsoft BCD
-08:607 00:012 OCB: Registering entry OPENCORE [Auto] (T:1|F:0|G:1|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
+08:607 00:012 OCB: Registering entry OPENCORE [Auto] (T:1|F:0|G:1|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
 08:620 00:013 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
 08:633 00:012 OCB: APFS recovery is not present - Not Found
-08:646 00:012 OCB: Got recovery dp PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
-08:659 00:012 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
+08:646 00:012 OCB: Got recovery dp PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
+08:659 00:012 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
 08:672 00:012 OCB: Get visibility for boot entry <null string> - Not Found
-08:684 00:012 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
+08:684 00:012 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
 08:697 00:012 OCB: Adding custom entry OpenShell (tool|B:0) -> OpenShell.efi
 08:740 00:042 OCB: Registering entry OpenShell [OpenShell:UEFIShell:Shell] (T:128|F:0|G:0|E:0|B:0) - <nil>
 08:777 00:037 BEP: Reset NVRAM entry, preserve boot 0, apple 0

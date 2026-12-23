@@ -8,7 +8,7 @@
   "ioreg-legionhello.txt": "3b56ef2592e9fa3550b0ab17b94c63125dc347ed6183926fd9cebd45d1523456",
   "kexts.txt": "01f6f1fab69d660b08f16da953fca9164e08c5d32c3f119a1c0bcdfbaca9443f",
   "msgbuf.txt": "9994c3a27cf9645d25f96166273bf9ce614ea7015163435ee4adc057825c6cfc",
-  "opencore-2026-10-15-132925.txt": "2c227e38267619110f8a00f5b2fdf61ac61e7df4d9357655b227ede76839d612"
+  "opencore-2026-10-15-132925.txt": "e78905d93a794ff20ed911c158678fe6043d29a92be28ad6d10b5183a9e69ae7"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -22,7 +22,7 @@
    "SERIAL": 2,
    "UUID": 187
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-26",
  "username": "watchthelight"

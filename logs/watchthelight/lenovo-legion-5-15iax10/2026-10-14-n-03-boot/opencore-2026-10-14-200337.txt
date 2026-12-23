@@ -351,40 +351,40 @@
 05:309 00:010 OC: OcLoadKernelSupport...
 05:326 00:016 OC: All green, starting boot management...
 05:336 00:010 OC: Ready for takeoff in 0 us
-05:347 00:010 OCB: Adding fs 55103A98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
-05:357 00:010 OCB: Adding fs 54DB1998 (E:1|L:1|P:Success) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)
+05:347 00:010 OCB: Adding fs 55103A98 (E:0|L:0|P:Success) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
+05:357 00:010 OCB: Adding fs 54DB1998 (E:1|L:1|P:Success) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)
 05:368 00:010 OCB: Found 2 potentially bootable filesystems
 05:378 00:010 OCB: BootOrder/BootNext are not present or unsupported 0 0
 05:390 00:011 OCB: Adding fs 2007C5F5 for 1 custom entries and BEP (aux shown)
 05:400 00:010 OCB: Processing blessed list
-05:412 00:011 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)
+05:412 00:011 OCB: Adding bless entry on disk - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)
 05:423 00:010 OCBP: Blessed file is missing
 05:433 00:010 OCBP: Blessed folder is missing
 05:444 00:010 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 05:455 00:010 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi was found
-05:465 00:010 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+05:465 00:010 OCB: Adding entry type (T:32|F:0|G:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 05:476 00:010 OCB: Get visibility for boot entry <null string> - Not Found
-05:544 00:067 OCB: Registering entry Windows [Windows] (T:32|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,4F-11-B0-42-8B-44-1B-00)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+05:544 00:067 OCB: Registering entry Windows [Windows] (T:32|F:0|G:0|E:0|B:0) - PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)/NVMe(0x1,SERIAL-10)/HD(1,GPT,UUID-6,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
 05:556 00:012 OCBP: APFS recovery volume handle missing - \EFI\Microsoft\Boot\
 05:570 00:013 OCB: APFS recovery is not present - Not Found
 05:584 00:014 OCPI: Partition table not supported
 05:598 00:013 OCPI: Failed to retrieve disk info
-05:609 00:011 OCB: Adding bless entry on disk - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)
+05:609 00:011 OCB: Adding bless entry on disk - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)
 05:620 00:010 OCBP: Blessed file is missing
 05:632 00:011 OCBP: Blessed folder is missing
 05:643 00:011 OCBP: Predefined <nil> \System\Library\CoreServices\boot.efi is missing - Not Found
 05:654 00:011 OCBP: Predefined <nil> \EFI\Microsoft\Boot\bootmgfw.efi is missing - Not Found
 05:665 00:010 OCBP: Predefined <nil> \EFI\BOOT\BOOTX64.EFI was found
-05:676 00:011 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
+05:676 00:011 OCB: Adding entry type (T:1|F:0|G:1) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
 05:687 00:010 OCB: Get visibility for boot entry <null string> - Not Found
 05:698 00:010 OCB: Trying to detect Microsoft BCD
-05:757 00:059 OCB: Registering entry OPENCORE [Auto] (T:1|F:0|G:1|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
+05:757 00:059 OCB: Registering entry OPENCORE [Auto] (T:1|F:0|G:1|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\EFI\BOOT\BOOTX64.EFI
 05:778 00:021 OCBP: APFS recovery volume handle missing - \EFI\BOOT\
 05:793 00:014 OCB: APFS recovery is not present - Not Found
-05:804 00:011 OCB: Got recovery dp PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
-05:815 00:011 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
+05:804 00:011 OCB: Got recovery dp PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
+05:815 00:011 OCB: Adding entry type (T:4|F:1|G:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
 05:826 00:011 OCB: Get visibility for boot entry <null string> - Not Found
-05:837 00:011 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,0xC2A9C360,0x800,0x3956800)/\com.apple.recovery.boot\
+05:837 00:011 OCB: Registering entry OPENCORE [AppleRecv:Apple] (T:4|F:1|G:0|E:1|B:0) - PciRoot(0x1)/Pci(0x14,0x0)/USB(0x10,0x0)/HD(1,MBR,UUID-627,0x800,0x3956800)/\com.apple.recovery.boot\
 05:848 00:011 OCB: Adding custom entry OpenShell (tool|B:0) -> OpenShell.efi
 05:859 00:011 OCB: Registering entry OpenShell [OpenShell:UEFIShell:Shell] (T:128|F:0|G:0|E:0|B:0) - <nil>
 05:871 00:011 BEP: Reset NVRAM entry, preserve boot 0, apple 0

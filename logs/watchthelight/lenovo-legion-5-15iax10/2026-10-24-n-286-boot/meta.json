@@ -6,8 +6,8 @@
   "ioreg.txt": "bf56fcbe7aa7665f8debb53306d54af2f59701ba2e6523fdb6c17dd6c5625cb9",
   "kernel-log.txt": "3994c3bca77b70c5dfa204aa21c05b29cd4fc9954a9c23afc7f9c2988afbc9ac",
   "kmutil.txt": "78426a7bbc03d42d3a3f2dfa181ed3eb88275a852717d6f74c99814475330d60",
-  "opencore-2026-10-24-143350.txt": "05a7dbcbc5aaedfca1c529dd39699460b096c42a2242b377d500aefc94199d2b",
-  "opencore-2026-10-24-144648.txt": "d0474d621940bda40b36765d34069380dc0467fa749782bb30110be3dbd5745f",
+  "opencore-2026-10-24-143350.txt": "13138533632a3d85f97271d4eda9b1791e65341660656fda62f8e40ee747e194",
+  "opencore-2026-10-24-144648.txt": "69dac54245d2cd7f7a4c6a9069e213d2f045f30c1ef1ad2ec528e94bcdf5a3ab",
   "panic-string.txt": "f4dab0775b945c483bba56e371692d8aa5b4bc0a036dd6a8a739b2540e4211a9",
   "post.txt": "cba5823f393be56775f56eb902d707487b09c51c560e023c39af97de40752664",
   "remote-log-err.txt": "f4bc0769cd49a0d025ef160f8b154d89d3fe1b560b877f0f767131cefb5ef543",
@@ -26,7 +26,7 @@
   "replaced": {
    "UUID": 135
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-286",
  "username": "watchthelight"

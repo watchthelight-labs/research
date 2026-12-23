@@ -2,7 +2,7 @@
  "collected": "2026-10-17",
  "component": "native",
  "files": {
-  "opencore-2026-10-17-145528.txt": "a4f833fbc56c94d6bcfc71f9b31a53de99f72c529ccc5000db5cf150b0e20d18",
+  "opencore-2026-10-17-145528.txt": "0b933b924401064597f79189b0832f90598254e1bbf6a80aefb40b9369517993",
   "wifi-shutdown-log.md": "d5069c4dd12ad5c6c257287d3020cc2ca023da0c8ef85836e52c0d2d90f1b691"
  },
  "kexts": {},
@@ -14,7 +14,7 @@
   "replaced": {
    "UUID": 273
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-92",
  "username": "watchthelight"

@@ -8,7 +8,7 @@
   "ioreg-ite-hs05.txt": "65a2d8de0b8bab302cf5a0c9e1da6eb961732b4c1184df05ab5c536a0e5af468",
   "ioreg-rtc.txt": "005b6ffaa5b143ce02307d78c269056f1077027524607eb997dcad821023348c",
   "kexts.txt": "82afaabf191da282c4ffcf227736ca08aa176549f4b257da684e66a2077549c8",
-  "opencore-2026-10-15-113209.txt": "2a9c21ef25adfb7fb0b413988989c97a31b2bafd9d71c4d5b328312af80fbfcb",
+  "opencore-2026-10-15-113209.txt": "f6e4c93b38d8d5b845066c667c8a32b7231e4dc34ea0a7f95821015d03ca1f68",
   "usbdev-t1.txt": "c0280197e5355de4612c629be42c022f4f2bcea94e898c7cbe8a3e889242f99f",
   "usbdev-t2.txt": "c0280197e5355de4612c629be42c022f4f2bcea94e898c7cbe8a3e889242f99f",
   "windows-usb-ports.txt": "cd611ef18cee2c30087527a7dffa50ae62814a49c48568f5cfe0e4983b9b3f59"
@@ -25,7 +25,7 @@
    "SERIAL": 3,
    "UUID": 197
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-23",
  "username": "watchthelight"

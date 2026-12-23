@@ -5,7 +5,7 @@
   "00-info.txt": "37ceff67cd9b49d27b91a839b7f24e76ada0b50162933f295df2fe18b5010031",
   "dmesg-nv.txt": "6fcbbf458a64e886b5491b3d0c81ee6f5f2f616f9cd6e2d9a74e2aa6dc2c41ef",
   "log-nv-windowserver.txt": "22902dd52bcf0989dc5ce901fe75c3894572176e425688de83aff9873a1525f7",
-  "opencore-2026-10-16-045613.txt": "5ebf069f7aa01d6036f7cfe8afdd55537b809e8ef5008c09e77ffa505b799471",
+  "opencore-2026-10-16-045613.txt": "05111bb9700cfb8f6b9781b3aa78c20ee012decd7c3f3686e50913a4d55b4be8",
   "sysctl-nv-300.txt": "8daadaca87cf36ae1cda1942769d2b1cc7f5d5f50b1c88a934132504230960d0",
   "windowserver-crash-backtrace.txt": "acb5e5bc17452edccc684f10dd4bc8b5c089bc79283efd3bc18e00809f48700e",
   "ws-180.txt": "92f0ea610551fae7d6508d4d029b9c65329337fa0545d2eba1444cbc4837da4d",
@@ -21,7 +21,7 @@
   "replaced": {
    "UUID": 197
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-53",
  "username": "watchthelight"

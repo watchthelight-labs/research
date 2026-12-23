@@ -5,7 +5,7 @@
   "00-info.txt": "b61e08241a369245717b57a5c2c366df7c4f38cc9e62891771de16dbcc322451",
   "dmesg-nv.txt": "97ef14648c02477fa930393dc012ee92250c04a050b4919282d77bb72240eddd",
   "log-nv-bar1-refusals.txt": "3a6c00d23c5169c0667c7ee6c53a3fbbe8817343dadcb7ce9c173bf52514eff9",
-  "opencore-2026-10-16-112338.txt": "f71cf4182c6a0d0e2247835852d5db4f1982ceab495c85cecbeb3b97cfbe23bf",
+  "opencore-2026-10-16-112338.txt": "2afd198cb5f066833f95bda4d2ff0de755b55c8e18d504ee8fa8543c71a26fe0",
   "sysctl-nv-180.txt": "c14668c5a26653f6c081d25b2065d0006299c86cc458f62935217b797f14af65",
   "sysctl-nv-300.txt": "7444066266b111e34db6a7f7db31e36f46021c6260202969a7cba5bfada877bb"
  },
@@ -18,7 +18,7 @@
   "replaced": {
    "UUID": 190
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-54",
  "username": "watchthelight"

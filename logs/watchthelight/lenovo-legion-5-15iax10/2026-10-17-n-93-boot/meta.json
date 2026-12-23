@@ -4,7 +4,7 @@
  "files": {
   "airpods.md": "d2d584f7e1a6ed60ae8780e39db27d2b313542b795485407385897e8234f28e4",
   "badge-trace.txt": "b085c545cdabbc101f4f63f561e29c434c42b6a5cfc73aa3694e513e5e813a1c",
-  "opencore-2026-10-17-151710.txt": "7db16d29b896294ff3bfbe4e544592e336184bdd7c71e1af74c283901df39657",
+  "opencore-2026-10-17-151710.txt": "edf67f3f430de7d900675a5089fd7a24f0748539aa8b50c36541fe3248cf8655",
   "wifi-summary.md": "14a09269514243324ab9bcb312c5e0f690e2688982320c8f21c7a7e0027da4e6"
  },
  "kexts": {},
@@ -16,7 +16,7 @@
   "replaced": {
    "UUID": 273
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-93",
  "username": "watchthelight"

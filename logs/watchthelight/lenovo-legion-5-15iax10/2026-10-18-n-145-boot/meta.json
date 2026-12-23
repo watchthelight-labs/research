@@ -11,9 +11,9 @@
   "join-cycles.txt": "8709a04a85e3cb1a5b511a8f3dc6ff3ae1ac7352eecf65454f03b7bd9741f855",
   "kextstat.txt": "72a19f0896e6ba3b0023608ee280117b86b43fb08c28c98d3ddca4bcc8b5c845",
   "netstat-rn.txt": "d764636021920b6a6476f8778a19ab61840bbf413fc4ed4d62f29ddfdb6a9840",
-  "opencore-2026-10-18-115919.txt": "32be436cf4697ba6e114d435158c397e83512fbbf408336162c2e0e73f4e5044",
-  "opencore-2026-10-18-120519.txt": "088fd477e298c4054d7bd59dc0b18323568f3904f6f14dae6493d2e87c2fd7f6",
-  "opencore-2026-10-18-120834.txt": "74f78759b02d9a0837089bc4be732b0dfe0bca2e104d81a9c6856fa3dcfafa5d",
+  "opencore-2026-10-18-115919.txt": "acd25a214a6f45eaf9be74d412b919642182cf48a3ff8b5d9a2b47e53403f77e",
+  "opencore-2026-10-18-120519.txt": "2e7e899b23ac3485c07cdaab2a7952b6c62320585a8611e3e055b5f5b12731ab",
+  "opencore-2026-10-18-120834.txt": "3f876156889d4ef62ff703a391baf058d44aa3ee13d4e73ba3581d6acf09bec3",
   "staged-builds.txt": "8fa7f8b6d2841566f791481c76e10a423ae008f542e42564caed09a715aa5287",
   "wdutil-info.txt": "6e52b4cfea13243d085c597f919829312b1483371c6c1cbf70c2818b4e3045da"
  },
@@ -28,7 +28,7 @@
    "MAC": 8,
    "UUID": 830
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-145",
  "username": "watchthelight"

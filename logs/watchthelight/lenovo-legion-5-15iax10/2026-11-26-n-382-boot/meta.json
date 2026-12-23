@@ -3,7 +3,7 @@
  "component": "native",
  "files": {
   "README.md": "b9b690ac8c67630c090c4e3cd3300ece2d8f8f76a06fb5bddfdca754a03a5299",
-  "opencore-2026-11-26-185502.txt": "70acac6c8f640cadba58e3a8184dcc1e8cb26b515d39df8a18f641ec034d9cb9",
+  "opencore-2026-11-26-185502.txt": "39d409881286f1d20707d8a7c1bf4215567181d2787636a5a3eee6428b37354a",
   "post-boot.txt": "185c3c0aba15ded058f735d636ac1ce7361d945946009474c9c1807a6835e092"
  },
  "kexts": {},
@@ -15,7 +15,7 @@
   "replaced": {
    "UUID": 134
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-382",
  "username": "watchthelight"

@@ -14,9 +14,9 @@
   "kextstat.txt": "507bd4a423d92c558562bdd95071f7e3112494c4a6c67ea9d6d97cd6d7360e5d",
   "n142-freeze-summary.md": "8a9ac7d20290a6f7ddfeeabd26ec43b43f5348e713855c1c12458939ddf98a4e",
   "netstat-rn.txt": "461d4b06a5cd8be79689857a2036a13653ff740265d731ac083292fd74a162fb",
-  "opencore-2026-10-18-055828.txt": "1532bb6d77dd9399a29cf630226421cc6a4914e4d8d878356ff94bd25bed4b58",
-  "opencore-2026-10-18-110320.txt": "0e5a269f39b2a3e984efc08837b9601ca4107342de8c7b1cdad242a0dbde9279",
-  "opencore-2026-10-18-110812.txt": "019e1217cfae2b69f3ba1a2de7238ac7788bc9e0523ade0506c45ac169083f42",
+  "opencore-2026-10-18-055828.txt": "5b7cde594b8cb154265ef0c3ed8643db0c0f40fcadf938e219159ab29da05b8f",
+  "opencore-2026-10-18-110320.txt": "2f2e124169d94b7a18c3711640098f35e59ce5cfaab0ce98918e627722212f17",
+  "opencore-2026-10-18-110812.txt": "736ab4b3662e5a2356735605198decc57b94472d722402aad9b3b68caaf8f435",
   "pcap-summary.txt": "35137f4a3350510dc14d7438ff46c8e91dc1ed681b27932afab17d709c26a9f4",
   "staged-builds.txt": "1ae201ecb1f8c00acd0a807581176ebcc21e134d2ca267d427ff502f84feae2c",
   "wdutil-info.txt": "1e4f125fc094276d6f7ea946747351776bf6d9aa2d8d5e5170392c5a95caa335",
@@ -34,7 +34,7 @@
    "SSID": 1,
    "UUID": 838
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-142",
  "username": "watchthelight"

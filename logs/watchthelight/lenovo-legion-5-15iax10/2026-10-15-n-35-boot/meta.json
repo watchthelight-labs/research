@@ -7,7 +7,7 @@
   "down.txt": "0f97309527e40cb116db04f418513ccc98d4542eaa26464efa0ca3c0f6e94dbf",
   "mtkwlan-after.txt": "78a42878e03116a5bceea744b2c84ddefff36a045cc1a61ba84baf96c042177b",
   "mtkwlan.txt": "da12c3292cbe381e52edc08a806f28ac0e798c53dae7e899241a838fb5e3e45c",
-  "opencore-2026-10-15-165515.txt": "9c0d4d71ae145ed11cc471eafebea9789b7933cb8479e27c3dd7bb8f5f1233e5",
+  "opencore-2026-10-15-165515.txt": "1b7a1add3e93bb149494b928f77b1adb9e296153eac3f1cc04a9ca3bec4de67c",
   "ping-down.txt": "1a58a9d202f23fbfdabbf8dfc00186ee1fb46b497787fd848789e36b0c81b1a2",
   "ping-idle.txt": "cedee11bd9eaa75380b6ed940c8bbb40a3307c9bd777d6671e9e0c3bee8279c0",
   "ping-up.txt": "de1d49ed9a8b864a10c2feb71ad74d6f0c0c8321d2e3055db1c711c450d6e04c",
@@ -29,7 +29,7 @@
    "SERIAL": 2,
    "UUID": 38
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-35",
  "username": "watchthelight"

@@ -4,7 +4,7 @@
  "files": {
   "README.md": "47882692828a510d38f9864bea3ddf4e10fea922e58e7b9a3eed65a9f7fc9394",
   "baseline-n363.txt": "53b0b50d6d3417b0d4954cb49db3e62212849d0b9e0d3ca0504d7b4e7f3d441f",
-  "opencore-2026-11-11-003221.txt": "19950ae4c82e7fcd7a00669cb33bd0b4c3d96bf666c96aac799729d6cb62472f",
+  "opencore-2026-11-11-003221.txt": "b049ea201310e033463e664aad80fb3fe20d93b23de41e9be8eb5a3889a72ef0",
   "state.txt": "86fb961a20e531c4dee76749585404853084f6d81218dfee62d329f84bd7bccd"
  },
  "kexts": {},
@@ -16,7 +16,7 @@
   "replaced": {
    "UUID": 134
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-364",
  "username": "watchthelight"

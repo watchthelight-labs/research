@@ -4,7 +4,7 @@
  "files": {
   "00-clock.txt": "fe0369bed3bcc6cc39d501878afe90ff0b74a643b1f96ef7e9ad04415129ac58",
   "mtkwlan.txt": "2a7a330c470ac6ea9d1cb2941af23b2ba8090afde65d3aca1f6c83c15af0c82a",
-  "opencore-2026-10-15-152032.txt": "8afd67e364efa735101f2cca556913b1e748257289c04c9d5183dd322674c73a"
+  "opencore-2026-10-15-152032.txt": "7885b8cab3ce3b2cf55413c9a56af3c931176724bbec2261909e727c8a970b4c"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -18,7 +18,7 @@
    "SERIAL": 2,
    "UUID": 37
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-31",
  "username": "watchthelight"

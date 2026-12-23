@@ -28,8 +28,8 @@
   "ioreg-nvrmdisplay-60.txt": "df37212c67519959f5c1a0f20cb209e0406e14ac5ef792410df693c5542c22f1",
   "kextstat.txt": "4c4665725d3982761102e53039c81f9fe260b619d059b6ad85bb51d0312b7852",
   "log-nv.txt": "fabf34584fa4b1f19ced6f62eadbd411e3254a1b0de7e65f440b9c3d3da6932c",
-  "opencore-2026-10-20-005727.txt": "aacf4cb9ef9908d2a054eaa7ce3152a96bf6ed676ea86bf6f2bc21535471faa8",
-  "opencore-2026-10-20-010422.txt": "6964bbda673bde7dc58ea7f1d767eaa5e26bad5de9a8ef3aa76ca26749951cea",
+  "opencore-2026-10-20-005727.txt": "a26a53382206d5077d7b7a4ea9de446f8956e43e572d7dc3cc7ce833b57c10d5",
+  "opencore-2026-10-20-010422.txt": "81258ac0f76dccf7aab3ae7af5bd214e6d357f368df6f4c37dc60df4d8893813",
   "sysctl-nv-180.txt": "f096aef7fa3c91f5624876cc53ba71d0f6dffd77cb606e7649ade7a6e14d2f5a",
   "sysctl-nv-300.txt": "be60304d96246f246fedc648e15128ee53b6b0e8eac951e774d27e56bedefbc8",
   "sysctl-nv-60.txt": "25cdbf1bc21b17817bcacfba49cde09177bcb81a80d2813408d8bb8cb9f025c5",
@@ -51,7 +51,7 @@
    "SERIAL": 8,
    "UUID": 377
   },
-  "tool": "tools/redact.py v3"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-182",
  "username": "watchthelight"

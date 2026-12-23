@@ -4,7 +4,7 @@
  "files": {
   "camera.txt": "3a06919c14e194babf909e49444c5054a1ee6496cfc647aa63178b6d00dabdbf",
   "nullmoth-sentinel.txt": "ce230342a36e8ce984c870b4400a2f8306dc63c486104fc37ffc78633566d09e",
-  "opencore-2026-10-16-134026.txt": "3aeee63ed67c12f2959926e3320bad2d40b7abfc93eaa2e038fda4dd9f6b4527",
+  "opencore-2026-10-16-134026.txt": "a6353c9b9bb569ff8b8b2336e4b7b0fe1d9ee7f74fea4daca91d58a1900de03c",
   "panic-2026-10-16-0630-previous-boot.panic": "b18841f4625dc7fb6c4a28863b2ecd263db8ab83faa33a28fd0e262ed2eb3b18",
   "usb-devices.txt": "c452b4e596be502d0c1f52f0ff45ed22444bcc79e7e3220806f924f792ec8d6c"
  },
@@ -17,7 +17,7 @@
   "replaced": {
    "UUID": 157
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-58",
  "username": "watchthelight"

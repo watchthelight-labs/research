@@ -8,7 +8,7 @@
   "ioreg.txt": "43b281653d80ea3c6aab050dae83566fe0560ee0298cdd97ac19b977cbb2310e",
   "kernel-log.txt": "9bf0db20666bd9c52a290da257c2a45f72fd0697ee7ac94edeefafb566e2bfab",
   "kmutil.txt": "e940b21be34c6cce9a6d779cd97d72954ad812de71f1a4e40bd33562bf5712e2",
-  "opencore-2026-10-24-132953.txt": "85f9d85938bee64737b8a3a680180a4367623e50fc2ae7932b6033f43863fbc8",
+  "opencore-2026-10-24-132953.txt": "183c9c55d73481e8e879fc3501aed7af847bbfb922a8fc003d80ea926ff12023",
   "post.txt": "c5d28e367f3858d24d74c81edab01670af53300a292626c565212d82415e6e1a",
   "remote-log-err.txt": "eccdb4c64f275c2dd66be496b73c74a2323f89ab0c40ae69e0ca293ae810029c",
   "remote-log.txt": "075e4edb6c28b32bba7d2ed66615ba80416ffc0c9fef1ee88ac66dbd97abe065",
@@ -26,7 +26,7 @@
    "IP": 9,
    "UUID": 371
   },
-  "tool": "tools/redact.py v2"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-283",
  "username": "watchthelight"

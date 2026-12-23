@@ -4,7 +4,7 @@
  "files": {
   "README.md": "7fbc973e370b356b8707e956ee68b96a8bbc35f7f7c8ce4b6a6fdf686c2281e5",
   "coredisplay-debug-attach.log": "8e5b8baec2b3cf2ac514faf83b36863e492881c89784eb936e6c7ea1ad64e205",
-  "opencore-2026-10-20-172654.txt": "701a1f7d1b35b653a7913e468b92f1072959aa5dc7e396b42318746bc1517054"
+  "opencore-2026-10-20-172654.txt": "11dec3ba374660f3e3d1e17ff8f224d4042b6b81d43cdcea3976da8c452a4c2b"
  },
  "kexts": {},
  "machine": "lenovo-legion-5-15iax10",
@@ -15,7 +15,7 @@
   "replaced": {
    "UUID": 154
   },
-  "tool": "tools/redact.py v1"
+  "tool": "tools/redact.py v3.1"
  },
  "source": "N-188",
  "username": "watchthelight"
